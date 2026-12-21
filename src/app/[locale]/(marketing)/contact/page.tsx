@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactElement, SVGProps } from "react";
 import { ContactEmailLink } from "@/components/contact/ContactEmailLink";
+import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactLinkHub } from "@/components/contact/ContactLinkHub";
 import { ProfileQrToggle } from "@/components/contact/ProfileQrToggle";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
@@ -44,6 +45,9 @@ export default async function ContactPage({
 
   const t = await getTranslations("Contact");
   const tCommon = await getTranslations("Common");
+
+  // Read at build time: after adding the key, the site must be deployed again.
+  const canDeliver = Boolean(process.env.RESEND_API_KEY);
 
   // QR generated server-side so the `qrcode` lib never reaches the client bundle;
   // only the finished path string crosses into the client toggle component.
@@ -276,8 +280,7 @@ export default async function ContactPage({
             </div>
           </AnimatedSection>
 
-          {/* Right: email link, until the form (ContactForm) can
-                deliver messages. On mobile it stacks under the identity block with a
+          {/* Right: form, or an email link when no mail key is set. On mobile it stacks under the identity block with a
                 teal top rule (a drawable line, lg hides it since the grid
                 divider takes over); the column scrolls internally if the
                 viewport is unusually short. */}
@@ -289,10 +292,14 @@ export default async function ContactPage({
               aria-hidden="true"
               className="rule-x draw-x absolute inset-x-0 top-0 lg:hidden [animation-delay:250ms]"
             />
-            <ContactEmailLink
-              title={t("links.emailTitle")}
-              description={t("links.emailDescription")}
-            />
+            {canDeliver ? (
+              <ContactForm />
+            ) : (
+              <ContactEmailLink
+                title={t("links.emailTitle")}
+                description={t("links.emailDescription")}
+              />
+            )}
           </AnimatedSection>
         </div>
 
