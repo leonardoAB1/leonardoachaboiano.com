@@ -4,9 +4,11 @@ import type { DateMark, TimelineDate } from "@/data/timeline";
 // structured date renders correctly per locale. The day-of-month is irrelevant;
 // we only format the month.
 function monthShort(month: number, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { month: "short" }).format(
-    new Date(Date.UTC(2000, month - 1, 1)),
-  );
+  return new Intl.DateTimeFormat(locale, {
+    month: "short",
+    // Without this, visitors west of UTC see the previous month.
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(2000, month - 1, 1)));
 }
 
 function formatMark(mark: DateMark, locale: string, withYear = true): string {
