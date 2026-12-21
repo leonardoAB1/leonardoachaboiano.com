@@ -24,12 +24,18 @@ test("contact card renders, toggles, and is captured", async ({
   // Social icons expose accessible names on the icon-only links.
   await expect(main.getByRole("link", { name: "GitHub" })).toBeVisible();
 
-  // The contact form is desktop-only.
-  const sendButton = page.getByRole("button", { name: "Send message" });
+  // The form stays hidden until it can deliver messages; desktop shows a
+  // written-out email link in its place.
+  await expect(page.getByRole("button", { name: "Send message" })).toHaveCount(
+    0,
+  );
+  const emailLink = main.getByRole("link", {
+    name: "leonardoacha@hotmail.com",
+  });
   if (isDesktop) {
-    await expect(sendButton).toBeVisible();
+    await expect(emailLink).toBeVisible();
   } else {
-    await expect(sendButton).toBeHidden();
+    await expect(emailLink).toBeHidden();
   }
 
   // Default capture (photo).
