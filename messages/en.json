@@ -42,7 +42,7 @@
         "Tech Geek",
         "Maker"
       ],
-      "intro": "I work across electronics design, embedded firmware, control systems, and mechanical engineering, from circuit boards to working mechanisms.",
+      "intro": "I develop robotics software in ROS2, design electronics, and build the mechanics that go with them.",
       "viewCv": "View CV",
       "getInTouch": "Get in touch"
     },
@@ -72,7 +72,8 @@
       }
     },
     "FeaturedProjects": {
-      "heading": "Featured projects"
+      "heading": "Featured projects",
+      "viewAll": "All projects"
     },
     "ContactCTA": {
       "heading": "Let's build something exciting.",
@@ -221,8 +222,17 @@
       "description": "Mobile robot with custom PCB, 3D-printed DFMA parts, and closed-loop motor control achieving 5% error margin"
     },
     "microQuadruped": {
-      "title": "Micro Quadruped Robot",
-      "description": "Affordable quadruped with full kinematic analysis in MATLAB and SolidWorks, validated through simulation and physical testing"
+      "title": "Micro quadruped robot",
+      "description": "A low-cost robot with twelve servos that makes the kinematics of walking robots tangible for students.",
+      "context": "Universidad Católica Boliviana, 2023 to 2024",
+      "role": "Mechanics, kinematics, and 3D printing, in a team of four students",
+      "problem": "Walking robots are usually taught with books and simulators, because real ones are expensive.",
+      "work": [
+        "Designed the structure around cost, with three servos per leg",
+        "Derived the forward and inverse kinematics in MATLAB and used the force analysis to size the servos",
+        "Moved the kinematics to C on an ESP32, with control of the joints over WiFi"
+      ],
+      "result": "A working prototype that other student teams can build. Design, simulations, and firmware are public."
     },
     "smokeDetectorCamera": {
       "title": "Smoke Detector Camera",
@@ -233,8 +243,17 @@
       "description": "Dual-propeller levitation rig with IMU feedback and MATLAB-validated control algorithm, complex parts manufactured via 3D printing"
     },
     "hotPlate": {
-      "title": "Hot Plate for SMD Soldering",
-      "description": "SMD reflow hot plate with MATLAB-designed temperature controller, capable of tracking a reflow curve or holding a setpoint"
+      "title": "Hot plate for SMD soldering",
+      "description": "A hot plate that follows a soldering temperature curve or holds a fixed temperature.",
+      "context": "Student project, 2024",
+      "role": "Modelling, control, and electronics",
+      "problem": "Small surface-mounted parts need a precise temperature curve to be soldered well, and commercial reflow ovens are expensive for a student.",
+      "work": [
+        "Modelled how the plate heats up and cools down in MATLAB",
+        "Designed the temperature controller on that model",
+        "Moved the controller to an Arduino"
+      ],
+      "result": "The plate follows a reflow curve or holds a set temperature."
     },
     "canCrusher": {
       "title": "Can Crusher System",
@@ -242,7 +261,7 @@
     },
     "batteryTrolley": {
       "title": "Portable Battery Trolley",
-      "description": "Field-tested trolley under 20 kg carrying 200-250 kg of batteries, stress-simulated in SolidWorks and taken to production by Swiss Contact"
+      "description": "Field-tested trolley under 20 kg carrying 200-250 kg of batteries, with stress analysis in SolidWorks, built for further development by Swiss Contact"
     },
     "temperatureAlarm": {
       "title": "Analog Temperature Alarm",
@@ -256,7 +275,69 @@
     "metaDescription": "Engineering portfolio of Leonardo Acha Boiano - robotics, embedded systems, PCB design, and mechanical engineering projects",
     "eyebrow": "Portfolio",
     "heading": "Projects",
-    "description": "A selection of engineering projects spanning robotics, embedded systems, electronics, and mechanical design"
+    "description": "Robots, electronics, and mechanisms I have built, at work, at hackathons, and at university",
+    "talos": {
+      "title": "TALOS, a wall-climbing robot",
+      "description": "Drives in any direction, folds its body between two walls, and climbs. Winner of the ERH Physical AI Hackathon 2026.",
+      "context": "ERH Physical AI Hackathon, Zurich, October 2026",
+      "role": "Software and electronics, with one teammate, in a team of four",
+      "problem": "Most wheeled robots stop at the first wall. We wanted one that drives on the floor and then climbs, in 30 hours and with low-cost servos.",
+      "work": [
+        "Four mecanum wheels let the robot drive sideways and turn on the spot",
+        "A geared hinge opens the body until the wheels press against two walls, and the robot climbs between them",
+        "The robot moves through clear modes: free, aligning, clamping, and climbing",
+        "It runs ROS2 on a Raspberry Pi 5 and is driven from a phone with a live camera"
+      ],
+      "result": "Overall winner and winner of the co:prod track."
+    },
+    "sortingCell": {
+      "title": "Sorting cell with a robot arm",
+      "description": "A small arm picks Lego blocks, a camera model finds the defective ones, and the arm sorts them. Everything runs on one laptop.",
+      "context": "Intel Physical AI Challenge, Zurich, December 2026",
+      "role": "Software, in a team of four",
+      "problem": "Pick, inspect, and sort parts with learned models, on one laptop and without a remote server.",
+      "work": [
+        "An SO-101 arm picks the blocks with a policy trained on our own recordings",
+        "An anomaly detection model on the inspection camera tells perfect blocks from defective ones",
+        "OpenVINO splits the work across the processor, the graphics unit, and the AI unit of the laptop",
+        "We fixed two problems in Physical AI Studio on the way"
+      ],
+      "result": "Built in three days. The code and the documentation are public."
+    },
+    "chipTestBoard": {
+      "title": "Test board for photonic chips",
+      "description": "A circuit board that makes static discharge tests repeatable on contacts only 20 micrometres apart.",
+      "context": "Lumiphase, 2024 to 2025",
+      "role": "Design of the board",
+      "problem": "Photonic chips had to be tested for static discharge. The contacts were 20 micrometres apart, and the tip of the test gun was 4 millimetres wide.",
+      "work": [
+        "Designed a circuit board that spreads the tiny contacts out to a size the tip can reach",
+        "Used blind holes that guide the tip to the same place every time"
+      ],
+      "result": "Stable, repeatable contact. The board became part of the standard tests."
+    },
+    "labels": {
+      "main": "Main projects",
+      "more": "Student projects",
+      "filter": "Filter projects",
+      "problem": "Problem",
+      "work": "What we did",
+      "workOwn": "What I did",
+      "result": "Result",
+      "role": "My part",
+      "technologies": "Technologies",
+      "links": "Links",
+      "code": "Source code",
+      "post": "Post about the win",
+      "back": "All projects"
+    },
+    "groups": {
+      "all": "All",
+      "robotics": "Robotics",
+      "electronics": "Electronics",
+      "mechanics": "Mechanics",
+      "software": "Software"
+    }
   },
   "Posts": {
     "smdHotPlate": {

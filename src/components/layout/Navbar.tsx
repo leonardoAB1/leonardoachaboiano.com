@@ -57,7 +57,7 @@ export function Navbar(): ReactElement {
                       ? "text-white/70 hover:text-white"
                       : cn(
                           "hover:text-ink-1",
-                          pathname === link.href
+                          pathname.startsWith(link.href)
                             ? "font-medium text-ink-1"
                             : "text-ink-3",
                         ),
