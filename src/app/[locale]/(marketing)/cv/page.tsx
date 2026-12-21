@@ -76,6 +76,7 @@ export default async function CVPage({
                       {siteConfig.email}
                     </a>
                   </div>
+                  <Text className="mt-5">{t("summary")}</Text>
                 </div>
                 <div className="shrink-0">
                   <DownloadButton />

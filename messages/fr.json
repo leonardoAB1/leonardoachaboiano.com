@@ -1,6 +1,6 @@
 {
   "Common": {
-    "role": "Ingénieur Mécatronique",
+    "role": "Ingénieur en mécatronique",
     "close": "Fermer"
   },
   "Nav": {
@@ -119,15 +119,40 @@
       "a2": "A2"
     },
     "skillLabels": {
+      "pcbDesign": "Conception de PCB",
+      "soldering": "Soudure",
+      "printing3d": "Impression 3D",
+      "cncLathe": "Tour CNC",
+      "laserCutting": "Découpe laser",
       "industrialInstrumentation": "Instrumentation industrielle"
     },
-    "summary": "Ingénieur mécatronique avec une expérience professionnelle en robotique, systèmes embarqués et conception de produits. Spécialisé dans le développement de solutions innovantes pour des défis d'ingénierie complexes, avec un solide bilan en résolution de problèmes, travail d'équipe et contribution à des projets technologiques avancés dans des environnements internationaux."
+    "summary": "Ingénieur en mécatronique, du logiciel au matériel des robots. Chez cryoWrite, je développe le logiciel de commande ROS2 d'une machine de laboratoire automatisée, que j'installe et entretiens sur site. Auparavant, j'ai conçu des cartes électroniques et des bancs de test pour puces photoniques chez Lumiphase. En 2026, mon équipe a remporté l'ERH Physical AI Hackathon avec un robot grimpeur construit en 30 heures.",
+    "pdf": {
+      "summary": "Profil",
+      "workExperience": "Expérience professionnelle",
+      "education": "Formation",
+      "achievements": "Distinctions",
+      "languages": "Langues",
+      "skills": "Compétences",
+      "hardSkills": "Techniques",
+      "softSkills": "Personnelles",
+      "nationality": "Nationalité UE (permis B)"
+    },
+    "softSkills": [
+      "Gestion du temps",
+      "Apprentissage continu",
+      "Adaptabilité",
+      "Discipline",
+      "Réseautage",
+      "Documentation",
+      "Dessin"
+    ]
   },
   "Achievements": {
     "icpc": {
-      "label": "Champion - Concours régional ICPC",
-      "date": "août 2024",
-      "description": "A conduit une équipe de 3 personnes à la 1re place au Concours de Programmation"
+      "label": "1re place, Santa Cruz - ICPC Bolivie",
+      "date": "juin 2024",
+      "description": "Direction d'une équipe de 3 dans la manche de Santa Cruz des qualifications nationales"
     },
     "diplomaHonour2": {
       "label": "Diplôme d'honneur",
@@ -135,7 +160,7 @@
       "description": "2e place en Ing. Mécatronique semestre 2-2023"
     },
     "cswa": {
-      "label": "Certified SOLIDWORKS Associate (CSWA)",
+      "label": "SOLIDWORKS Associate (CSWA)",
       "date": "nov. 2023",
       "description": "Certifie la maîtrise de la modélisation 3D CAO"
     },
@@ -172,7 +197,7 @@
     "erhHackathon": {
       "label": "1re place - ERH Physical AI Hackathon",
       "date": "oct. 2026",
-      "description": "Vainqueur général et du track co:prod, Zurich"
+      "description": "Vainqueur général et du track co:prod, Zurich : un robot grimpeur de murs construit en 30 heures par une équipe de 4"
     }
   },
   "Contact": {
@@ -273,59 +298,60 @@
     "entries": {
       "cryowriteEngineer": {
         "role": "Ingénieur en robotique",
-        "location": "Bâle-Ville, BS, Suisse",
+        "location": "Bâle, Suisse",
         "bullets": [
-          "Développement du logiciel de commande **ROS2** d'une machine de laboratoire automatisée, du mouvement à l'interface **PyQt**",
-          "Architecture de commande : **API** et E/S **EtherCAT** intégrés à **ROS2**",
+          "Développement du logiciel de commande **ROS2** d'une machine de laboratoire automatisée, du mouvement et des caméras à l'interface opérateur **PyQt**",
+          "Conception de l'architecture de commande de la machine : **automate (PLC)** temps réel, E/S **EtherCAT** et logiciel de procédé **ROS2**",
           "Pipeline de release sur **GitHub Actions** et mise à jour hors ligne",
-          "Installation, maintenance et dépannage sur site chez les clients"
+          "Installation, maintenance et dépannage dans les laboratoires clients"
         ],
-        "note": "Work GitHub: github.com/leonardoAB-cw"
+        "note": "GitHub professionnel: github.com/leonardoAB-cw"
       },
       "cryowriteIntern": {
         "role": "Stagiaire en robotique",
         "location": "Bâle, Suisse",
         "bullets": [
-          "Interface opérateur et prototypage de **vision par ordinateur**",
-          "Pilotage de la stratégie de documentation de l'entreprise sur **Confluence** pour le partage des connaissances internes"
+          "Conception de l'interface opérateur et prototypes de **vision par ordinateur** pour le contrôle de procédé et l'asservissement visuel",
+          "Proposition et pilotage du système de documentation dans **Confluence**, adopté par toute l'entreprise"
         ]
       },
       "lumiphase": {
         "role": "Stagiaire en tests de fiabilité et conception matérielle",
-        "location": "Stäfa, ZH, Suisse",
+        "location": "Stäfa, Suisse",
         "bullets": [
-          "Réalisation de bancs de test électro-optiques pour composants photoniques intégrés, du choix des instruments aux routines de mesure",
-          "Conception de **PCB** pour la fixation d'échantillons et le routage électrique",
-          "Opérations de laboratoire : configuration des instruments, installation matérielle, développement des routines d'étalonnage"
+          "Réalisation de bancs de test électro-optiques pour composants photoniques intégrés, du choix des instruments aux routines de mesure en **Python**",
+          "Conception de **PCB** pour la fixation d'échantillons et le routage électrique, dont une pour la décharge électrostatique, intégrée aux tests standard",
+          "Configuration des instruments et du matériel, développement de routines d'étalonnage"
         ]
       },
       "mobiEngineer": {
         "role": "Ingénieur matériel",
         "location": "Santa Cruz, SC, Bolivie",
         "bullets": [
-          "Développement produit et coordination logistique avec des partenaires commerciaux chinois"
+          "Coordination produit et logistique avec des fabricants en Chine"
         ]
       },
       "mobiIntern": {
         "role": "Stagiaire ingénieur matériel",
         "location": "Santa Cruz, SC, Bolivie",
         "bullets": [
-          "Intégration de batteries IoT **MQTT** et **CAN** dans les flux de travail existants via des API",
-          "Conception et prototypage d'actionneurs solénoïdes et de **PCB** de contrôle pour la sécurité des batteries de motos électriques"
+          "Participation à l'intégration de batteries **IoT** avec **MQTT** et **CAN** dans le système existant via des API",
+          "Conception et prototypage d'un verrou à solénoïde et de sa **PCB** de commande pour sécuriser les batteries de motos électriques"
         ]
       },
       "realityHc": {
         "role": "Stagiaire en conception mécanique",
         "location": "Santa Cruz, Bolivie",
         "bullets": [
-          "Développement de prototypes rapides pour valider et itérer sur des conceptions d'ingénierie innovantes",
-          "Création de conceptions détaillées de composants avec **SolidWorks** et logiciel CAO pour la fabrication"
+          "Prototypes rapides pour tester et améliorer les conceptions",
+          "Conception détaillée de composants dans **SolidWorks** pour la fabrication"
         ]
       },
       "ucbMechatronics": {
-        "role": "Licence en ingénierie mécatronique",
+        "role": "B.Eng. en mécatronique",
         "location": "Santa Cruz, Bolivie",
-        "note": "GPA 3,7/4\nDiplômé avec mention\nPrésident de la Société scientifique, mandat 2023-2024"
+        "note": "Moyenne 3,7/4\nDiplômé avec mention, meilleurs 5%\nPrésident de la Société scientifique, 2023-2024",
+        "org": "Université catholique bolivienne San Pablo"
       },
       "rotaryExchange": {
         "role": "Étudiant en échange",

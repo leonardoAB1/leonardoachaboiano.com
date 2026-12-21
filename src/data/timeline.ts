@@ -71,7 +71,7 @@ export const timelineEntries: TimelineEntry[] = [
     website: "https://www.mobi.lat",
     coordinates: [-17.7833, -63.1821],
     start: { year: 2024, month: 1 },
-    end: { year: 2024, month: 6 },
+    end: { year: 2024, month: 4 },
     type: "work",
   },
   {

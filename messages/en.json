@@ -119,15 +119,40 @@
       "a2": "A2"
     },
     "skillLabels": {
+      "pcbDesign": "PCB Design",
+      "soldering": "Soldering",
+      "printing3d": "3D Printing",
+      "cncLathe": "CNC Lathe",
+      "laserCutting": "Laser Cutting",
       "industrialInstrumentation": "Industrial Instrumentation"
     },
-    "summary": "Mechatronics engineer with professional experience in robotics, embedded systems, and product design. Skilled in developing innovative solutions for complex engineering challenges, with a strong track record in problem-solving, teamwork, and contributing to advanced technology projects in international environments."
+    "summary": "Mechatronics engineer working on both the software and the hardware of robots. At cryoWrite I develop the ROS2 control software of an automated lab machine, and install and service it on site. Before that, I designed circuit boards and test setups for photonic chips at Lumiphase. In 2026 my team won the ERH Physical AI Hackathon with a wall-climbing robot built in 30 hours.",
+    "pdf": {
+      "summary": "Summary",
+      "workExperience": "Work Experience",
+      "education": "Education",
+      "achievements": "Achievements",
+      "languages": "Languages",
+      "skills": "Skills",
+      "hardSkills": "Hard Skills",
+      "softSkills": "Soft Skills",
+      "nationality": "EU Nationality (B permit)"
+    },
+    "softSkills": [
+      "Time Management",
+      "Lifelong Learning",
+      "Adaptability",
+      "Discipline",
+      "Networking",
+      "Documentation",
+      "Drawing"
+    ]
   },
   "Achievements": {
     "icpc": {
-      "label": "Champion - ICPC Regional Contest",
-      "date": "Aug 2024",
-      "description": "Led a 3-person team to 1st place in Programming Contest"
+      "label": "1st Place, Santa Cruz - ICPC Bolivia",
+      "date": "Jun 2024",
+      "description": "Led a team of 3 in the Santa Cruz round of the national qualifier"
     },
     "diplomaHonour2": {
       "label": "Diploma of Honour",
@@ -135,7 +160,7 @@
       "description": "Granted 2nd place in Mechatronic Eng term 2-2023"
     },
     "cswa": {
-      "label": "Certified SOLIDWORKS Associate (CSWA)",
+      "label": "SOLIDWORKS Associate (CSWA)",
       "date": "Nov 2023",
       "description": "Validates proficiency in 3D CAD modelling"
     },
@@ -172,7 +197,7 @@
     "erhHackathon": {
       "label": "1st Place - ERH Physical AI Hackathon",
       "date": "Oct 2026",
-      "description": "Overall winner and co:prod track winner, Zurich"
+      "description": "Overall and co:prod track winner, Zurich: a wall-climbing robot built in 30 hours by a team of 4"
     }
   },
   "Contact": {
@@ -273,12 +298,12 @@
     "entries": {
       "cryowriteEngineer": {
         "role": "Robotics Engineer",
-        "location": "Basel-Stadt, BS, Switzerland",
+        "location": "Basel, Switzerland",
         "bullets": [
           "Developing the **ROS2** control software of an automated lab machine, from motion control and cameras to the **PyQt** operator interface",
-          "Designing machine control architecture: real-time **PLC** and **EtherCAT** I/O integrated with **ROS2** process software",
+          "Designing the machine control architecture: real-time **PLC** and **EtherCAT** I/O integrated with **ROS2** process software",
           "Built the release pipeline on **GitHub Actions** and the offline updater",
-          "On-site installation, servicing and troubleshooting at client labs"
+          "On-site installation, servicing, and troubleshooting at client labs"
         ],
         "note": "Work GitHub: github.com/leonardoAB-cw"
       },
@@ -287,45 +312,45 @@
         "location": "Basel, Switzerland",
         "bullets": [
           "Designed operator interface components and prototyped **computer vision** for process checks and visual servoing",
-          "Spearheaded the rollout of a company-wide documentation strategy in **Confluence** for internal knowledge sharing"
+          "Proposed and led the documentation system in **Confluence**, adopted across the company"
         ]
       },
       "lumiphase": {
         "role": "Reliability Testing and Hardware Design Intern",
-        "location": "Stäfa, ZH, Switzerland",
+        "location": "Stäfa, Switzerland",
         "bullets": [
-          "Built electro-optical test setups for integrated photonic devices, from instrument selection to measurement routines",
-          "Designed **PCBs** for sample fixation and electrical routing",
-          "Performed lab operations: instrument setup, hardware installation, and calibration routine development"
+          "Built electro-optical test setups for integrated photonic devices, from instrument selection to measurement routines in **Python**",
+          "Designed **PCBs** for sample fixation and electrical routing, including a static discharge test board that became part of the standard tests",
+          "Set up instruments, installed hardware, and developed calibration routines"
         ]
       },
       "mobiEngineer": {
         "role": "Hardware Engineer",
         "location": "Santa Cruz, SC, Bolivia",
         "bullets": [
-          "Facilitated product development and logistics coordination with Chinese business partners"
+          "Coordinated product development and logistics with manufacturers in China"
         ]
       },
       "mobiIntern": {
         "role": "Hardware Engineer Intern",
         "location": "Santa Cruz, SC, Bolivia",
         "bullets": [
-          "Assisted the tech team in integrating **MQTT** and **CAN-based IoT** batteries into the existing workflow through APIs",
-          "Designed and prototyped solenoid actuators and control **PCB** tailored to secure electric motorcycles' batteries"
+          "Helped to integrate **MQTT** and **CAN-based IoT** batteries into the existing system through APIs",
+          "Designed and prototyped a solenoid lock and its control **PCB** to secure the batteries of electric motorcycles"
         ]
       },
       "realityHc": {
         "role": "Mechanical Design Intern",
         "location": "Santa Cruz, Bolivia",
         "bullets": [
-          "Developed rapid prototypes to validate and iterate on innovative engineering designs",
-          "Created detailed component designs using **SolidWorks** and CAD software for manufacturing"
+          "Built rapid prototypes to test and improve engineering designs",
+          "Created detailed component designs in **SolidWorks** for manufacturing"
         ]
       },
       "ucbMechatronics": {
         "role": "B.Eng. Mechatronics Engineering",
         "location": "Santa Cruz, Bolivia",
-        "note": "GPA 3.7/4\nGraduated with Honours\nPresident of the Scientific Society, term 2023-2024"
+        "note": "GPA 3.7/4\nGraduated with Honours, top 5%\nPresident of the Scientific Society, 2023-2024"
       },
       "rotaryExchange": {
         "role": "Exchange Student",

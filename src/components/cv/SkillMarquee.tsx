@@ -31,11 +31,10 @@ export function SkillGrid({ skills }: SkillGridProps): ReactElement {
               <Icon size={ICON_SIZE} />
             ) : (
               <span
-                className="select-none font-semibold leading-none"
-                style={{ fontSize: ICON_SIZE * 0.6 }}
+                className="select-none text-lg font-semibold leading-none"
                 aria-hidden="true"
               >
-                {label.charAt(0).toUpperCase()}
+                {label}
               </span>
             )}
           </div>

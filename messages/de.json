@@ -1,12 +1,12 @@
 {
   "Common": {
-    "role": "Mechatronik-Ingenieur",
-    "close": "Schließen"
+    "role": "Mechatronikingenieur",
+    "close": "Schliessen"
   },
   "Nav": {
     "ariaLabel": "Hauptnavigation",
     "openMenu": "Menü öffnen",
-    "closeMenu": "Menü schließen",
+    "closeMenu": "Menü schliessen",
     "projects": "Projekte",
     "cv": "Lebenslauf",
     "contact": "Kontakt"
@@ -115,19 +115,44 @@
     },
     "languageLevels": {
       "native": "Muttersprache",
-      "fluent": "Fließend",
+      "fluent": "Fliessend",
       "a2": "A2"
     },
     "skillLabels": {
-      "industrialInstrumentation": "Industrielle Instrumentierung"
+      "pcbDesign": "Leiterplattendesign",
+      "soldering": "Löten",
+      "printing3d": "3D-Druck",
+      "cncLathe": "CNC-Drehen",
+      "laserCutting": "Laserschneiden",
+      "industrialInstrumentation": "Industrielle Messtechnik"
     },
-    "summary": "Mechatronikingenieur mit Berufserfahrung in Robotik, eingebetteten Systemen und Produktentwicklung. Spezialisiert auf die Entwicklung innovativer Lösungen für komplexe ingenieurtechnische Herausforderungen, mit einem starken Leistungsnachweis in Problemlösung, Teamarbeit und Beiträgen zu fortschrittlichen Technologieprojekten in internationalen Umgebungen."
+    "summary": "Mechatronikingenieur für Software und Hardware von Robotern. Bei cryoWrite entwickle ich die ROS2-Steuerungssoftware einer automatisierten Labormaschine und installiere und warte sie vor Ort. Davor entwarf ich bei Lumiphase Leiterplatten und Testaufbauten für photonische Chips. 2026 gewann mein Team den ERH Physical AI Hackathon mit einem in 30 Stunden gebauten Kletterroboter.",
+    "pdf": {
+      "summary": "Profil",
+      "workExperience": "Berufserfahrung",
+      "education": "Ausbildung",
+      "achievements": "Auszeichnungen",
+      "languages": "Sprachen",
+      "skills": "Fähigkeiten",
+      "hardSkills": "Fachlich",
+      "softSkills": "Persönlich",
+      "nationality": "EU-Staatsangehörigkeit (Bewilligung B)"
+    },
+    "softSkills": [
+      "Zeitmanagement",
+      "Lebenslanges Lernen",
+      "Anpassungsfähigkeit",
+      "Disziplin",
+      "Networking",
+      "Dokumentation",
+      "Zeichnen"
+    ]
   },
   "Achievements": {
     "icpc": {
-      "label": "Sieger - ICPC Regional Contest",
-      "date": "Aug 2024",
-      "description": "Führte ein 3-köpfiges Team zum 1. Platz im Programmierwettbewerb"
+      "label": "1. Platz, Santa Cruz - ICPC Bolivien",
+      "date": "Jun 2024",
+      "description": "Leitung eines 3er-Teams in der Runde von Santa Cruz der nationalen Qualifikation"
     },
     "diplomaHonour2": {
       "label": "Ehrendiplom",
@@ -135,9 +160,9 @@
       "description": "2. Platz in Mechatronik Semester 2-2023"
     },
     "cswa": {
-      "label": "Certified SOLIDWORKS Associate (CSWA)",
+      "label": "SOLIDWORKS Associate (CSWA)",
       "date": "Nov 2023",
-      "description": "Zertifiziert im 3D-CAD-Modelling mit SolidWorks"
+      "description": "Bestätigt Kenntnisse in 3D-CAD-Modellierung"
     },
     "diplomaHonour1": {
       "label": "Ehrendiplom",
@@ -172,7 +197,7 @@
     "erhHackathon": {
       "label": "1. Platz - ERH Physical AI Hackathon",
       "date": "Okt 2026",
-      "description": "Gesamtsieg und Sieg im co:prod-Track, Zürich"
+      "description": "Gesamtsieg und Sieg im co:prod-Track, Zürich: ein Kletterroboter, in 30 Stunden von einem 4er-Team gebaut"
     }
   },
   "Contact": {
@@ -275,57 +300,58 @@
         "role": "Robotikingenieur",
         "location": "Basel, Schweiz",
         "bullets": [
-          "Entwicklung der **ROS2**-Steuerungssoftware einer automatisierten Labormaschine, von Bewegung und Kameras bis zur **PyQt**-Oberfläche",
-          "Entwurf der Maschinensteuerungsarchitektur: Echtzeit-**SPS** und **EtherCAT**-I/O, integriert mit **ROS2**-Prozesssoftware",
-          "Release-Pipeline mit **GitHub Actions** und Offline-Updater aufgebaut",
-          "Installation, Service und Fehlerbehebung vor Ort in Kundenlaboren"
+          "Entwicklung der **ROS2**-Steuerungssoftware einer automatisierten Labormaschine, von Bewegung und Kameras bis zur Bedienoberfläche in **PyQt**",
+          "Entwurf der Steuerungsarchitektur der Maschine: Echtzeit-**SPS** und **EtherCAT**-I/O, integriert mit der **ROS2**-Prozesssoftware",
+          "Release-Pipeline mit **GitHub Actions** und Offline-Updater",
+          "Installation, Wartung und Fehlerbehebung vor Ort in Kundenlaboren"
         ],
-        "note": "Work GitHub: github.com/leonardoAB-cw"
+        "note": "GitHub (Arbeit): github.com/leonardoAB-cw"
       },
       "cryowriteIntern": {
         "role": "Praktikant Robotik",
         "location": "Basel, Schweiz",
         "bullets": [
-          "Entwurf von Komponenten der Bedienoberfläche und Prototypen für **Computer Vision** zur Prozessprüfung und für Visual Servoing",
-          "Leitete die unternehmensweite Dokumentationsstrategie in Confluence für den internen Wissensaustausch"
+          "Entwurf von Komponenten der Bedienoberfläche und Prototypen für **Computer Vision** zur Prozesskontrolle und für Visual Servoing",
+          "Vorschlag und Leitung des Dokumentationssystems in **Confluence**, von der ganzen Firma übernommen"
         ]
       },
       "lumiphase": {
         "role": "Praktikant Zuverlässigkeitsprüfung & Hardware-Design",
         "location": "Stäfa, Schweiz",
         "bullets": [
-          "Aufbau elektrooptischer Teststände für integrierte photonische Bauelemente, von der Geräteauswahl bis zu Messroutinen",
-          "Entwarf Leiterplatten zur Probenfixierung und elektrischen Leitungsführung",
-          "Laborbetrieb: Geräteeinrichtung, Hardware-Installation, Entwicklung von Kalibrierroutinen"
+          "Aufbau elektrooptischer Teststände für integrierte photonische Bauelemente, von der Geräteauswahl bis zu Messroutinen in **Python**",
+          "Entwurf von **Leiterplatten** zur Probenfixierung und Kontaktierung, darunter eine für Entladungstests (ESD), heute Teil der Standardtests",
+          "Einrichtung von Messgeräten und Hardware, Entwicklung von Kalibrierroutinen"
         ]
       },
       "mobiEngineer": {
         "role": "Hardware-Ingenieur",
         "location": "Santa Cruz, SC, Bolivien",
         "bullets": [
-          "Produktentwicklung und Logistikkoordination mit chinesischen Geschäftspartnern"
+          "Koordination von Produktentwicklung und Logistik mit Herstellern in China"
         ]
       },
       "mobiIntern": {
         "role": "Praktikant Hardware-Engineering",
         "location": "Santa Cruz, SC, Bolivien",
         "bullets": [
-          "Integrierte **MQTT**- und **CAN**-basierte IoT-Batterien über APIs in den bestehenden Workflow",
-          "Entwarf und prototypisierte Magnetaktuatoren und eine Steuer-**PCB** für die Batteriesicherung von Elektromotorrädern"
+          "Mitarbeit an der Integration von **IoT**-Batterien mit **MQTT** und **CAN** in das bestehende System über APIs",
+          "Entwurf und Prototypenbau einer Magnetverriegelung und ihrer Steuerplatine (**PCB**) zur Sicherung der Batterien von Elektromotorrädern"
         ]
       },
       "realityHc": {
         "role": "Praktikant Maschinenkonstruktion",
         "location": "Santa Cruz, Bolivien",
         "bullets": [
-          "Entwickelte Rapid Prototypes zur Validierung und Iteration innovativer Ingenieurkonzepte",
-          "Erstellte detaillierte Bauteilkonstruktionen mit **SolidWorks** und CAD-Software für die Fertigung"
+          "Schnelle Prototypen zum Testen und Verbessern von Entwürfen",
+          "Detaillierte Bauteilkonstruktion in **SolidWorks** für die Fertigung"
         ]
       },
       "ucbMechatronics": {
         "role": "B.Eng. Mechatronik",
         "location": "Santa Cruz, Bolivien",
-        "note": "Notendurchschnitt 3,7/4\nMit Auszeichnung abgeschlossen\nPräsident der Wissenschaftsgesellschaft (2023-2024)"
+        "note": "Notendurchschnitt 3,7/4\nMit Auszeichnung abgeschlossen, beste 5%\nPräsident der Wissenschaftlichen Gesellschaft, 2023-2024",
+        "org": "Katholische Universität Bolivien San Pablo"
       },
       "rotaryExchange": {
         "role": "Austauschschüler",
