@@ -20,6 +20,7 @@ import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { buttonClasses } from "@/components/ui/Button";
 import { Eyebrow, Heading, Text } from "@/components/ui/Typography";
+import { HERO_NAME_ID } from "@/hooks/useHeroNameVisible";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useTypewriter } from "@/hooks/useTypewriter";
 import { Link } from "@/i18n/navigation";
@@ -217,6 +218,7 @@ export function Hero(): ReactElement {
             <m.div variants={item} className="flex flex-col gap-3">
               <Heading
                 as="h1"
+                id={HERO_NAME_ID}
                 size="xl"
                 className="break-normal text-white text-[clamp(1.625rem,6.5vw,3rem)] leading-tight sm:text-[clamp(1.625rem,6.5vw,3rem)]"
               >

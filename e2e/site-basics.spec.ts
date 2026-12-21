@@ -44,3 +44,30 @@ test("cv dates do not depend on the visitor's time zone", async ({
     await context.close();
   }
 });
+
+test("the name shows only once on the home page", async ({ page }) => {
+  await page.goto("/en");
+  const heading = page.getByRole("heading", { level: 1 });
+  const navName = page
+    .getByRole("navigation")
+    .getByRole("link", { name: "Leonardo Acha Boiano" });
+  await expect(heading).toBeInViewport();
+  await expect(navName).toBeHidden();
+
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight));
+  await expect(heading).not.toBeInViewport();
+  await expect(navName).toBeVisible();
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(navName).toBeHidden();
+
+  // Other pages keep the name, and coming back without a reload hides it.
+  await page.getByRole("link", { name: "View CV" }).click();
+  await expect(page).toHaveURL(/\/en\/cv$/);
+  await expect(navName).toBeVisible();
+  await navName.click();
+  await expect(heading).toHaveText("Leonardo Acha Boiano");
+  await expect(navName).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight));
+  await expect(navName).toBeVisible();
+});
