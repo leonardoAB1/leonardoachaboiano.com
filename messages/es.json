@@ -324,19 +324,13 @@
           "Configuración de instrumentos y hardware, y desarrollo de rutinas de calibración"
         ]
       },
-      "mobiEngineer": {
+      "mobi": {
         "role": "Ingeniero de Hardware",
         "location": "Santa Cruz, SC, Bolivia",
         "bullets": [
-          "Coordinación de producto y logística con fabricantes en China"
-        ]
-      },
-      "mobiIntern": {
-        "role": "Pasante de Ingeniería de Hardware",
-        "location": "Santa Cruz, SC, Bolivia",
-        "bullets": [
           "Apoyo en la integración de baterías **IoT** con **MQTT** y **CAN** en el sistema existente mediante APIs",
-          "Diseño y prototipado de un cierre con solenoide y su **PCB** de control para asegurar las baterías de motocicletas eléctricas"
+          "Diseño y prototipado de un cierre con solenoide y su **PCB** de control para asegurar las baterías de motocicletas eléctricas",
+          "Coordinación de producto y logística con fabricantes en China"
         ]
       },
       "realityHc": {

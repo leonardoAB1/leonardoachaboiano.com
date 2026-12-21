@@ -324,19 +324,13 @@
           "Set up instruments, installed hardware, and developed calibration routines"
         ]
       },
-      "mobiEngineer": {
+      "mobi": {
         "role": "Hardware Engineer",
         "location": "Santa Cruz, SC, Bolivia",
         "bullets": [
-          "Coordinated product development and logistics with manufacturers in China"
-        ]
-      },
-      "mobiIntern": {
-        "role": "Hardware Engineer Intern",
-        "location": "Santa Cruz, SC, Bolivia",
-        "bullets": [
           "Helped to integrate **MQTT** and **CAN-based IoT** batteries into the existing system through APIs",
-          "Designed and prototyped a solenoid lock and its control **PCB** to secure the batteries of electric motorcycles"
+          "Designed and prototyped a solenoid lock and its control **PCB** to secure the batteries of electric motorcycles",
+          "Coordinated product development and logistics with manufacturers in China"
         ]
       },
       "realityHc": {

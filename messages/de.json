@@ -324,19 +324,13 @@
           "Einrichtung von Messgeräten und Hardware, Entwicklung von Kalibrierroutinen"
         ]
       },
-      "mobiEngineer": {
+      "mobi": {
         "role": "Hardware-Ingenieur",
         "location": "Santa Cruz, SC, Bolivien",
         "bullets": [
-          "Koordination von Produktentwicklung und Logistik mit Herstellern in China"
-        ]
-      },
-      "mobiIntern": {
-        "role": "Praktikant Hardware-Engineering",
-        "location": "Santa Cruz, SC, Bolivien",
-        "bullets": [
           "Mitarbeit an der Integration von **IoT**-Batterien mit **MQTT** und **CAN** in das bestehende System über APIs",
-          "Entwurf und Prototypenbau einer Magnetverriegelung und ihrer Steuerplatine (**PCB**) zur Sicherung der Batterien von Elektromotorrädern"
+          "Entwurf und Prototypenbau einer Magnetverriegelung und ihrer Steuerplatine (**PCB**) zur Sicherung der Batterien von Elektromotorrädern",
+          "Koordination von Produktentwicklung und Logistik mit Herstellern in China"
         ]
       },
       "realityHc": {

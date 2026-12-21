@@ -324,19 +324,13 @@
           "Configuration des instruments et du matériel, développement de routines d'étalonnage"
         ]
       },
-      "mobiEngineer": {
+      "mobi": {
         "role": "Ingénieur matériel",
         "location": "Santa Cruz, SC, Bolivie",
         "bullets": [
-          "Coordination produit et logistique avec des fabricants en Chine"
-        ]
-      },
-      "mobiIntern": {
-        "role": "Stagiaire ingénieur matériel",
-        "location": "Santa Cruz, SC, Bolivie",
-        "bullets": [
           "Participation à l'intégration de batteries **IoT** avec **MQTT** et **CAN** dans le système existant via des API",
-          "Conception et prototypage d'un verrou à solénoïde et de sa **PCB** de commande pour sécuriser les batteries de motos électriques"
+          "Conception et prototypage d'un verrou à solénoïde et de sa **PCB** de commande pour sécuriser les batteries de motos électriques",
+          "Coordination produit et logistique avec des fabricants en Chine"
         ]
       },
       "realityHc": {

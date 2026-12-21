@@ -29,4 +29,13 @@ describe("formatDateRange", () => {
       });
     });
   }
+
+  it("shows a single year once", () => {
+    expect(formatDateRange({ year: 2024 }, { year: 2024 }, "en", "")).toBe(
+      "2024",
+    );
+    expect(formatDateRange({ year: 2018 }, { year: 2019 }, "en", "")).toBe(
+      "2018 - 2019",
+    );
+  });
 });

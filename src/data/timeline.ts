@@ -57,21 +57,13 @@ export const timelineEntries: TimelineEntry[] = [
     type: "work",
   },
   {
-    id: "mobiEngineer",
+    // Year only: an internship (Feb to Mar) and a contract (Jun to Jul).
+    id: "mobi",
     org: "Mobi Latam",
     website: "https://www.mobi.lat",
     coordinates: [-17.7833, -63.1821],
-    start: { year: 2024, month: 6 },
-    end: { year: 2024, month: 7 },
-    type: "work",
-  },
-  {
-    id: "mobiIntern",
-    org: "Mobi Latam",
-    website: "https://www.mobi.lat",
-    coordinates: [-17.7833, -63.1821],
-    start: { year: 2024, month: 1 },
-    end: { year: 2024, month: 4 },
+    start: { year: 2024 },
+    end: { year: 2024 },
     type: "work",
   },
   {
