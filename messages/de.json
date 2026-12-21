@@ -42,7 +42,7 @@
         "Technik-Nerd",
         "Maker"
       ],
-      "intro": "Ich arbeite an Elektronikdesign, eingebetteter Firmware, Steuerungssystemen und Maschinenbau, von Leiterplatten bis zu funktionierenden Mechanismen.",
+      "intro": "Ich entwickle Robotiksoftware in ROS2, entwerfe Elektronik und baue die Mechanik dazu.",
       "viewCv": "Lebenslauf ansehen",
       "getInTouch": "Kontakt aufnehmen"
     },
@@ -72,7 +72,8 @@
       }
     },
     "FeaturedProjects": {
-      "heading": "Ausgewählte Projekte"
+      "heading": "Ausgewählte Projekte",
+      "viewAll": "Alle Projekte"
     },
     "ContactCTA": {
       "heading": "Lass uns etwas Spannendes bauen.",
@@ -221,8 +222,17 @@
       "description": "Mobiler Roboter mit eigener Leiterplatte, 3D-gedruckten DFMA-Teilen und geschlossener Motorregelung mit 5% Fehlertoleranz"
     },
     "microQuadruped": {
-      "title": "Mikro-Vierbeiner-Roboter",
-      "description": "Erschwinglicher Vierbeiner mit vollständiger Kinematikanalyse in MATLAB und SolidWorks, validiert durch Simulation und physische Tests"
+      "title": "Mikro-Vierbeiner",
+      "description": "Ein günstiger Roboter mit zwölf Servos, der Studierenden die Kinematik von Laufrobotern greifbar macht.",
+      "context": "Universidad Católica Boliviana, 2023 bis 2024",
+      "role": "Mechanik, Kinematik und 3D-Druck, in einem Team von vier Studierenden",
+      "problem": "Laufroboter werden meist mit Büchern und Simulatoren gelehrt, weil echte teuer sind.",
+      "work": [
+        "Wir entwarfen die Struktur nach den Kosten, mit drei Servos pro Bein",
+        "Wir leiteten die Vorwärts- und Rückwärtskinematik in MATLAB her und wählten die Servos anhand der Kraftanalyse",
+        "Wir übertrugen die Kinematik in C auf einen ESP32, mit Steuerung der Gelenke über WLAN"
+      ],
+      "result": "Ein funktionierender Prototyp, den andere Studierendenteams nachbauen können. Entwurf, Simulationen und Firmware sind öffentlich."
     },
     "smokeDetectorCamera": {
       "title": "Rauchmelder-Kamera",
@@ -234,7 +244,16 @@
     },
     "hotPlate": {
       "title": "Heizplatte zum SMD-Löten",
-      "description": "SMD-Reflow-Heizplatte mit in MATLAB entworfenem Temperaturregler, der einer Reflow-Kurve folgen oder einen Sollwert halten kann"
+      "description": "Eine Heizplatte, die einer Temperaturkurve zum Löten folgt oder eine feste Temperatur hält.",
+      "context": "Studentenprojekt, 2024",
+      "role": "Modellierung, Regelung und Elektronik",
+      "problem": "Kleine oberflächenmontierte Bauteile brauchen zum Löten eine genaue Temperaturkurve, und gekaufte Reflow-Öfen sind für Studierende teuer.",
+      "work": [
+        "Ich modellierte in MATLAB, wie sich die Platte erwärmt und abkühlt",
+        "Auf diesem Modell entwarf ich den Temperaturregler",
+        "Den Regler übertrug ich auf einen Arduino"
+      ],
+      "result": "Die Platte folgt einer Reflow-Kurve oder hält eine feste Temperatur."
     },
     "canCrusher": {
       "title": "Dosenpressen-System",
@@ -242,7 +261,7 @@
     },
     "batteryTrolley": {
       "title": "Tragbarer Batteriewagen",
-      "description": "Im Feld getesteter Wagen unter 20 kg, der 200-250 kg Batterien trägt, in SolidWorks belastungssimuliert und von Swiss Contact in Produktion gebracht"
+      "description": "Im Feld getesteter Wagen unter 20 kg für 200-250 kg Batterien, mit Festigkeitsberechnung in SolidWorks, gebaut zur Weiterentwicklung durch Swiss Contact"
     },
     "temperatureAlarm": {
       "title": "Analoger Temperaturalarm",
@@ -256,7 +275,69 @@
     "metaDescription": "Engineering-Portfolio von Leonardo Acha Boiano - Robotik, eingebettete Systeme, Leiterplattendesign und Maschinenbau",
     "eyebrow": "Portfolio",
     "heading": "Projekte",
-    "description": "Eine Auswahl von Ingenieurprojekten aus den Bereichen Robotik, eingebettete Systeme, Elektronik und Maschinenbau"
+    "description": "Roboter, Elektronik und Mechanismen, die ich bei der Arbeit, an Hackathons und an der Universität gebaut habe",
+    "talos": {
+      "title": "TALOS, ein kletternder Roboter",
+      "description": "Fährt in jede Richtung, spreizt sich zwischen zwei Wänden und klettert hoch. Sieger des ERH Physical AI Hackathon 2026.",
+      "context": "ERH Physical AI Hackathon, Zürich, Oktober 2026",
+      "role": "Software und Elektronik, zu zweit, in einem Viererteam",
+      "problem": "Die meisten Roboter mit Rädern bleiben an der ersten Wand stehen. Wir wollten einen, der auf dem Boden fährt und dann klettert, in 30 Stunden und mit günstigen Servos.",
+      "work": [
+        "Mit vier Mecanum-Rädern fährt der Roboter seitwärts und dreht auf der Stelle",
+        "Ein Gelenk mit Zahnrädern öffnet den Körper, bis die Räder gegen zwei Wände drücken, und der Roboter klettert dazwischen hoch",
+        "Der Roboter durchläuft klare Modi: frei, ausrichten, klemmen und klettern",
+        "Er läuft mit ROS2 auf einem Raspberry Pi 5 und wird vom Handy mit Livekamera gesteuert"
+      ],
+      "result": "Gesamtsieg und Sieg im co:prod-Track."
+    },
+    "sortingCell": {
+      "title": "Sortierzelle mit Roboterarm",
+      "description": "Ein kleiner Arm greift Legosteine, ein Kameramodell findet die defekten, und der Arm sortiert sie. Alles läuft auf einem Laptop.",
+      "context": "Intel Physical AI Challenge, Zürich, Dezember 2026",
+      "role": "Software, in einem Viererteam",
+      "problem": "Teile mit gelernten Modellen greifen, prüfen und sortieren, auf einem Laptop und ohne entfernten Server.",
+      "work": [
+        "Ein SO-101-Arm greift die Steine mit einem Modell, das mit unseren eigenen Aufnahmen trainiert wurde",
+        "Ein Modell zur Anomalieerkennung an der Prüfkamera unterscheidet perfekte von defekten Steinen",
+        "OpenVINO verteilt die Arbeit auf Prozessor, Grafikeinheit und KI-Einheit des Laptops",
+        "Nebenbei haben wir zwei Probleme in Physical AI Studio behoben"
+      ],
+      "result": "In drei Tagen gebaut. Code und Dokumentation sind öffentlich."
+    },
+    "chipTestBoard": {
+      "title": "Testplatine für photonische Chips",
+      "description": "Eine Leiterplatte, die Tests mit elektrostatischer Entladung an nur 20 Mikrometer entfernten Kontakten wiederholbar macht.",
+      "context": "Lumiphase, 2024 bis 2025",
+      "role": "Entwurf der Platine",
+      "problem": "Photonische Chips mussten auf elektrostatische Entladung getestet werden. Die Kontakte lagen 20 Mikrometer auseinander, und die Spitze der Prüfpistole war 4 Millimeter breit.",
+      "work": [
+        "Ich entwarf eine Leiterplatte, die die winzigen Kontakte auf eine Grösse bringt, die die Spitze erreicht",
+        "Sacklöcher führen die Spitze jedes Mal an dieselbe Stelle"
+      ],
+      "result": "Stabiler, wiederholbarer Kontakt. Die Platine wurde Teil der Standardtests."
+    },
+    "labels": {
+      "main": "Hauptprojekte",
+      "more": "Studentenprojekte",
+      "filter": "Projekte filtern",
+      "problem": "Problem",
+      "work": "Was wir gemacht haben",
+      "workOwn": "Was ich gemacht habe",
+      "result": "Ergebnis",
+      "role": "Mein Teil",
+      "technologies": "Technologien",
+      "links": "Links",
+      "code": "Quellcode",
+      "post": "Beitrag zum Sieg",
+      "back": "Alle Projekte"
+    },
+    "groups": {
+      "all": "Alle",
+      "robotics": "Robotik",
+      "electronics": "Elektronik",
+      "mechanics": "Mechanik",
+      "software": "Software"
+    }
   },
   "Posts": {
     "smdHotPlate": {
