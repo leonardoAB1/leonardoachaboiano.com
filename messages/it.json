@@ -120,15 +120,40 @@
       "a2": "A2"
     },
     "skillLabels": {
-      "industrialInstrumentation": "Strumentazione Industriale"
+      "pcbDesign": "Progettazione PCB",
+      "soldering": "Saldatura",
+      "printing3d": "Stampa 3D",
+      "cncLathe": "Tornio CNC",
+      "laserCutting": "Taglio laser",
+      "industrialInstrumentation": "Strumentazione industriale"
     },
-    "summary": "Ingegnere meccatronico con esperienza professionale in robotica, sistemi embedded e design di prodotto. Specializzato nello sviluppo di soluzioni innovative per sfide ingegneristiche complesse, con un solido track record nel problem-solving, nel lavoro di squadra e nel contributo a progetti tecnologici avanzati in ambienti internazionali."
+    "summary": "Generalista per scelta: lavoro tra meccanica, elettronica e software. Cerco la soluzione appropriata, quella che rispetta le specifiche e che altri possono costruire, mantenere e riparare. Metto tutto per iscritto, così chi viene dopo non riparte da zero.",
+    "pdf": {
+      "summary": "Profilo",
+      "workExperience": "Esperienza lavorativa",
+      "education": "Istruzione",
+      "achievements": "Riconoscimenti",
+      "languages": "Lingue",
+      "skills": "Competenze",
+      "hardSkills": "Tecniche",
+      "softSkills": "Personali",
+      "nationality": "Cittadinanza UE (permesso B)"
+    },
+    "softSkills": [
+      "Gestione del tempo",
+      "Apprendimento continuo",
+      "Adattabilità",
+      "Disciplina",
+      "Networking",
+      "Documentazione",
+      "Disegno"
+    ]
   },
   "Achievements": {
     "icpc": {
-      "label": "Campione - Concorso Regionale ICPC",
-      "date": "ago 2024",
-      "description": "Ha guidato un team di 3 persone al 1° posto nel Concorso di Programmazione"
+      "label": "1° posto, Santa Cruz - ICPC Bolivia",
+      "date": "giu 2024",
+      "description": "Guida di un team di 3 persone nella fase di Santa Cruz delle qualificazioni nazionali"
     },
     "diplomaHonour2": {
       "label": "Diploma d'Onore",
@@ -136,7 +161,7 @@
       "description": "2° posto in Ing. Meccatronica semestre 2-2023"
     },
     "cswa": {
-      "label": "Certified SOLIDWORKS Associate (CSWA)",
+      "label": "SOLIDWORKS Associate (CSWA)",
       "date": "nov 2023",
       "description": "Certifica la competenza nella modellazione 3D CAD"
     },
@@ -173,7 +198,7 @@
     "erhHackathon": {
       "label": "1° posto - ERH Physical AI Hackathon",
       "date": "ott 2026",
-      "description": "Vincitore assoluto e del track co:prod, Zurigo"
+      "description": "Vincitore assoluto e del track co:prod, Zurigo: un robot che si arrampica sui muri, costruito in 30 ore da un team di 4"
     }
   },
   "Contact": {
@@ -356,57 +381,52 @@
         "role": "Ingegnere Robotico",
         "location": "Basilea, Svizzera",
         "bullets": [
-          "Sviluppo del software di controllo **ROS2** di una macchina da laboratorio automatizzata, dal movimento all'interfaccia **PyQt**",
-          "Progettazione dell'architettura di controllo: **PLC** in tempo reale e I/O **EtherCAT** integrati con software di processo **ROS2**",
+          "Sviluppo del software di controllo **ROS2** di una macchina da laboratorio automatizzata, dal movimento e dalle telecamere all'interfaccia operatore **PyQt**",
+          "Progettazione dell'architettura di controllo della macchina: **PLC** in tempo reale e I/O **EtherCAT** integrati con il software di processo **ROS2**",
           "Pipeline di release su **GitHub Actions** e aggiornamento offline",
-          "Installazione, assistenza e risoluzione dei guasti in loco presso i clienti"
+          "Installazione, assistenza e riparazione in loco nei laboratori clienti"
         ],
-        "note": "Work GitHub: github.com/leonardoAB-cw"
+        "note": "GitHub di lavoro: github.com/leonardoAB-cw"
       },
       "cryowriteIntern": {
         "role": "Tirocinante in Robotica",
         "location": "Basilea, Svizzera",
         "bullets": [
-          "Progettazione di componenti dell'interfaccia operatore e prototipazione di **visione artificiale** per il controllo di processo e il visual servoing",
-          "Ho guidato la strategia di documentazione aziendale in Confluence per la condivisione interna delle conoscenze"
+          "Progettazione dell'interfaccia operatore e prototipi di **visione artificiale** per il controllo di processo e il visual servoing",
+          "Proposta e guida del sistema di documentazione in **Confluence**, adottato da tutta l'azienda"
         ]
       },
       "lumiphase": {
         "role": "Tirocinante in Test di Affidabilità e Progettazione Hardware",
         "location": "Stäfa, Svizzera",
         "bullets": [
-          "Realizzazione di banchi di prova elettro-ottici per dispositivi fotonici integrati, dalla scelta degli strumenti alle routine di misura",
-          "Ho progettato PCB per il fissaggio dei campioni e l'instradamento elettrico",
-          "Operazioni di laboratorio: configurazione strumenti, installazione hardware, sviluppo di routine di calibrazione"
+          "Realizzazione di banchi di prova elettro-ottici per dispositivi fotonici integrati, dalla scelta degli strumenti alle routine di misura in **Python**",
+          "Progettazione di **PCB** per il fissaggio dei campioni e i collegamenti elettrici, tra cui una per la scarica elettrostatica, entrata nei test standard",
+          "Configurazione di strumenti e hardware, sviluppo di routine di calibrazione"
         ]
       },
-      "mobiEngineer": {
+      "mobi": {
         "role": "Ingegnere Hardware",
         "location": "Santa Cruz, SC, Bolivia",
         "bullets": [
-          "Sviluppo prodotto e coordinamento logistico con partner commerciali cinesi"
-        ]
-      },
-      "mobiIntern": {
-        "role": "Tirocinante in Ingegneria Hardware",
-        "location": "Santa Cruz, SC, Bolivia",
-        "bullets": [
-          "Ho integrato batterie IoT basate su **MQTT** e **CAN** nel flusso di lavoro esistente tramite API",
-          "Ho progettato e prototipato attuatori a solenoide e la **PCB** di controllo per la sicurezza delle batterie di motociclette elettriche"
+          "Supporto all'integrazione di batterie **IoT** con **MQTT** e **CAN** nel sistema esistente tramite API",
+          "Progettazione e prototipazione di una serratura a solenoide e della sua **PCB** di controllo per proteggere le batterie di moto elettriche",
+          "Coordinamento di prodotto e logistica con produttori in Cina"
         ]
       },
       "realityHc": {
         "role": "Tirocinante in Progettazione Meccanica",
         "location": "Santa Cruz, Bolivia",
         "bullets": [
-          "Sviluppò prototipi rapidi per validare e iterare su design ingegneristici innovativi",
-          "Creò design dettagliati di componenti usando **SolidWorks** e software CAD per la produzione"
+          "Prototipi rapidi per testare e migliorare i progetti",
+          "Progettazione dettagliata di componenti in **SolidWorks** per la produzione"
         ]
       },
       "ucbMechatronics": {
         "role": "Laurea in Ingegneria Meccatronica",
         "location": "Santa Cruz, Bolivia",
-        "note": "Media 3.7/4\nLaureato con Lode\nPresidente della Società Scientifica (2023-2024)"
+        "note": "Media 3,7/4\nLaurea con menzione d'onore, miglior 5%\nPresidente della Società Scientifica, 2023-2024",
+        "org": "Università Cattolica Boliviana San Pablo"
       },
       "rotaryExchange": {
         "role": "Studente in Scambio",

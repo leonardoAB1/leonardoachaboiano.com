@@ -23,7 +23,7 @@ function formatMark(mark: DateMark, locale: string, withYear = true): string {
 //   - ongoing:           "Aug 2025 - Present"
 //   - same calendar year: "Feb - Jul 2025"   (start year omitted)
 //   - spanning years:     "Aug 2024 - Jan 2025"
-//   - year-only ranges:   "2018 - 2019"
+//   - year-only ranges:   "2018 - 2019", or "2024" within one year
 export function formatDateRange(
   start: DateMark,
   end: TimelineDate,
@@ -32,6 +32,9 @@ export function formatDateRange(
 ): string {
   if (end === "present") {
     return `${formatMark(start, locale)} - ${presentLabel}`;
+  }
+  if (start.year === end.year && start.month == null && end.month == null) {
+    return String(start.year);
   }
   if (start.year === end.year && start.month != null && end.month != null) {
     return `${formatMark(start, locale, false)} - ${formatMark(end, locale)}`;

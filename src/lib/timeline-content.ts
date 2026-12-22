@@ -4,6 +4,7 @@ import { formatDateRange } from "@/lib/format-date-range";
 // Translatable text for a timeline entry, stored under Timeline.entries.<id>.
 export interface TimelineContent {
   role: string;
+  org?: string; // only when the organization has a localized name
   location: string;
   note?: string;
   bullets?: string[];
@@ -11,7 +12,9 @@ export interface TimelineContent {
 
 // A timeline entry with its translated text and formatted date range merged in,
 // ready to render.
-export interface ResolvedTimelineEntry extends TimelineEntry, TimelineContent {
+export interface ResolvedTimelineEntry
+  extends TimelineEntry,
+    Omit<TimelineContent, "org"> {
   dateRange: string;
 }
 
@@ -34,6 +37,7 @@ export function resolveTimelineEntry(
   return {
     ...entry,
     ...content,
+    org: content.org ?? entry.org,
     dateRange: formatDateRange(entry.start, entry.end, locale, t("present")),
   };
 }

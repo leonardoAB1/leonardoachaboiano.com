@@ -4,10 +4,10 @@ import { renderToBuffer } from "@react-pdf/renderer";
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { createElement } from "react";
-import { CVDocument } from "@/components/cv/pdf/CVDocument";
+import { CVDocument, type CVLabels } from "@/components/cv/pdf/CVDocument";
 import { achievementKeys } from "@/data/achievements";
-import { hardSkills, softSkills } from "@/data/cv-pdf-skills";
 import { languages as languageEntries } from "@/data/languages";
+import { allSkills, translatedSkillKeys } from "@/data/skills";
 import { timelineEntries } from "@/data/timeline";
 import type { Locale } from "@/i18n/routing";
 import { siteConfig, socialLinks } from "@/lib/constants";
@@ -20,10 +20,11 @@ export async function GET(
 ) {
   const { locale } = await params;
 
-  const [tTimeline, tCV, tAchievements] = await Promise.all([
+  const [tTimeline, tCV, tAchievements, tCommon] = await Promise.all([
     getTranslations({ locale: locale as Locale, namespace: "Timeline" }),
     getTranslations({ locale: locale as Locale, namespace: "CV" }),
     getTranslations({ locale: locale as Locale, namespace: "Achievements" }),
+    getTranslations({ locale: locale as Locale, namespace: "Common" }),
   ]);
 
   const workEntries = timelineEntries
@@ -63,7 +64,8 @@ export async function GET(
   const pdfBuffer = await renderToBuffer(
     createElement(CVDocument, {
       name: siteConfig.name,
-      title: siteConfig.title,
+      title: tCommon("role"),
+      labels: tCV.raw("pdf") as CVLabels,
       email: siteConfig.email,
       phone: siteConfig.phone,
       location: tCV("location"),
@@ -75,8 +77,11 @@ export async function GET(
       educationEntries,
       achievements,
       languages,
-      hardSkills,
-      softSkills,
+      hardSkills: allSkills.map((skill) => {
+        const key = translatedSkillKeys[skill];
+        return key ? tCV(`skillLabels.${key}`) : skill;
+      }),
+      softSkills: tCV.raw("softSkills") as string[],
       photoDataUrl,
       qr,
     }),
@@ -85,7 +90,7 @@ export async function GET(
   return new NextResponse(new Uint8Array(pdfBuffer), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": 'inline; filename="CV_LEONARDO_ACHA_BOIANO.pdf"',
+      "Content-Disposition": `inline; filename="leonardo-acha-boiano-cv-${locale}.pdf"`,
     },
   });
 }
