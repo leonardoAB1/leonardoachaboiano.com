@@ -28,3 +28,19 @@ test("cv globe renders on desktop only", async ({ page }, testInfo) => {
     path: testInfo.outputPath(`cv-${testInfo.project.name}.png`),
   });
 });
+
+// The places line shows on every viewport, with country names translated by
+// the browser for each language.
+test("cv lists the countries he has been to", async ({ page }) => {
+  await page.goto("/en/cv");
+  const places = page.getByRole("list", { name: "Places I've been" });
+  await expect(places.getByText("Poland", { exact: true })).toBeVisible();
+  await expect(places.getByRole("listitem")).toHaveCount(21);
+
+  await page.goto("/es/cv");
+  await expect(
+    page
+      .getByRole("list", { name: "Lugares donde he estado" })
+      .getByText("Polonia", { exact: true }),
+  ).toBeVisible();
+});
