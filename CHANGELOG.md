@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.19.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.18.0...v1.19.0) (2026-12-22)
+
+
+### Features
+
+* deliver contact form messages by email ([#388](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/388)) ([de6d489](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/de6d489a1f89bd605114af55d9ede1f040cd7880))
+* name on the home page and detailed project pages ([#386](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/386)) ([b60db81](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/b60db81f34f6170b57b988fec635307cc58605f9))
+* translate the whole cv pdf and correct its content ([#385](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/385)) ([71b5a0a](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/71b5a0aa3d70ac1b5f0292127f099ae559cbc295))
+
+
+### Bug Fixes
+
+* repair contact form, cv dates, projects link, and sitemap ([#384](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/384)) ([e02efb4](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/e02efb420bb6a63e8439cb043bc0ac02e4c5ecd4))
+
 ## [1.18.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.17.1...v1.18.0) (2026-07-26)
 
 
