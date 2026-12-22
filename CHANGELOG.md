@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.21.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.20.1...v1.21.0) (2026-12-22)
+
+
+### Features
+
+* tell the project pages as stories with pictures ([#400](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/400)) ([b484f0d](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/b484f0dd6a1d2c37a7d944f9cf31a8ed5b75a1a6))
+
 ## [1.20.1](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.20.0...v1.20.1) (2026-12-22)
 
 
