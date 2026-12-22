@@ -1,12 +1,12 @@
 {
   "Common": {
-    "role": "Mechatronik-Ingenieur",
-    "close": "Schließen"
+    "role": "Mechatronikingenieur",
+    "close": "Schliessen"
   },
   "Nav": {
     "ariaLabel": "Hauptnavigation",
     "openMenu": "Menü öffnen",
-    "closeMenu": "Menü schließen",
+    "closeMenu": "Menü schliessen",
     "projects": "Projekte",
     "cv": "Lebenslauf",
     "contact": "Kontakt"
@@ -42,7 +42,7 @@
         "Technik-Nerd",
         "Maker"
       ],
-      "intro": "Ich arbeite an Elektronikdesign, eingebetteter Firmware, Steuerungssystemen und Maschinenbau, von Leiterplatten bis zu funktionierenden Mechanismen.",
+      "intro": "Ich entwickle Robotiksoftware in ROS2, entwerfe Elektronik und baue die Mechanik dazu.",
       "viewCv": "Lebenslauf ansehen",
       "getInTouch": "Kontakt aufnehmen"
     },
@@ -72,7 +72,8 @@
       }
     },
     "FeaturedProjects": {
-      "heading": "Ausgewählte Projekte"
+      "heading": "Ausgewählte Projekte",
+      "viewAll": "Alle Projekte"
     },
     "ContactCTA": {
       "heading": "Lass uns etwas Spannendes bauen.",
@@ -115,19 +116,44 @@
     },
     "languageLevels": {
       "native": "Muttersprache",
-      "fluent": "Fließend",
+      "fluent": "Fliessend",
       "a2": "A2"
     },
     "skillLabels": {
-      "industrialInstrumentation": "Industrielle Instrumentierung"
+      "pcbDesign": "Leiterplattendesign",
+      "soldering": "Löten",
+      "printing3d": "3D-Druck",
+      "cncLathe": "CNC-Drehen",
+      "laserCutting": "Laserschneiden",
+      "industrialInstrumentation": "Industrielle Messtechnik"
     },
-    "summary": "Mechatronikingenieur mit Berufserfahrung in Robotik, eingebetteten Systemen und Produktentwicklung. Spezialisiert auf die Entwicklung innovativer Lösungen für komplexe ingenieurtechnische Herausforderungen, mit einem starken Leistungsnachweis in Problemlösung, Teamarbeit und Beiträgen zu fortschrittlichen Technologieprojekten in internationalen Umgebungen."
+    "summary": "Generalist aus Überzeugung: Ich arbeite an Mechanik, Elektronik und Software. Ich suche die richtige Lösung: eine, die die Spezifikationen erfüllt und die andere bauen, warten und reparieren können. Ich halte alles schriftlich fest, damit die nächste Person nicht bei null anfängt.",
+    "pdf": {
+      "summary": "Profil",
+      "workExperience": "Berufserfahrung",
+      "education": "Ausbildung",
+      "achievements": "Auszeichnungen",
+      "languages": "Sprachen",
+      "skills": "Fähigkeiten",
+      "hardSkills": "Fachlich",
+      "softSkills": "Persönlich",
+      "nationality": "EU-Staatsangehörigkeit (Bewilligung B)"
+    },
+    "softSkills": [
+      "Zeitmanagement",
+      "Lebenslanges Lernen",
+      "Anpassungsfähigkeit",
+      "Disziplin",
+      "Networking",
+      "Dokumentation",
+      "Zeichnen"
+    ]
   },
   "Achievements": {
     "icpc": {
-      "label": "Sieger - ICPC Regional Contest",
-      "date": "Aug 2024",
-      "description": "Führte ein 3-köpfiges Team zum 1. Platz im Programmierwettbewerb"
+      "label": "1. Platz, Santa Cruz - ICPC Bolivien",
+      "date": "Jun 2024",
+      "description": "Leitung eines 3er-Teams in der Runde von Santa Cruz der nationalen Qualifikation"
     },
     "diplomaHonour2": {
       "label": "Ehrendiplom",
@@ -135,9 +161,9 @@
       "description": "2. Platz in Mechatronik Semester 2-2023"
     },
     "cswa": {
-      "label": "Certified SOLIDWORKS Associate (CSWA)",
+      "label": "SOLIDWORKS Associate (CSWA)",
       "date": "Nov 2023",
-      "description": "Zertifiziert im 3D-CAD-Modelling mit SolidWorks"
+      "description": "Bestätigt Kenntnisse in 3D-CAD-Modellierung"
     },
     "diplomaHonour1": {
       "label": "Ehrendiplom",
@@ -172,7 +198,7 @@
     "erhHackathon": {
       "label": "1. Platz - ERH Physical AI Hackathon",
       "date": "Okt 2026",
-      "description": "Gesamtsieg und Sieg im co:prod-Track, Zürich"
+      "description": "Gesamtsieg und Sieg im co:prod-Track, Zürich: ein Kletterroboter, in 30 Stunden von einem 4er-Team gebaut"
     }
   },
   "Contact": {
@@ -221,8 +247,17 @@
       "description": "Mobiler Roboter mit eigener Leiterplatte, 3D-gedruckten DFMA-Teilen und geschlossener Motorregelung mit 5% Fehlertoleranz"
     },
     "microQuadruped": {
-      "title": "Mikro-Vierbeiner-Roboter",
-      "description": "Erschwinglicher Vierbeiner mit vollständiger Kinematikanalyse in MATLAB und SolidWorks, validiert durch Simulation und physische Tests"
+      "title": "Mikro-Vierbeiner",
+      "description": "Ein günstiger Roboter mit zwölf Servos, der Studierenden die Kinematik von Laufrobotern greifbar macht.",
+      "context": "Universidad Católica Boliviana, 2023 bis 2024",
+      "role": "Mechanik, Kinematik und 3D-Druck, in einem Team von vier Studierenden",
+      "problem": "Laufroboter werden meist mit Büchern und Simulatoren gelehrt, weil echte teuer sind.",
+      "work": [
+        "Wir entwarfen die Struktur nach den Kosten, mit drei Servos pro Bein",
+        "Wir leiteten die Vorwärts- und Rückwärtskinematik in MATLAB her und wählten die Servos anhand der Kraftanalyse",
+        "Wir übertrugen die Kinematik in C auf einen ESP32, mit Steuerung der Gelenke über WLAN"
+      ],
+      "result": "Ein funktionierender Prototyp, den andere Studierendenteams nachbauen können. Entwurf, Simulationen und Firmware sind öffentlich."
     },
     "smokeDetectorCamera": {
       "title": "Rauchmelder-Kamera",
@@ -234,7 +269,16 @@
     },
     "hotPlate": {
       "title": "Heizplatte zum SMD-Löten",
-      "description": "SMD-Reflow-Heizplatte mit in MATLAB entworfenem Temperaturregler, der einer Reflow-Kurve folgen oder einen Sollwert halten kann"
+      "description": "Eine Heizplatte, die einer Temperaturkurve zum Löten folgt oder eine feste Temperatur hält.",
+      "context": "Studentenprojekt, 2024",
+      "role": "Modellierung, Regelung und Elektronik",
+      "problem": "Kleine oberflächenmontierte Bauteile brauchen zum Löten eine genaue Temperaturkurve, und gekaufte Reflow-Öfen sind für Studierende teuer.",
+      "work": [
+        "Ich modellierte in MATLAB, wie sich die Platte erwärmt und abkühlt",
+        "Auf diesem Modell entwarf ich den Temperaturregler",
+        "Den Regler übertrug ich auf einen Arduino"
+      ],
+      "result": "Die Platte folgt einer Reflow-Kurve oder hält eine feste Temperatur."
     },
     "canCrusher": {
       "title": "Dosenpressen-System",
@@ -242,7 +286,7 @@
     },
     "batteryTrolley": {
       "title": "Tragbarer Batteriewagen",
-      "description": "Im Feld getesteter Wagen unter 20 kg, der 200-250 kg Batterien trägt, in SolidWorks belastungssimuliert und von Swiss Contact in Produktion gebracht"
+      "description": "Im Feld getesteter Wagen unter 20 kg für 200-250 kg Batterien, mit Festigkeitsberechnung in SolidWorks, gebaut zur Weiterentwicklung durch Swiss Contact"
     },
     "temperatureAlarm": {
       "title": "Analoger Temperaturalarm",
@@ -256,7 +300,69 @@
     "metaDescription": "Engineering-Portfolio von Leonardo Acha Boiano - Robotik, eingebettete Systeme, Leiterplattendesign und Maschinenbau",
     "eyebrow": "Portfolio",
     "heading": "Projekte",
-    "description": "Eine Auswahl von Ingenieurprojekten aus den Bereichen Robotik, eingebettete Systeme, Elektronik und Maschinenbau"
+    "description": "Roboter, Elektronik und Mechanismen, die ich bei der Arbeit, an Hackathons und an der Universität gebaut habe",
+    "talos": {
+      "title": "TALOS, ein kletternder Roboter",
+      "description": "Fährt in jede Richtung, spreizt sich zwischen zwei Wänden und klettert hoch. Sieger des ERH Physical AI Hackathon 2026.",
+      "context": "ERH Physical AI Hackathon, Zürich, Oktober 2026",
+      "role": "Software und Elektronik, zu zweit, in einem Viererteam",
+      "problem": "Die meisten Roboter mit Rädern bleiben an der ersten Wand stehen. Wir wollten einen, der auf dem Boden fährt und dann klettert, in 30 Stunden und mit günstigen Servos.",
+      "work": [
+        "Mit vier Mecanum-Rädern fährt der Roboter seitwärts und dreht auf der Stelle",
+        "Ein Gelenk mit Zahnrädern öffnet den Körper, bis die Räder gegen zwei Wände drücken, und der Roboter klettert dazwischen hoch",
+        "Der Roboter durchläuft klare Modi: frei, ausrichten, klemmen und klettern",
+        "Er läuft mit ROS2 auf einem Raspberry Pi 5 und wird vom Handy mit Livekamera gesteuert"
+      ],
+      "result": "Gesamtsieg und Sieg im co:prod-Track."
+    },
+    "sortingCell": {
+      "title": "Sortierzelle mit Roboterarm",
+      "description": "Ein kleiner Arm greift Legosteine, ein Kameramodell findet die defekten, und der Arm sortiert sie. Alles läuft auf einem Laptop.",
+      "context": "Intel Physical AI Challenge, Zürich, Dezember 2026",
+      "role": "Software, in einem Viererteam",
+      "problem": "Teile mit gelernten Modellen greifen, prüfen und sortieren, auf einem Laptop und ohne entfernten Server.",
+      "work": [
+        "Ein SO-101-Arm greift die Steine mit einem Modell, das mit unseren eigenen Aufnahmen trainiert wurde",
+        "Ein Modell zur Anomalieerkennung an der Prüfkamera unterscheidet perfekte von defekten Steinen",
+        "OpenVINO verteilt die Arbeit auf Prozessor, Grafikeinheit und KI-Einheit des Laptops",
+        "Nebenbei haben wir zwei Probleme in Physical AI Studio behoben"
+      ],
+      "result": "In drei Tagen gebaut. Code und Dokumentation sind öffentlich."
+    },
+    "chipTestBoard": {
+      "title": "Testplatine für photonische Chips",
+      "description": "Eine Leiterplatte, die Tests mit elektrostatischer Entladung an nur 20 Mikrometer entfernten Kontakten wiederholbar macht.",
+      "context": "Lumiphase, 2024 bis 2025",
+      "role": "Entwurf der Platine",
+      "problem": "Photonische Chips mussten auf elektrostatische Entladung getestet werden. Die Kontakte lagen 20 Mikrometer auseinander, und die Spitze der Prüfpistole war 4 Millimeter breit.",
+      "work": [
+        "Ich entwarf eine Leiterplatte, die die winzigen Kontakte auf eine Grösse bringt, die die Spitze erreicht",
+        "Sacklöcher führen die Spitze jedes Mal an dieselbe Stelle"
+      ],
+      "result": "Stabiler, wiederholbarer Kontakt. Die Platine wurde Teil der Standardtests."
+    },
+    "labels": {
+      "main": "Hauptprojekte",
+      "more": "Studentenprojekte",
+      "filter": "Projekte filtern",
+      "problem": "Problem",
+      "work": "Was wir gemacht haben",
+      "workOwn": "Was ich gemacht habe",
+      "result": "Ergebnis",
+      "role": "Mein Teil",
+      "technologies": "Technologien",
+      "links": "Links",
+      "code": "Quellcode",
+      "post": "Beitrag zum Sieg",
+      "back": "Alle Projekte"
+    },
+    "groups": {
+      "all": "Alle",
+      "robotics": "Robotik",
+      "electronics": "Elektronik",
+      "mechanics": "Mechanik",
+      "software": "Software"
+    }
   },
   "Posts": {
     "smdHotPlate": {
@@ -275,57 +381,52 @@
         "role": "Robotikingenieur",
         "location": "Basel, Schweiz",
         "bullets": [
-          "Entwicklung der **ROS2**-Steuerungssoftware einer automatisierten Labormaschine, von Bewegung und Kameras bis zur **PyQt**-Oberfläche",
-          "Entwurf der Maschinensteuerungsarchitektur: Echtzeit-**SPS** und **EtherCAT**-I/O, integriert mit **ROS2**-Prozesssoftware",
-          "Release-Pipeline mit **GitHub Actions** und Offline-Updater aufgebaut",
-          "Installation, Service und Fehlerbehebung vor Ort in Kundenlaboren"
+          "Entwicklung der **ROS2**-Steuerungssoftware einer automatisierten Labormaschine, von Bewegung und Kameras bis zur Bedienoberfläche in **PyQt**",
+          "Entwurf der Steuerungsarchitektur der Maschine: Echtzeit-**SPS** und **EtherCAT**-I/O, integriert mit der **ROS2**-Prozesssoftware",
+          "Release-Pipeline mit **GitHub Actions** und Offline-Updater",
+          "Installation, Wartung und Fehlerbehebung vor Ort in Kundenlaboren"
         ],
-        "note": "Work GitHub: github.com/leonardoAB-cw"
+        "note": "GitHub (Arbeit): github.com/leonardoAB-cw"
       },
       "cryowriteIntern": {
         "role": "Praktikant Robotik",
         "location": "Basel, Schweiz",
         "bullets": [
-          "Entwurf von Komponenten der Bedienoberfläche und Prototypen für **Computer Vision** zur Prozessprüfung und für Visual Servoing",
-          "Leitete die unternehmensweite Dokumentationsstrategie in Confluence für den internen Wissensaustausch"
+          "Entwurf von Komponenten der Bedienoberfläche und Prototypen für **Computer Vision** zur Prozesskontrolle und für Visual Servoing",
+          "Vorschlag und Leitung des Dokumentationssystems in **Confluence**, von der ganzen Firma übernommen"
         ]
       },
       "lumiphase": {
         "role": "Praktikant Zuverlässigkeitsprüfung & Hardware-Design",
         "location": "Stäfa, Schweiz",
         "bullets": [
-          "Aufbau elektrooptischer Teststände für integrierte photonische Bauelemente, von der Geräteauswahl bis zu Messroutinen",
-          "Entwarf Leiterplatten zur Probenfixierung und elektrischen Leitungsführung",
-          "Laborbetrieb: Geräteeinrichtung, Hardware-Installation, Entwicklung von Kalibrierroutinen"
+          "Aufbau elektrooptischer Teststände für integrierte photonische Bauelemente, von der Geräteauswahl bis zu Messroutinen in **Python**",
+          "Entwurf von **Leiterplatten** zur Probenfixierung und Kontaktierung, darunter eine für Entladungstests (ESD), heute Teil der Standardtests",
+          "Einrichtung von Messgeräten und Hardware, Entwicklung von Kalibrierroutinen"
         ]
       },
-      "mobiEngineer": {
+      "mobi": {
         "role": "Hardware-Ingenieur",
         "location": "Santa Cruz, SC, Bolivien",
         "bullets": [
-          "Produktentwicklung und Logistikkoordination mit chinesischen Geschäftspartnern"
-        ]
-      },
-      "mobiIntern": {
-        "role": "Praktikant Hardware-Engineering",
-        "location": "Santa Cruz, SC, Bolivien",
-        "bullets": [
-          "Integrierte **MQTT**- und **CAN**-basierte IoT-Batterien über APIs in den bestehenden Workflow",
-          "Entwarf und prototypisierte Magnetaktuatoren und eine Steuer-**PCB** für die Batteriesicherung von Elektromotorrädern"
+          "Mitarbeit an der Integration von **IoT**-Batterien mit **MQTT** und **CAN** in das bestehende System über APIs",
+          "Entwurf und Prototypenbau einer Magnetverriegelung und ihrer Steuerplatine (**PCB**) zur Sicherung der Batterien von Elektromotorrädern",
+          "Koordination von Produktentwicklung und Logistik mit Herstellern in China"
         ]
       },
       "realityHc": {
         "role": "Praktikant Maschinenkonstruktion",
         "location": "Santa Cruz, Bolivien",
         "bullets": [
-          "Entwickelte Rapid Prototypes zur Validierung und Iteration innovativer Ingenieurkonzepte",
-          "Erstellte detaillierte Bauteilkonstruktionen mit **SolidWorks** und CAD-Software für die Fertigung"
+          "Schnelle Prototypen zum Testen und Verbessern von Entwürfen",
+          "Detaillierte Bauteilkonstruktion in **SolidWorks** für die Fertigung"
         ]
       },
       "ucbMechatronics": {
         "role": "B.Eng. Mechatronik",
         "location": "Santa Cruz, Bolivien",
-        "note": "Notendurchschnitt 3,7/4\nMit Auszeichnung abgeschlossen\nPräsident der Wissenschaftsgesellschaft (2023-2024)"
+        "note": "Notendurchschnitt 3,7/4\nMit Auszeichnung abgeschlossen, beste 5%\nPräsident der Wissenschaftlichen Gesellschaft, 2023-2024",
+        "org": "Katholische Universität Bolivien San Pablo"
       },
       "rotaryExchange": {
         "role": "Austauschschüler",

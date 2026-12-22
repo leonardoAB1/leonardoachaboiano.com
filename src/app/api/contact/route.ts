@@ -10,10 +10,12 @@ const schema = z.object({
 export async function POST(request: Request): Promise<NextResponse> {
   try {
     const body = await request.json();
-    const data = schema.parse(body);
-    // TODO: integrate email service (Resend, Nodemailer) when ready
-    console.log("Contact form submission:", data);
-    return NextResponse.json({ success: true });
+    schema.parse(body);
+    // No delivery yet, so never report success for a message nobody receives.
+    return NextResponse.json(
+      { error: "Delivery unavailable" },
+      { status: 503 },
+    );
   } catch {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }

@@ -2,7 +2,7 @@ import { ArrowDownRight } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactElement, SVGProps } from "react";
-import { ContactForm } from "@/components/contact/ContactForm";
+import { ContactEmailLink } from "@/components/contact/ContactEmailLink";
 import { ContactLinkHub } from "@/components/contact/ContactLinkHub";
 import { ProfileQrToggle } from "@/components/contact/ProfileQrToggle";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
@@ -276,7 +276,8 @@ export default async function ContactPage({
             </div>
           </AnimatedSection>
 
-          {/* Right: form. On mobile it stacks under the identity block with a
+          {/* Right: email link, until the form (ContactForm) can
+                deliver messages. On mobile it stacks under the identity block with a
                 teal top rule (a drawable line, lg hides it since the grid
                 divider takes over); the column scrolls internally if the
                 viewport is unusually short. */}
@@ -288,7 +289,10 @@ export default async function ContactPage({
               aria-hidden="true"
               className="rule-x draw-x absolute inset-x-0 top-0 lg:hidden [animation-delay:250ms]"
             />
-            <ContactForm />
+            <ContactEmailLink
+              title={t("links.emailTitle")}
+              description={t("links.emailDescription")}
+            />
           </AnimatedSection>
         </div>
 

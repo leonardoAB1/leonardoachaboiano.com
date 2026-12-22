@@ -25,17 +25,24 @@ export const skillGroups: SkillGroup[] = [
       "ROS2",
       "OpenCV",
       "FreeRTOS",
-      "Zephyr",
-      "Robot Operator",
+      "IoT",
       "BLE",
       "CAN",
       "EtherCAT",
+      "I2C",
       "MQTT",
     ],
   },
   {
     categoryKey: "electronicsPcb",
-    skills: ["KiCad", "Altium", "Proteus", "LTSpice", "Soldering"],
+    skills: [
+      "PCB Design",
+      "KiCad",
+      "Altium",
+      "Proteus",
+      "LTSpice",
+      "Soldering",
+    ],
   },
   {
     categoryKey: "mechanicalDesign",
@@ -47,6 +54,7 @@ export const skillGroups: SkillGroup[] = [
       "GD&T",
       "CNC Lathe",
       "3D Printing",
+      "Laser Cutting",
     ],
   },
   {
@@ -66,5 +74,15 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-// Flat list used for JSON-LD knowsAbout in PersonSchema
+// Skills with a localized name under CV.skillLabels; the rest are proper nouns.
+export const translatedSkillKeys: Record<string, string | undefined> = {
+  "PCB Design": "pcbDesign",
+  Soldering: "soldering",
+  "3D Printing": "printing3d",
+  "CNC Lathe": "cncLathe",
+  "Laser Cutting": "laserCutting",
+  "Industrial Instrumentation": "industrialInstrumentation",
+};
+
+// Flat list shared by the CV PDF and the JSON-LD knowsAbout in PersonSchema
 export const allSkills = skillGroups.flatMap(({ skills }) => skills);

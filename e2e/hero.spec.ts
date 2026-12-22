@@ -8,7 +8,9 @@ test("home hero renders and is captured", async ({ page }, testInfo) => {
   await page.goto("/");
 
   // The hero heading is the page h1.
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Leonardo Acha Boiano",
+  );
 
   // Let the entrance animation settle so the capture isn't mid-transition.
   await page.waitForTimeout(1200);
