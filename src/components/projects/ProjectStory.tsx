@@ -4,6 +4,7 @@ import {
   ExperimentTable,
   type ExperimentText,
 } from "@/components/projects/ExperimentTable";
+import { LinkedText } from "@/components/projects/LinkedText";
 import {
   type PictureText,
   StoryPictures,
@@ -29,7 +30,7 @@ export function ProjectStory({ project }: ProjectStoryProps): ReactElement {
   return (
     <div className="flex flex-col gap-16">
       <Text size="lg" className="text-ink-1">
-        {t(`${project.id}.brief`)}
+        <LinkedText text={t(`${project.id}.brief`)} />
       </Text>
       {steps.map((step, index) => {
         const images = project.storyImages?.[index];
@@ -38,7 +39,9 @@ export function ProjectStory({ project }: ProjectStoryProps): ReactElement {
             <Heading as="h2" size="md">
               {step.title}
             </Heading>
-            <Text className="text-ink-2">{step.text}</Text>
+            <Text className="text-ink-2">
+              <LinkedText text={step.text} />
+            </Text>
             {images && step.images ? (
               <div className="mt-4">
                 <StoryPictures images={images} texts={step.images} />

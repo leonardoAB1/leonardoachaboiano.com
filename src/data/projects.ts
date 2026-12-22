@@ -16,7 +16,7 @@ export const projectSettings = [
 export type ProjectSetting = (typeof projectSettings)[number];
 
 export interface ProjectLink {
-  labelKey: "code" | "post" | "brochure";
+  labelKey: "code" | "post" | "brochure" | "company" | "paper";
   href: string;
 }
 
@@ -61,7 +61,13 @@ export const mainProjects: MainProject[] = [
       height: 718,
     },
     storyImages: [
-      [{ src: "/images/projects/talos/render.webp", width: 1200, height: 960 }],
+      [
+        {
+          src: "/images/projects/talos/render.webp",
+          width: 1920,
+          height: 1536,
+        },
+      ],
       [
         {
           src: "/images/projects/talos/first-night.webp",
@@ -112,6 +118,11 @@ export const mainProjects: MainProject[] = [
       ],
       null,
       [
+        {
+          src: "/images/projects/sorting-cell/inspection-view.webp",
+          width: 640,
+          height: 480,
+        },
         {
           src: "/images/projects/sorting-cell/flagged.webp",
           width: 480,
@@ -260,20 +271,20 @@ export const mainProjects: MainProject[] = [
     isCutout: true,
     cover: {
       src: "/images/projects/hot-plate/cover.webp",
-      width: 960,
-      height: 640,
+      width: 1536,
+      height: 1024,
     },
     storyImages: [
       [
         {
           src: "/images/projects/hot-plate/first-circuit.webp",
-          width: 544,
-          height: 504,
+          width: 1200,
+          height: 1112,
         },
         {
           src: "/images/projects/hot-plate/inside.webp",
-          width: 540,
-          height: 500,
+          width: 1200,
+          height: 1111,
         },
       ],
       null,
@@ -306,8 +317,8 @@ export const mainProjects: MainProject[] = [
       [
         {
           src: "/images/projects/battery-trolley/cad.webp",
-          width: 832,
-          height: 409,
+          width: 1920,
+          height: 960,
           isWhole: true,
         },
       ],
@@ -337,17 +348,18 @@ export const mainProjects: MainProject[] = [
     setting: "student",
     groups: ["robotics", "mechanics"],
     tags: ["MATLAB", "Arduino", "SolidWorks", "3D Printing"],
+    isCutout: true,
     cover: {
       src: "/images/projects/propeller-arm/cover.webp",
-      width: 800,
-      height: 450,
+      width: 1680,
+      height: 1120,
     },
     storyImages: [
       [
         {
           src: "/images/projects/propeller-arm/first-prototype.webp",
-          width: 343,
-          height: 251,
+          width: 1400,
+          height: 737,
         },
         {
           src: "/images/projects/propeller-arm/new-parts.webp",
@@ -356,8 +368,8 @@ export const mainProjects: MainProject[] = [
         },
         {
           src: "/images/projects/propeller-arm/second-prototype.webp",
-          width: 416,
-          height: 416,
+          width: 1010,
+          height: 1100,
         },
       ],
       null,
@@ -491,6 +503,62 @@ export const mainProjects: MainProject[] = [
     ],
   },
   {
+    id: "cryoWriterOne",
+    slug: "cryowriter-one",
+    setting: "professional",
+    groups: ["robotics", "software"],
+    tags: ["ROS2", "Python", "PyQt", "PLC", "EtherCAT"],
+    cover: {
+      src: "/images/projects/cryowriter-one/cover.webp",
+      width: 1624,
+      height: 975,
+    },
+    storyImages: [
+      [
+        {
+          src: "/images/projects/cryowriter-one/capillary.webp",
+          width: 1600,
+          height: 1280,
+        },
+        {
+          src: "/images/projects/cryowriter-one/grid.webp",
+          width: 422,
+          height: 462,
+        },
+      ],
+      [
+        {
+          src: "/images/projects/cryowriter-one/operator.webp",
+          width: 1920,
+          height: 1080,
+          isWhole: true,
+        },
+      ],
+      null,
+      [
+        {
+          src: "/images/projects/cryowriter-one/inside.webp",
+          width: 1920,
+          height: 1280,
+        },
+      ],
+      [
+        {
+          src: "/images/projects/cryowriter-one/lab.webp",
+          width: 1920,
+          height: 1280,
+        },
+      ],
+    ],
+    links: [
+      { labelKey: "company", href: "https://www.cryowrite.ch" },
+      {
+        labelKey: "paper",
+        href: "https://www.nature.com/articles/s41467-026-73752-3",
+      },
+    ],
+  },
+  {
     id: "chipTestBoard",
     slug: "chip-test-board",
     setting: "professional",
@@ -498,8 +566,8 @@ export const mainProjects: MainProject[] = [
     tags: ["PCB", "ESD", "Photonics"],
     cover: {
       src: "/images/projects/chip-test-board/cover.webp",
-      width: 886,
-      height: 590,
+      width: 1418,
+      height: 944,
     },
     links: [],
   },
@@ -508,7 +576,8 @@ export const mainProjects: MainProject[] = [
 export const studentProjects: Project[] = [
   {
     id: "canCrusher",
-    image: "/images/projects/can-crusher.jpg",
+    image: "/images/projects/can-crusher.webp",
+    isCutout: true,
     groups: ["mechanics"],
     tags: ["SolidWorks", "Fluidsim", "Electropneumatics"],
   },
@@ -521,7 +590,8 @@ export const studentProjects: Project[] = [
   },
   {
     id: "covidApp",
-    image: "/images/projects/covid-app.jpg",
+    image: "/images/projects/covid-app.webp",
+    isCutout: true,
     groups: ["software"],
     tags: ["Python", "Tkinter", "pandas", "matplotlib"],
   },

@@ -507,10 +507,10 @@
         },
         {
           "title": "Une demi-heure entre deux tests",
-          "text": "Le capteur à l'intérieur indiquait moins que la température réelle à l'extérieur, alors nous avons mesuré les deux et corrigé l'écart. Les premiers tests dépassaient la courbe. Après chacun, il fallait attendre une demi-heure que la plaque soit assez froide pour être touchée. Lors du dernier test, la plaque suit la courbe, avec environ 30 °C de retard là où la pente est la plus forte.",
+          "text": "Le capteur à l'intérieur indiquait moins que la température réelle à l'extérieur, alors nous avons mesuré les deux et corrigé l'écart. Les premiers tests dépassaient la courbe. Après chacun, il fallait attendre une demi-heure que la plaque soit assez froide pour être touchée. Lors du dernier test, la plaque suit la courbe, avec plus de 30 °C de retard là où la pente est la plus forte.",
           "images": [
             {
-              "alt": "Deux graphiques : la température de la plaque suit la courbe de consigne en pointillés, et l'erreur reste inférieure à environ 33 degrés",
+              "alt": "Deux graphiques : la température de la plaque suit la courbe de consigne en pointillés, et l'erreur dépasse 30 degrés là où la pente est la plus forte",
               "caption": "En haut : la consigne en rouge et la plaque en noir, en °C. En bas : l'écart entre les deux."
             }
           ]
@@ -542,7 +542,7 @@
           "text": "Le chariot devait rester sous les 20 kg et porter 200 à 250 kg. Je l'ai conçu sous SolidWorks et j'ai calculé les contraintes. Le matériau devait ensuite passer quatre questions : est-ce qu'il tient, est-ce qu'on peut se le permettre, est-ce qu'on a le temps, et est-ce qu'on le trouve ici ?",
           "images": [
             {
-              "alt": "Modèle CAO du chariot, vide et chargé de blocs jaunes représentant les batteries"
+              "alt": "Modèle CAO du chariot, vide, plié et chargé de blocs jaunes représentant les batteries"
             }
           ]
         },
@@ -652,6 +652,10 @@
           "text": "Le détecteur apprend à quoi ressemble une bonne brique et signale tout ce qui est différent. Sur le vrai poste, l'arrière-plan le perturbait. Nous avons donc supprimé l'arrière-plan de chaque image. Sur une échelle où 0,5 correspond au hasard et 1 à la perfection, le score est passé de 0,70 à 0,84.",
           "images": [
             {
+              "alt": "Vue de la caméra d'inspection : le bras tient une brique rose",
+              "caption": "Ce que voit la caméra d'inspection."
+            },
+            {
               "alt": "Vue de la caméra d'inspection : le bras tient une brique violette entourée d'un cadre rouge",
               "caption": "La caméra d'inspection signale une brique."
             }
@@ -737,6 +741,68 @@
         }
       ]
     },
+    "cryoWriterOne": {
+      "title": "cryoWriter One",
+      "description": "Un robot qui écrit des nanolitres de protéine sur une grille et la congèle pour le microscope électronique. Je développe son logiciel et son architecture de commande, et je l'amène du prototype à la production.",
+      "context": "cryoWrite, Bâle, depuis 2025, en cours",
+      "role": "Ingénieur en robotique : développeur principal du logiciel, architecture de commande et intégration électrique",
+      "coverAlt": "Une grande machine sous un drap sombre ; le nom cryoWriter One apparaît au travers",
+      "brief": "Un microscope électronique peut montrer la structure d'une protéine, mais seulement si l'échantillon est bon. Le cryoWriter prélève quelques nanolitres avec un capillaire en verre, les écrit sur une grille de 3 mm et la congèle en moins de 200 millisecondes. La première version, le cryoWriter AP (prototype académique), le fait déjà dans des laboratoires de recherche. Le cryoWriter One l'amène du prototype à la production et sort en 2027.",
+      "story": [
+        {
+          "title": "Le plus difficile, c'est l'échantillon",
+          "text": "La façon courante de préparer une grille est d'y déposer une goutte et d'en absorber presque tout avec du papier. Le cryoWriter n'écrit que ce dont la grille a besoin. Pour cela, la pointe doit rester à environ 3 micromètres de la grille, et la température, l'humidité et le timing doivent être justes en même temps. Tout ce que je fais sert ce moment.",
+          "images": [
+            {
+              "alt": "Gros plan d'un fin capillaire au-dessus d'une grille, tenue par une pince sur un petit bloc de métal",
+              "caption": "Le capillaire au-dessus de la grille, tenue par la pince. Photo : cryoWrite."
+            },
+            {
+              "alt": "Vue au microscope de la pointe en verre du capillaire juste au-dessus d'une fine grille ronde",
+              "caption": "La pointe et la grille, large de 3 mm. Image : KV et al., Nature Communications 2026, CC BY 4.0, recadrée."
+            }
+          ]
+        },
+        {
+          "title": "Du prototype au produit",
+          "text": "L'AP a prouvé la méthode, et les résultats sont publiés dans Nature Communications. Un produit doit aussi être sûr, maintenable et reproductible, et il doit fonctionner sans les personnes qui l'ont construit. Je suis le développeur principal de son logiciel ROS2 : mouvement, caméras, protocoles et interface opérateur en PyQt. Un exemple est la gestion d'un axe bloqué. Le logiciel suspend l'essai et informe l'opérateur, et il ne continue qu'une fois la porte fermée et le mouvement autorisé. La plongée qui congèle la grille n'est jamais répétée.",
+          "images": [
+            {
+              "alt": "Un écran avec deux vues de caméra, un joystick et l'intérieur éclairé d'un cryoWriter AP derrière des portes en verre",
+              "caption": "Poste opérateur d'un cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Temps réel sur l'automate, procédé sur ROS2",
+          "text": "Pour le cryoWriter One, je conçois l'architecture de commande. Un automate (PLC) avec EtherCAT fait tout ce qui exige le temps réel, et ROS2 gère le procédé au-dessus : protocoles, vision et interface. Cela ne marche qu'avec un contrat clair entre les deux, j'ai donc écrit la proposition pour les commandes et leurs retours. Notre partenaire automate l'a mise en œuvre, et je la teste du côté ROS2 sur du vrai matériel."
+        },
+        {
+          "title": "Une liste pour toutes les disciplines",
+          "text": "La machine réunit mécanique, électronique, fluidique, optique et biologie, et plusieurs entreprises y travaillent. Je tiens à jour la liste des fonctions : chaque fonction de la machine, avec son appareil et son signal. Le schéma électrique, le programme de l'automate et le logiciel partent tous de cette liste. Quand un nouveau composant doit en remplacer un éprouvé, je teste les deux sur le banc et je compare les données avant de changer.",
+          "images": [
+            {
+              "alt": "L'intérieur ouvert d'un cryoWriter AP vu de dessus, avec des moteurs, une caméra, des cartes électroniques, des tubes et une boîte à grilles",
+              "caption": "Dans un cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Dans les laboratoires",
+          "text": "Les cryoWriter AP travaillent déjà dans des laboratoires de recherche. Je les installe, j'en assure la maintenance et je cherche pourquoi quelque chose s'est arrêté. J'ai aussi construit le pipeline CI/CD qui compile, teste et empaquette chaque version, et je la déploie sur les machines.",
+          "images": [
+            {
+              "alt": "Leonardo en costume gris à côté d'un cryoWriter AP fermé aux portes en verre foncé",
+              "caption": "Avec un cryoWriter AP, août 2025."
+            }
+          ]
+        },
+        {
+          "title": "Encore sous le drap",
+          "text": "Le cryoWriter One est un travail en cours. L'automate et ROS2 fonctionnent déjà ensemble sur le banc d'essai, tandis que l'armoire électrique et les tests des composants sont en cours. La prochaine grande étape est l'intégration : tous les modules dans une seule machine. Jusqu'au lancement, l'image tout en haut, tirée de l'annonce de cryoWrite, est tout ce que je peux montrer."
+        }
+      ]
+    },
     "chipTestBoard": {
       "title": "Carte de test pour puces photoniques",
       "description": "Une carte électronique qui rend répétables les tests de décharge électrostatique sur des contacts espacés de seulement 20 micromètres.",
@@ -764,13 +830,15 @@
       "professional": "Industrie",
       "student": "Université",
       "filter": "Filtrer les projets",
-      "role": "Mon rôle",
+      "role": "Rôle",
       "technologies": "Technologies",
       "links": "Liens",
       "code": "Code source",
       "post": "Publication sur la victoire",
       "back": "Tous les projets",
-      "brochure": "Swisscontact sur les batteries usagées (en espagnol)"
+      "brochure": "Swisscontact sur les batteries usagées (en espagnol)",
+      "company": "Site web de cryoWrite",
+      "paper": "Article dans Nature Communications"
     },
     "groups": {
       "all": "Tous",
@@ -799,7 +867,7 @@
         "bullets": [
           "Développement du logiciel de commande **ROS2** d'une machine de laboratoire automatisée, du mouvement et des caméras à l'interface opérateur **PyQt**",
           "Conception de l'architecture de commande de la machine : **automate (PLC)** temps réel, E/S **EtherCAT** et logiciel de procédé **ROS2**",
-          "Pipeline de release sur **GitHub Actions** et mise à jour hors ligne",
+          "Pipeline **CI/CD** sur **GitHub Actions** qui compile, teste et empaquette chaque version pour le déploiement",
           "Installation, maintenance et dépannage dans les laboratoires clients"
         ],
         "note": "GitHub professionnel: github.com/leonardoAB-cw"

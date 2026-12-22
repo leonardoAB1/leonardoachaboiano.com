@@ -22,6 +22,7 @@ const pages = [
   { path: "/projects", priority: 0.8, changefreq: "monthly" },
   ...[
     "talos",
+    "cryowriter-one",
     "chip-test-board",
     "sorting-cell",
     "crepeflow",

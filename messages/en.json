@@ -507,10 +507,10 @@
         },
         {
           "title": "Half an hour between tests",
-          "text": "The sensor inside showed less than the real temperature outside, so we measured both and corrected it. The first tests went over the curve. After each one, we had to wait half an hour until the plate was cool enough to touch. In the last test, the plate follows the curve and is about 30 °C behind at the steepest part.",
+          "text": "The sensor inside showed less than the real temperature outside, so we measured both and corrected it. The first tests went over the curve. After each one, we had to wait half an hour until the plate was cool enough to touch. In the last test, the plate follows the curve and is more than 30 °C behind at the steepest part.",
           "images": [
             {
-              "alt": "Two plots: the plate temperature follows the dashed target curve, and the error stays below about 33 degrees",
+              "alt": "Two plots: the plate temperature follows the dashed target curve, and the error grows past 30 degrees on the steepest part",
               "caption": "Top: the target in red and the plate in black, in °C. Bottom: the difference between them."
             }
           ]
@@ -542,7 +542,7 @@
           "text": "The trolley had to stay under 20 kg and carry 200 to 250 kg. I designed it in SolidWorks and calculated the stress. The material then had to pass four questions: does it hold, can we afford it, is there time, and can we buy it here?",
           "images": [
             {
-              "alt": "CAD model of the trolley, empty and loaded with yellow battery blocks"
+              "alt": "CAD model of the trolley, empty, folded, and loaded with yellow battery blocks"
             }
           ]
         },
@@ -652,6 +652,10 @@
           "text": "The detector learns what a good brick looks like and flags anything that looks different. On the real station, the background confused it. So we cut the background out of every picture. On a scale where 0.5 is guessing and 1 is perfect, that took the score from 0.70 to 0.84.",
           "images": [
             {
+              "alt": "Inspection camera view of the arm holding a pink brick",
+              "caption": "What the inspection camera sees."
+            },
+            {
               "alt": "Inspection camera view of the arm holding a purple brick, with a red box around the brick",
               "caption": "The inspection camera flags a brick."
             }
@@ -737,6 +741,68 @@
         }
       ]
     },
+    "cryoWriterOne": {
+      "title": "cryoWriter One",
+      "description": "A robot that writes nanolitres of protein onto a grid and freezes it for the electron microscope. I develop its software and its control architecture, and take it from prototype to production.",
+      "context": "cryoWrite, Basel, since 2025, in progress",
+      "role": "Robotics Engineer: main developer of the software, control architecture, and electrical integration",
+      "coverAlt": "A tall machine under a dark cloth; the name cryoWriter One shows through",
+      "brief": "An electron microscope can show the structure of a protein, but only if the sample is good. The cryoWriter picks up a few nanolitres with a glass capillary, writes them onto a 3 mm grid, and freezes the grid within 200 milliseconds. The first version, the cryoWriter AP (academic prototype), already does this in research labs. The cryoWriter One takes it from prototype to production, and it launches in 2027.",
+      "story": [
+        {
+          "title": "The sample is the hard part",
+          "text": "The common way to prepare a grid is to put a drop on it and blot most of it away. The cryoWriter writes only what the grid needs. For that, the tip has to stay about 3 micrometres above the grid, and the temperature, the humidity, and the timing have to be right at the same time. Everything I work on serves that moment.",
+          "images": [
+            {
+              "alt": "Close-up of a thin capillary touching down on a grid, which tweezers hold on a small metal block",
+              "caption": "The capillary above the grid, held by the tweezers. Photo: cryoWrite."
+            },
+            {
+              "alt": "Microscope view of the glass tip of the capillary just above a fine round grid",
+              "caption": "The tip and the grid, which is 3 mm wide. Image: KV et al., Nature Communications 2026, CC BY 4.0, cropped."
+            }
+          ]
+        },
+        {
+          "title": "From prototype to product",
+          "text": "The AP proved the method, and the results are published in Nature Communications. A product also has to be safe, maintainable, and reproducible, and it has to run without the people who built it. I am the main developer of its ROS2 software: motion, cameras, protocols, and the PyQt operator interface. One example is how it handles a stalled axis. The software holds the run and informs the operator, and it continues only once the door is closed and motion is allowed. The plunge that freezes the grid is never repeated.",
+          "images": [
+            {
+              "alt": "A screen with two camera views, a joystick, and the lit inside of a cryoWriter AP behind glass doors",
+              "caption": "Operator station of a cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Real time on the PLC, process on ROS2",
+          "text": "For the cryoWriter One, I design the control architecture. A PLC with EtherCAT does everything that needs real time, and ROS2 runs the process on top: protocols, vision, and the interface. This only works with a clear contract between the two, so I wrote the proposal for the commands and their feedback. Our PLC partner implemented it, and I test it from the ROS2 side on real hardware."
+        },
+        {
+          "title": "One list for all disciplines",
+          "text": "The machine joins mechanics, electronics, fluidics, optics, and biology, and several companies work on it. I maintain the function list: every function of the machine, with its device and its signal. The electrical schematic, the PLC program, and the software all start from it. When a new component should replace a proven one, I test both on the bench and compare the data before we switch.",
+          "images": [
+            {
+              "alt": "The open inside of a cryoWriter AP from above, with motors, a camera, circuit boards, tubes, and a grid box",
+              "caption": "Inside a cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Out in the labs",
+          "text": "The cryoWriter APs already work in research labs. I install them, service them, and find out why something stopped. I also built the CI/CD pipeline that builds, tests, and packages each release, and I deploy it to the machines.",
+          "images": [
+            {
+              "alt": "Leonardo in a grey suit beside a closed cryoWriter AP with dark glass doors",
+              "caption": "With a cryoWriter AP, August 2025."
+            }
+          ]
+        },
+        {
+          "title": "Still under the cloth",
+          "text": "The cryoWriter One is work in progress. The PLC and ROS2 already run together on the test bench, while the electrical cabinet and the component tests are ongoing. The next big step is the integration: all modules in one machine. Until the launch, the picture at the top, from the announcement by cryoWrite, is all I can show."
+        }
+      ]
+    },
     "chipTestBoard": {
       "title": "Test board for photonic chips",
       "description": "A circuit board that makes static discharge tests repeatable on contacts only 20 micrometres apart.",
@@ -764,13 +830,15 @@
       "professional": "Industry",
       "student": "University",
       "filter": "Filter projects",
-      "role": "My part",
+      "role": "Role",
       "technologies": "Technologies",
       "links": "Links",
       "code": "Source code",
       "post": "Post about the win",
       "back": "All projects",
-      "brochure": "Swisscontact on used batteries (Spanish)"
+      "brochure": "Swisscontact on used batteries (Spanish)",
+      "company": "cryoWrite website",
+      "paper": "Paper in Nature Communications"
     },
     "groups": {
       "all": "All",
@@ -799,7 +867,7 @@
         "bullets": [
           "Developing the **ROS2** control software of an automated lab machine, from motion control and cameras to the **PyQt** operator interface",
           "Designing the machine control architecture: real-time **PLC** and **EtherCAT** I/O integrated with **ROS2** process software",
-          "Built the release pipeline on **GitHub Actions** and the offline updater",
+          "Built the **CI/CD** pipeline on **GitHub Actions** that builds, tests, and packages each release for deployment",
           "On-site installation, servicing, and troubleshooting at client labs"
         ],
         "note": "Work GitHub: github.com/leonardoAB-cw"

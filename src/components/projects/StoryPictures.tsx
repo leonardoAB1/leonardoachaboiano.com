@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactElement } from "react";
+import { LinkedText } from "@/components/projects/LinkedText";
 import type { ProjectImage } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -57,7 +58,7 @@ export function StoryPictures({
             />
             {text.caption ? (
               <figcaption className="text-sm leading-6 text-ink-3">
-                {text.caption}
+                <LinkedText text={text.caption} />
               </figcaption>
             ) : null}
           </figure>

@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactElement, ReactNode } from "react";
-import { LinkedNames } from "@/components/projects/LinkedNames";
+import { LinkedText } from "@/components/projects/LinkedText";
 import type { MainProject } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +33,7 @@ export function ProjectFacts({
   return (
     <dl className={cn("border-b border-border", className)}>
       <Fact label={t("labels.role")}>
-        <LinkedNames text={t(`${project.id}.role`)} />
+        <LinkedText text={t(`${project.id}.role`)} />
       </Fact>
       <Fact label={t("labels.technologies")}>{project.tags.join(", ")}</Fact>
       {project.links.length > 0 ? (

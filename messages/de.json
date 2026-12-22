@@ -507,10 +507,10 @@
         },
         {
           "title": "Eine halbe Stunde zwischen den Tests",
-          "text": "Der Sensor im Inneren zeigte weniger an als die tatsächliche Temperatur aussen, also massen wir beide und korrigierten den Wert. Die ersten Tests schossen über die Kurve hinaus. Nach jedem mussten wir eine halbe Stunde warten, bis man die Platte wieder anfassen konnte. Im letzten Test folgt die Platte der Kurve und liegt an der steilsten Stelle etwa 30 °C zurück.",
+          "text": "Der Sensor im Inneren zeigte weniger an als die tatsächliche Temperatur aussen, also massen wir beide und korrigierten den Wert. Die ersten Tests schossen über die Kurve hinaus. Nach jedem mussten wir eine halbe Stunde warten, bis man die Platte wieder anfassen konnte. Im letzten Test folgt die Platte der Kurve und liegt an der steilsten Stelle mehr als 30 °C zurück.",
           "images": [
             {
-              "alt": "Zwei Diagramme: Die Temperatur der Platte folgt der gestrichelten Sollkurve, und die Abweichung bleibt unter etwa 33 Grad",
+              "alt": "Zwei Diagramme: Die Temperatur der Platte folgt der gestrichelten Sollkurve, und die Abweichung steigt an der steilsten Stelle über 30 Grad",
               "caption": "Oben: der Sollwert in Rot und die Platte in Schwarz, in °C. Unten: die Differenz zwischen beiden."
             }
           ]
@@ -542,7 +542,7 @@
           "text": "Der Wagen musste unter 20 kg bleiben und 200 bis 250 kg tragen. Ich konstruierte ihn in SolidWorks und berechnete die Spannungen. Das Material musste danach vier Fragen bestehen: Hält es, können wir es bezahlen, reicht die Zeit, und bekommen wir es hier?",
           "images": [
             {
-              "alt": "CAD-Modell des Wagens, leer und mit gelben Batterieblöcken beladen"
+              "alt": "CAD-Modell des Wagens, leer, zusammengeklappt und mit gelben Batterieblöcken beladen"
             }
           ]
         },
@@ -652,6 +652,10 @@
           "text": "Der Detektor lernt, wie ein guter Stein aussieht, und meldet alles, was anders aussieht. An der echten Station verwirrte ihn der Hintergrund. Also schnitten wir den Hintergrund aus jedem Bild heraus. Auf einer Skala, auf der 0,5 Raten ist und 1 perfekt, stieg der Wert damit von 0,70 auf 0,84.",
           "images": [
             {
+              "alt": "Bild der Prüfkamera: Der Arm hält einen rosa Stein",
+              "caption": "Was die Prüfkamera sieht."
+            },
+            {
               "alt": "Bild der Prüfkamera: Der Arm hält einen violetten Stein, um den ein roter Rahmen liegt",
               "caption": "Die Prüfkamera meldet einen Stein."
             }
@@ -737,6 +741,68 @@
         }
       ]
     },
+    "cryoWriterOne": {
+      "title": "cryoWriter One",
+      "description": "Ein Roboter, der Nanoliter Protein auf ein Gitter schreibt und es für das Elektronenmikroskop einfriert. Ich entwickle seine Software und seine Steuerungsarchitektur und bringe ihn vom Prototyp in die Produktion.",
+      "context": "cryoWrite, Basel, seit 2025, in Arbeit",
+      "role": "Robotikingenieur: Hauptentwickler der Software, Steuerungsarchitektur und elektrische Integration",
+      "coverAlt": "Eine hohe Maschine unter einem dunklen Tuch; der Name cryoWriter One scheint durch",
+      "brief": "Ein Elektronenmikroskop kann die Struktur eines Proteins zeigen, aber nur, wenn die Probe gut ist. Der cryoWriter nimmt mit einer Glaskapillare wenige Nanoliter auf, schreibt sie auf ein 3 mm grosses Gitter und friert es innerhalb von 200 Millisekunden ein. Die erste Version, der cryoWriter AP (akademischer Prototyp), macht das bereits in Forschungslaboren. Der cryoWriter One bringt ihn vom Prototyp in die Produktion und kommt 2027 auf den Markt.",
+      "story": [
+        {
+          "title": "Das Schwierige ist die Probe",
+          "text": "Üblicherweise gibt man einen Tropfen auf das Gitter und saugt das meiste davon mit Papier wieder ab. Der cryoWriter schreibt nur so viel, wie das Gitter braucht. Dafür muss die Spitze etwa 3 Mikrometer über dem Gitter bleiben, und Temperatur, Feuchtigkeit und Timing müssen gleichzeitig stimmen. Alles, woran ich arbeite, dient diesem Moment.",
+          "images": [
+            {
+              "alt": "Nahaufnahme einer dünnen Kapillare über einem Gitter, das eine Pinzette auf einem kleinen Metallblock hält",
+              "caption": "Die Kapillare über dem Gitter, gehalten von der Pinzette. Foto: cryoWrite."
+            },
+            {
+              "alt": "Mikroskopbild der Glasspitze der Kapillare knapp über einem feinen runden Gitter",
+              "caption": "Die Spitze und das 3 mm breite Gitter. Bild: KV et al., Nature Communications 2026, CC BY 4.0, zugeschnitten."
+            }
+          ]
+        },
+        {
+          "title": "Vom Prototyp zum Produkt",
+          "text": "Der AP hat die Methode bewiesen, und die Ergebnisse sind in Nature Communications veröffentlicht. Ein Produkt muss ausserdem sicher, wartbar und reproduzierbar sein, und es muss ohne die Leute laufen, die es gebaut haben. Ich bin der Hauptentwickler seiner ROS2-Software: Bewegung, Kameras, Protokolle und die Bedienoberfläche in PyQt. Ein Beispiel ist der Umgang mit einer blockierten Achse. Die Software hält den Lauf an und informiert die Bedienperson, und sie macht erst weiter, wenn die Tür geschlossen und Bewegung erlaubt ist. Das Eintauchen, bei dem das Gitter gefriert, wird nie wiederholt.",
+          "images": [
+            {
+              "alt": "Ein Bildschirm mit zwei Kamerabildern, ein Joystick und das beleuchtete Innere eines cryoWriter AP hinter Glastüren",
+              "caption": "Bedienplatz eines cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Echtzeit auf der SPS, Prozess auf ROS2",
+          "text": "Für den cryoWriter One entwerfe ich die Steuerungsarchitektur. Eine SPS mit EtherCAT macht alles, was Echtzeit braucht, und darüber führt ROS2 den Prozess: Protokolle, Bildverarbeitung und Bedienoberfläche. Das geht nur mit einer klaren Vereinbarung zwischen den beiden, deshalb habe ich den Vorschlag für die Befehle und ihre Rückmeldungen geschrieben. Unser SPS-Partner hat ihn umgesetzt, und ich teste ihn von der ROS2-Seite an echter Hardware."
+        },
+        {
+          "title": "Eine Liste für alle Fachgebiete",
+          "text": "Die Maschine verbindet Mechanik, Elektronik, Fluidik, Optik und Biologie, und mehrere Firmen arbeiten daran. Ich pflege die Funktionsliste: jede Funktion der Maschine mit ihrem Gerät und ihrem Signal. Der Elektroplan, das SPS-Programm und die Software gehen alle davon aus. Wenn eine neue Komponente eine bewährte ersetzen soll, teste ich beide auf dem Prüfstand und vergleiche die Daten, bevor wir wechseln.",
+          "images": [
+            {
+              "alt": "Das offene Innere eines cryoWriter AP von oben, mit Motoren, einer Kamera, Platinen, Schläuchen und einer Gitterbox",
+              "caption": "In einem cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Draussen in den Laboren",
+          "text": "Die cryoWriter AP arbeiten bereits in Forschungslaboren. Ich installiere und warte sie und finde heraus, warum etwas stehen geblieben ist. Ich habe auch die CI/CD-Pipeline aufgebaut, die jedes Release baut, testet und paketiert, und bringe es auf die Maschinen.",
+          "images": [
+            {
+              "alt": "Leonardo im grauen Anzug neben einem geschlossenen cryoWriter AP mit dunklen Glastüren",
+              "caption": "Mit einem cryoWriter AP, August 2025."
+            }
+          ]
+        },
+        {
+          "title": "Noch unter dem Tuch",
+          "text": "Der cryoWriter One ist noch in Arbeit. Die SPS und ROS2 laufen auf dem Prüfstand bereits zusammen, der Schaltschrank und die Tests der Komponenten sind im Gang. Der nächste grosse Schritt ist die Integration: alle Module in einer Maschine. Bis zum Start ist das Bild ganz oben, aus der Ankündigung von cryoWrite, alles, was ich zeigen kann."
+        }
+      ]
+    },
     "chipTestBoard": {
       "title": "Testplatine für photonische Chips",
       "description": "Eine Leiterplatte, die Tests mit elektrostatischer Entladung wiederholbar macht, an Kontakten mit nur 20 Mikrometer Abstand.",
@@ -764,13 +830,15 @@
       "professional": "Industrie",
       "student": "Universität",
       "filter": "Projekte filtern",
-      "role": "Mein Teil",
+      "role": "Rolle",
       "technologies": "Technologien",
       "links": "Links",
       "code": "Quellcode",
       "post": "Beitrag zum Sieg",
       "back": "Alle Projekte",
-      "brochure": "Swisscontact über Altbatterien (Spanisch)"
+      "brochure": "Swisscontact über Altbatterien (Spanisch)",
+      "company": "Website von cryoWrite",
+      "paper": "Artikel in Nature Communications"
     },
     "groups": {
       "all": "Alle",
@@ -799,7 +867,7 @@
         "bullets": [
           "Entwicklung der **ROS2**-Steuerungssoftware einer automatisierten Labormaschine, von Bewegung und Kameras bis zur Bedienoberfläche in **PyQt**",
           "Entwurf der Steuerungsarchitektur der Maschine: Echtzeit-**SPS** und **EtherCAT**-I/O, integriert mit der **ROS2**-Prozesssoftware",
-          "Release-Pipeline mit **GitHub Actions** und Offline-Updater",
+          "**CI/CD**-Pipeline mit **GitHub Actions**, die jedes Release baut, testet und für die Auslieferung paketiert",
           "Installation, Wartung und Fehlerbehebung vor Ort in Kundenlaboren"
         ],
         "note": "GitHub (Arbeit): github.com/leonardoAB-cw"

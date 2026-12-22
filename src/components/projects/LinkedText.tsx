@@ -1,20 +1,20 @@
 import type { ReactElement } from "react";
-import { people } from "@/data/people";
+import { textLinks } from "@/data/text-links";
 
-const names = new RegExp(`(${Object.keys(people).join("|")})`);
+const names = new RegExp(`\\b(${Object.keys(textLinks).join("|")})\\b`);
 
-interface LinkedNamesProps {
+interface LinkedTextProps {
   text: string;
 }
 
-export function LinkedNames({ text }: LinkedNamesProps): ReactElement {
+export function LinkedText({ text }: LinkedTextProps): ReactElement {
   return (
     <>
       {text.split(names).map((part) =>
-        people[part] ? (
+        textLinks[part] ? (
           <a
             key={part}
-            href={people[part]}
+            href={textLinks[part]}
             target="_blank"
             rel="noopener noreferrer"
             className="text-brand underline-offset-4 hover:underline"

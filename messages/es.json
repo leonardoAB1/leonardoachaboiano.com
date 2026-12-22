@@ -507,10 +507,10 @@
         },
         {
           "title": "Media hora entre pruebas",
-          "text": "El sensor de adentro marcaba menos que la temperatura real de afuera, así que medimos ambas y lo corregimos. Las primeras pruebas se pasaron de la curva. Después de cada una teníamos que esperar media hora hasta que la placa se enfriara lo suficiente para tocarla. En la última prueba, la placa sigue la curva, con un retraso de unos 30 °C en la parte más empinada.",
+          "text": "El sensor de adentro marcaba menos que la temperatura real de afuera, así que medimos ambas y lo corregimos. Las primeras pruebas se pasaron de la curva. Después de cada una teníamos que esperar media hora hasta que la placa se enfriara lo suficiente para tocarla. En la última prueba, la placa sigue la curva, con un retraso de más de 30 °C en la parte más empinada.",
           "images": [
             {
-              "alt": "Dos gráficas: la temperatura de la placa sigue la curva objetivo punteada, y el error se mantiene por debajo de unos 33 grados",
+              "alt": "Dos gráficas: la temperatura de la placa sigue la curva objetivo punteada, y el error supera los 30 grados en la parte más empinada",
               "caption": "Arriba: el objetivo en rojo y la placa en negro, en °C. Abajo: la diferencia entre ambos."
             }
           ]
@@ -542,7 +542,7 @@
           "text": "El carro tenía que pesar menos de 20 kg y cargar de 200 a 250 kg. Lo diseñé en SolidWorks y calculé los esfuerzos. Después, el material tenía que pasar cuatro preguntas: ¿resiste?, ¿podemos pagarlo?, ¿alcanza el tiempo? y ¿se puede comprar aquí?",
           "images": [
             {
-              "alt": "Modelo CAD del carro, vacío y cargado con bloques amarillos que representan baterías"
+              "alt": "Modelo CAD del carro, vacío, plegado y cargado con bloques amarillos que representan baterías"
             }
           ]
         },
@@ -652,6 +652,10 @@
           "text": "El detector aprende cómo se ve un bloque bueno y marca todo lo que se ve distinto. En la estación real, el fondo lo confundía. Así que recortamos el fondo de cada imagen. En una escala donde 0,5 es adivinar y 1 es perfecto, eso llevó el puntaje de 0,70 a 0,84.",
           "images": [
             {
+              "alt": "Vista de la cámara de inspección: el brazo sostiene un bloque rosado",
+              "caption": "Lo que ve la cámara de inspección."
+            },
+            {
               "alt": "Vista de la cámara de inspección: el brazo sostiene un bloque morado, con un recuadro rojo alrededor del bloque",
               "caption": "La cámara de inspección marca un bloque."
             }
@@ -737,6 +741,68 @@
         }
       ]
     },
+    "cryoWriterOne": {
+      "title": "cryoWriter One",
+      "description": "Un robot que escribe nanolitros de proteína sobre una rejilla y la congela para el microscopio electrónico. Desarrollo su software y su arquitectura de control, y lo llevo de prototipo a producción.",
+      "context": "cryoWrite, Basilea, desde 2025, en curso",
+      "role": "Ingeniero en robótica: desarrollador principal del software, arquitectura de control e integración eléctrica",
+      "coverAlt": "Una máquina alta bajo una tela oscura; se transparenta el nombre cryoWriter One",
+      "brief": "Un microscopio electrónico puede mostrar la estructura de una proteína, pero solo si la muestra es buena. El cryoWriter toma unos pocos nanolitros con un capilar de vidrio, los escribe sobre una rejilla de 3 mm y la congela en menos de 200 milisegundos. La primera versión, el cryoWriter AP (prototipo académico), ya lo hace en laboratorios de investigación. El cryoWriter One lo lleva de prototipo a producción y sale en 2027.",
+      "story": [
+        {
+          "title": "Lo difícil es la muestra",
+          "text": "La forma común de preparar una rejilla es poner una gota encima y absorber casi toda con papel. El cryoWriter escribe solo lo que la rejilla necesita. Para eso, la punta tiene que quedarse a unos 3 micrómetros de la rejilla, y la temperatura, la humedad y el tiempo tienen que ser correctos a la vez. Todo lo que hago está al servicio de ese momento.",
+          "images": [
+            {
+              "alt": "Primer plano de un capilar fino que baja sobre una rejilla, sujeta por unas pinzas en un bloque de metal",
+              "caption": "El capilar sobre la rejilla, sujeta por las pinzas. Foto: cryoWrite."
+            },
+            {
+              "alt": "Vista de microscopio de la punta de vidrio del capilar justo encima de una rejilla redonda y fina",
+              "caption": "La punta y la rejilla, de 3 mm de ancho. Imagen: KV et al., Nature Communications 2026, CC BY 4.0, recortada."
+            }
+          ]
+        },
+        {
+          "title": "De prototipo a producto",
+          "text": "El AP demostró el método, y los resultados están publicados en Nature Communications. Un producto además tiene que ser seguro, mantenible y reproducible, y tiene que funcionar sin las personas que lo construyeron. Soy el desarrollador principal de su software en ROS2: movimiento, cámaras, protocolos y la interfaz del operador en PyQt. Un ejemplo es cómo maneja un eje que se traba. El software detiene la corrida e informa al operador, y continúa solo cuando la puerta está cerrada y el movimiento está permitido. La inmersión que congela la rejilla nunca se repite.",
+          "images": [
+            {
+              "alt": "Una pantalla con dos vistas de cámara, un joystick y el interior iluminado de un cryoWriter AP detrás de puertas de vidrio",
+              "caption": "Puesto de operación de un cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Tiempo real en el PLC, proceso en ROS2",
+          "text": "Para el cryoWriter One diseño la arquitectura de control. Un PLC con EtherCAT hace todo lo que necesita tiempo real, y ROS2 lleva el proceso por encima: protocolos, visión e interfaz. Esto solo funciona con un contrato claro entre los dos, así que escribí la propuesta de los comandos y sus respuestas. Nuestro socio de PLC la implementó, y yo la pruebo desde el lado de ROS2 en hardware real."
+        },
+        {
+          "title": "Una lista para todas las disciplinas",
+          "text": "La máquina une mecánica, electrónica, fluídica, óptica y biología, y varias empresas trabajan en ella. Mantengo la lista de funciones: cada función de la máquina, con su dispositivo y su señal. El esquema eléctrico, el programa del PLC y el software parten de ella. Cuando un componente nuevo debe reemplazar a uno probado, ensayo los dos en el banco y comparo los datos antes de cambiar.",
+          "images": [
+            {
+              "alt": "El interior abierto de un cryoWriter AP visto desde arriba, con motores, una cámara, placas electrónicas, tubos y una caja de rejillas",
+              "caption": "Dentro de un cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "En los laboratorios",
+          "text": "Los cryoWriter AP ya trabajan en laboratorios de investigación. Los instalo, les doy servicio y averiguo por qué algo se detuvo. También construí el pipeline de CI/CD que compila, prueba y empaqueta cada versión, y la despliego en las máquinas.",
+          "images": [
+            {
+              "alt": "Leonardo con traje gris junto a un cryoWriter AP cerrado con puertas de vidrio oscuro",
+              "caption": "Con un cryoWriter AP, agosto de 2025."
+            }
+          ]
+        },
+        {
+          "title": "Todavía bajo la tela",
+          "text": "El cryoWriter One es un trabajo en curso. El PLC y ROS2 ya funcionan juntos en el banco de pruebas, mientras siguen el armario eléctrico y las pruebas de componentes. El próximo gran paso es la integración: todos los módulos en una sola máquina. Hasta el lanzamiento, la imagen de arriba, del anuncio de cryoWrite, es todo lo que puedo mostrar."
+        }
+      ]
+    },
     "chipTestBoard": {
       "title": "Placa de prueba para chips fotónicos",
       "description": "Una placa electrónica que hace repetibles las pruebas de descarga electrostática en contactos separados por solo 20 micrómetros.",
@@ -764,13 +830,15 @@
       "professional": "Industria",
       "student": "Universidad",
       "filter": "Filtrar proyectos",
-      "role": "Mi parte",
+      "role": "Rol",
       "technologies": "Tecnologías",
       "links": "Enlaces",
       "code": "Código fuente",
       "post": "Publicación sobre la victoria",
       "back": "Todos los proyectos",
-      "brochure": "Swisscontact sobre las baterías usadas (en español)"
+      "brochure": "Swisscontact sobre las baterías usadas (en español)",
+      "company": "Sitio web de cryoWrite",
+      "paper": "Artículo en Nature Communications"
     },
     "groups": {
       "all": "Todos",
@@ -799,7 +867,7 @@
         "bullets": [
           "Desarrollo del software de control en **ROS2** de una máquina de laboratorio automatizada, del movimiento y las cámaras a la interfaz de operador en **PyQt**",
           "Diseño de la arquitectura de control de la máquina: **PLC** en tiempo real y E/S **EtherCAT** con software de proceso en **ROS2**",
-          "Pipeline de releases en **GitHub Actions** y actualizador offline",
+          "Pipeline de **CI/CD** en **GitHub Actions** que compila, prueba y empaqueta cada versión para su despliegue",
           "Instalación, servicio y reparación in situ en laboratorios de clientes"
         ],
         "note": "GitHub de trabajo: github.com/leonardoAB-cw"
