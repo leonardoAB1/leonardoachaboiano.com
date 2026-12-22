@@ -1,7 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   CanvasTexture,
   Material,
@@ -13,9 +13,12 @@ import type {
   Sprite,
   SpriteMaterial,
   Texture,
+  TubeGeometry,
   WebGLRenderer,
 } from "three";
 import { GlobePlaceholder } from "@/components/home/GlobePlaceholder";
+import { airports, flightRoutes } from "@/data/flight-routes";
+import { visitedPlaces } from "@/data/places-visited";
 import { timelineEntries } from "@/data/timeline";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { GLOBE_TEXTURES } from "@/lib/globe-textures";
@@ -34,6 +37,9 @@ interface GlobeLabelDatum {
   lat: number;
   lng: number;
   label: string;
+  // career: the selected timeline location (teal); place: a hovered place he
+  // has been (yellow).
+  kind: "career" | "place";
 }
 
 interface GlobeInstance extends Object3D {
@@ -63,16 +69,20 @@ type MaterialTextureSlot = (typeof MATERIAL_TEXTURE_SLOTS)[number];
 
 interface GlobeVisualizationProps {
   activeIndex: number;
-  // Localized location label for the active entry, shown as the projected HTML
-  // tag on the globe. Resolved by the parent (which has the translations) so
-  // this heavy three.js component stays free of i18n hooks.
-  activeLabel?: string;
-  showLabel?: boolean;
+  // Localized location label for each timeline entry, same order. Shown as
+  // an HTML tag while the pointer is over that entry's marker. Resolved by the
+  // parent (which has the translations) so this heavy three.js component
+  // stays free of i18n hooks.
+  careerLabels?: string[];
   // Called when the user clicks a location marker on the globe, with the
   // timeline index to select. Optional: when omitted (e.g. the read-only modal
   // globe) the markers stay non-interactive. This is the globe -> timeline
   // direction that complements the timeline -> globe `activeIndex` prop.
   onSelectIndex?: (index: number) => void;
+  // Localized hover labels for visitedPlaces, same order ("Kraków, Poland").
+  // Resolved by the parent for the same reason as careerLabels. Without them
+  // the yellow dots still show, just without a hover label.
+  placeLabels?: string[];
 }
 
 // Career arcs: unique location transitions in chronological order
@@ -95,6 +105,35 @@ const CAREER_ARCS = [
   { startLat: -17.7833, startLng: -63.1821, endLat: 47.2292, endLng: 8.73 },
   // Stafa → Basel (within Switzerland)
   { startLat: 47.2292, startLng: 8.73, endLat: 47.5596, endLng: 7.5886 },
+];
+
+// Places he has been and the plane routes he flew form a second layer with
+// the same look as the career one, in yellow instead of teal. three-globe only
+// supports one .arcsData() call, so career arcs and flight routes share one
+// array; `kind` picks the colour per arc.
+interface GlobeArc extends CareerArc {
+  kind: "career" | "flight";
+}
+
+// Yellow counterparts of the career colours: PLACE_GLOW plays the role of the
+// bright marker cyan (#02fffe), PLACE_DEEP the role of the arc and label teal
+// (#02777C).
+const PLACE_GLOW = "#ffd84a";
+const PLACE_DEEP = "#b8860b";
+
+// Arc width in globe units at the default camera distance. The animation loop
+// rescales the tubes with zoom so they keep this width on screen.
+const ARC_STROKE = 0.4;
+
+const ALL_ARCS: GlobeArc[] = [
+  ...CAREER_ARCS.map((arc) => ({ ...arc, kind: "career" as const })),
+  ...flightRoutes.map(([from, to]) => ({
+    startLat: airports[from][0],
+    startLng: airports[from][1],
+    endLat: airports[to][0],
+    endLng: airports[to][1],
+    kind: "flight" as const,
+  })),
 ];
 
 // Arc altitude proportional to the great-circle angle between endpoints.
@@ -238,6 +277,35 @@ function buildSprites(
   });
 }
 
+// Yellow markers, one per visited place, the size of an inactive career
+// marker. Kept out of spritesRef: the click hit-test only reads spritesRef, so
+// these can never select a timeline entry. userData.index is the place's index
+// in visitedPlaces, used by the hover hit-test to pick its label.
+function buildPlaceSprites(
+  camZ: number,
+  THREE: ThreeNamespace,
+  globe: Object3D,
+  tex: CanvasTexture,
+): MarkerSprite[] {
+  const scale = camZ / 320;
+  return visitedPlaces.map((place, i) => {
+    const pos = latLngToLocal(place.coordinates[0], place.coordinates[1], 0.01);
+    const mat = new THREE.SpriteMaterial({
+      map: tex,
+      transparent: true,
+      depthTest: true,
+      depthWrite: false,
+    });
+    const sprite = new THREE.Sprite(mat) as MarkerSprite;
+    sprite.position.set(pos.x, pos.y, pos.z);
+    const baseSize = 4;
+    sprite.scale.setScalar(baseSize * scale);
+    sprite.userData = { baseSize, index: i };
+    globe.add(sprite);
+    return sprite;
+  });
+}
+
 // Maximum pointer-to-marker screen distance (px) that still counts as a hit.
 // Markers are small billboards, so a generous radius makes them easy to click.
 const MARKER_HIT_RADIUS_PX = 22;
@@ -274,9 +342,9 @@ function resolveSelection(clickedIndex: number, activeIndex: number): number {
 
 export function GlobeVisualization({
   activeIndex,
-  activeLabel = "",
-  showLabel = true,
+  careerLabels,
   onSelectIndex,
+  placeLabels,
 }: GlobeVisualizationProps) {
   const [isReady, setIsReady] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -296,6 +364,13 @@ export function GlobeVisualization({
   const spritesRef = useRef<MarkerSprite[]>([]);
   const activeMarkerTexRef = useRef<CanvasTexture | null>(null);
   const inactiveMarkerTexRef = useRef<CanvasTexture | null>(null);
+  // Place markers: built once at globe-init and never rebuilt on activeIndex
+  // changes (places are static, unlike the timeline markers above).
+  const placeSpritesRef = useRef<MarkerSprite[]>([]);
+  const placeMarkerTexRef = useRef<CanvasTexture | null>(null);
+  // Index in visitedPlaces of the dot under the pointer, or -1.
+  const hoveredPlaceRef = useRef(-1);
+  const placeLabelsRef = useRef(placeLabels);
   // Target orientation in SO(3). Null until the init effect loads THREE.
   const targetQuatRef = useRef<Quaternion | null>(null);
   const camPosRef = useRef({ x: 0, y: 40, z: 320 });
@@ -308,8 +383,9 @@ export function GlobeVisualization({
   // Tracks activeIndex for the animation loop (which runs as a closure and
   // can't read the prop directly after it changes).
   const activeIndexRef = useRef(activeIndex);
-  const showLabelRef = useRef(showLabel);
-  const activeLabelRef = useRef(activeLabel);
+  const careerLabelsRef = useRef(careerLabels);
+  // Timeline index of the career marker under the pointer, or -1.
+  const hoveredCareerRef = useRef(-1);
   // Init effect runs once and closes over this ref, so the pointer handlers
   // always call the current onSelectIndex without re-creating the globe.
   const onSelectIndexRef = useRef(onSelectIndex);
@@ -328,10 +404,40 @@ export function GlobeVisualization({
       ? GLOBE_FADE_REDUCED_MS
       : GLOBE_FADE_DURATION_MS;
     activeIndexRef.current = activeIndex;
-    showLabelRef.current = showLabel;
-    activeLabelRef.current = activeLabel;
+    careerLabelsRef.current = careerLabels;
     onSelectIndexRef.current = onSelectIndex;
+    placeLabelsRef.current = placeLabels;
   });
+
+  // Labels shown on the globe: only for the marker under the pointer, a
+  // career location (teal) or a visited place (yellow). Reads refs only, so it is stable and safe
+  // to call from the init effect's long-lived handlers.
+  const buildLabels = useCallback((): GlobeLabelDatum[] => {
+    const labels: GlobeLabelDatum[] = [];
+    const career = hoveredCareerRef.current;
+    const careerLabel = careerLabelsRef.current?.[career];
+    if (career !== -1 && careerLabel) {
+      const entry = timelineEntries[career];
+      labels.push({
+        lat: entry.coordinates[0],
+        lng: entry.coordinates[1],
+        label: careerLabel,
+        kind: "career",
+      });
+    }
+    const hovered = hoveredPlaceRef.current;
+    const hoverLabel = placeLabelsRef.current?.[hovered];
+    if (hovered !== -1 && hoverLabel) {
+      const place = visitedPlaces[hovered];
+      labels.push({
+        lat: place.coordinates[0],
+        lng: place.coordinates[1],
+        label: hoverLabel,
+        kind: "place",
+      });
+    }
+    return labels;
+  }, []);
 
   // ── Effect 1: react to activeIndex changes ───────────────────────────────
   // Separated from the init effect so changes don't re-create the globe.
@@ -376,18 +482,7 @@ export function GlobeVisualization({
       activeMarkerTexRef.current,
       inactiveMarkerTexRef.current,
     );
-
-    // Swap the HTML label to the new location.
-    if (showLabel) {
-      globeRef.current.htmlElementsData([
-        {
-          lat: entry.coordinates[0],
-          lng: entry.coordinates[1],
-          label: activeLabel,
-        },
-      ]);
-    }
-  }, [activeIndex, activeLabel, showLabel]);
+  }, [activeIndex]);
 
   // ── Effect 2: initialise Three.js + three-globe (runs once) ─────────────
   useEffect(() => {
@@ -402,9 +497,12 @@ export function GlobeVisualization({
 
     (async () => {
       // Dynamic imports prevent SSR errors (three-globe uses `window` at module level).
-      const [ThreeGlobeModule, THREE] = await Promise.all([
+      const [ThreeGlobeModule, THREE, { CSS2DRenderer }] = await Promise.all([
         import("three-globe"),
         import("three"),
+        // three-globe draws its HTML labels as CSS2DObjects, which only appear
+        // when a CSS2DRenderer renders the scene alongside the WebGL renderer.
+        import("three/examples/jsm/renderers/CSS2DRenderer.js"),
       ]);
 
       if (cancelled) return; // component unmounted before imports resolved
@@ -433,6 +531,21 @@ export function GlobeVisualization({
       container.appendChild(canvas);
       rendererRef.current = renderer;
 
+      // Label overlay for the career and place labels. It sits on top of the
+      // canvas and never takes pointer events, so dragging and clicking the
+      // globe work through it. Hidden objects (the globe before its reveal)
+      // hide their labels too.
+      const labelRenderer = new CSS2DRenderer();
+      labelRenderer.setSize(W, H);
+      const labelLayer = labelRenderer.domElement;
+      labelLayer.style.position = "absolute";
+      labelLayer.style.inset = "0";
+      labelLayer.style.pointerEvents = "none";
+      if (getComputedStyle(container).position === "static") {
+        container.style.position = "relative";
+      }
+      container.appendChild(labelLayer);
+
       // ── Scene ─────────────────────────────────────────────────────────────
       const scene = new THREE.Scene();
 
@@ -457,7 +570,6 @@ export function GlobeVisualization({
 
       // ── Three-Globe ───────────────────────────────────────────────────────
       const initialActiveIndex = activeIndexRef.current;
-      const initialShowLabel = showLabelRef.current;
       const entry = timelineEntries[initialActiveIndex];
 
       const globe = new ThreeGlobe({
@@ -471,63 +583,65 @@ export function GlobeVisualization({
         .showAtmosphere(true)
         .atmosphereColor("#02e0e8") // bright cyan glow, matches mockup ring
         .atmosphereAltitude(0.28)
-        // Career journey arcs (animated dashes Bolivia → Stafa → Basel)
-        .arcsData(CAREER_ARCS)
+        // Career journey arcs (Bolivia → Stafa → Basel) in teal, plus the
+        // plane routes in yellow, both with the same animated dashes.
+        .arcsData(ALL_ARCS)
         .arcStartLat("startLat")
         .arcStartLng("startLng")
         .arcEndLat("endLat")
         .arcEndLng("endLng")
-        .arcColor(() => ["#02777C", "#02777C"])
-        .arcAltitude((d) => naturalArcAltitude(d as CareerArc))
-        .arcStroke(0.4)
+        .arcColor((d: object) =>
+          (d as GlobeArc).kind === "flight"
+            ? [PLACE_DEEP, PLACE_DEEP]
+            : ["#02777C", "#02777C"],
+        )
+        .arcAltitude((d) => naturalArcAltitude(d as GlobeArc))
+        .arcStroke(ARC_STROKE)
         .arcDashLength(0.35)
         .arcDashGap(0.15)
         .arcDashAnimateTime(2400)
         .arcsTransitionDuration(400);
 
       // HTML label overlay: uses three-globe's built-in projected DOM elements.
-      if (initialShowLabel) {
-        globe
-          .htmlElementsData([
-            {
-              lat: entry.coordinates[0],
-              lng: entry.coordinates[1],
-              label: activeLabelRef.current,
-            },
-          ])
-          .htmlElement((d) => {
-            const el = document.createElement("div");
-            el.style.cssText = [
-              "display:flex",
-              "align-items:center",
-              "gap:6px",
-              "pointer-events:none",
-              "white-space:nowrap",
-            ].join(";");
+      // Always configured, since place hover labels show even when the career
+      // label is off; buildLabels decides what is in it.
+      globe
+        .htmlElementsData(buildLabels())
+        .htmlElement((d) => {
+          const datum = d as GlobeLabelDatum;
+          const deep = datum.kind === "place" ? PLACE_DEEP : "#02777C";
+          const el = document.createElement("div");
+          el.style.cssText = [
+            "display:flex",
+            "align-items:center",
+            "gap:6px",
+            "pointer-events:none",
+            "white-space:nowrap",
+          ].join(";");
 
-            const dot = document.createElement("span");
-            dot.style.cssText =
-              "width:8px;height:8px;border-radius:50%;background:#02777C;flex-shrink:0;box-shadow:0 0 6px #02777C";
+          const dot = document.createElement("span");
+          dot.style.cssText = `width:8px;height:8px;border-radius:50%;background:${deep};flex-shrink:0;box-shadow:0 0 6px ${deep}`;
 
-            const tag = document.createElement("span");
-            tag.style.cssText = [
-              "background:rgba(2,119,124,0.82)",
-              "color:#e0fafa",
-              "padding:3px 9px",
-              "border-radius:4px",
-              "font-size:11px",
-              "font-family:var(--font-sans,system-ui)",
-              "letter-spacing:0.03em",
-              "box-shadow:0 2px 10px rgba(0,0,0,0.5)",
-            ].join(";");
-            tag.textContent = (d as GlobeLabelDatum).label;
+          const tag = document.createElement("span");
+          tag.style.cssText = [
+            datum.kind === "place"
+              ? "background:rgba(184,134,11,0.85)"
+              : "background:rgba(2,119,124,0.82)",
+            datum.kind === "place" ? "color:#fff8e0" : "color:#e0fafa",
+            "padding:3px 9px",
+            "border-radius:4px",
+            "font-size:11px",
+            "font-family:var(--font-sans,system-ui)",
+            "letter-spacing:0.03em",
+            "box-shadow:0 2px 10px rgba(0,0,0,0.5)",
+          ].join(";");
+          tag.textContent = datum.label;
 
-            el.appendChild(dot);
-            el.appendChild(tag);
-            return el;
-          })
-          .htmlAltitude(0.04);
-      }
+          el.appendChild(dot);
+          el.appendChild(tag);
+          return el;
+        })
+        .htmlAltitude(0.04);
 
       // XYZ order ensures globe.rotation decompositions elsewhere (label anchors,
       // atmosphere) are consistent with the Q_x * Q_y quaternion convention -
@@ -604,6 +718,16 @@ export function GlobeVisualization({
             inactiveMarkerTexRef.current,
           );
 
+          // Place markers: the inactive career glow in yellow, one shared
+          // texture, built once here since places never change.
+          placeMarkerTexRef.current = makeGlowTexture(THREE, PLACE_GLOW, 0.55);
+          placeSpritesRef.current = buildPlaceSprites(
+            camPosRef.current.z,
+            THREE,
+            globe,
+            placeMarkerTexRef.current,
+          );
+
           if (!cancelled) {
             revealGlobe();
           }
@@ -651,6 +775,8 @@ export function GlobeVisualization({
       let _dragOriginLatRad = 0; // latitude of drag origin (for X-clamp range)
       const _lastDragQuat = new THREE.Quaternion(); // target on the previous frame
       const _projVec = new THREE.Vector3(); // scratch for marker screen projection
+      const _labelVec = new THREE.Vector3(); // scratch for label horizon test
+      const globeRadius = globe.getGlobeRadius();
 
       // Find the timeline index of the location marker nearest the pointer, or
       // -1 if none is within MARKER_HIT_RADIUS_PX. Works in screen space:
@@ -659,8 +785,12 @@ export function GlobeVisualization({
       // is small so it stays cheap to run on every move. Markers on the far
       // hemisphere (occluded by the opaque globe) are skipped via the same
       // dot-product visibility test the wheel handler uses.
-      const findMarkerAt = (clientX: number, clientY: number): number => {
-        const sprites = spritesRef.current;
+      // Also used for the yellow place dots, by passing their sprite list.
+      const findMarkerAt = (
+        clientX: number,
+        clientY: number,
+        sprites: MarkerSprite[] = spritesRef.current,
+      ): number => {
         if (sprites.length === 0) return -1;
         const rect = container.getBoundingClientRect();
         const px = clientX - rect.left;
@@ -710,6 +840,8 @@ export function GlobeVisualization({
       // Tracks camera distance used for the last sprite scale rebuild.
       // 322.5 = sqrt(40^2 + 320^2) = default camera distance from origin.
       let lastMarkerCamDist = camera.position.length();
+      // Arcs are built for the default camera distance from the surface.
+      let lastArcSurfaceDist = 322.5 - globe.getGlobeRadius();
 
       const onPointerDown = (e: PointerEvent) => {
         isDragging = true;
@@ -733,16 +865,40 @@ export function GlobeVisualization({
         container.style.cursor = "grabbing";
       };
 
+      // Show the hover label of the marker under the pointer: a career
+      // location or a yellow place dot, never both. Only touches the label
+      // layer when the hovered marker actually changes.
+      const setHovered = (careerIndex: number, placeIndex: number) => {
+        if (
+          hoveredCareerRef.current === careerIndex &&
+          hoveredPlaceRef.current === placeIndex
+        )
+          return;
+        hoveredCareerRef.current = careerIndex;
+        hoveredPlaceRef.current = placeIndex;
+        globe.htmlElementsData(buildLabels());
+      };
+
       const onPointerMove = (e: PointerEvent) => {
         if (!isDragging) {
           // Not dragging: surface a pointer cursor when hovering a clickable
           // marker so it reads as interactive. Skipped when selection is off.
+          const careerHit = findMarkerAt(e.clientX, e.clientY);
           if (onSelectIndexRef.current) {
-            container.style.cursor =
-              findMarkerAt(e.clientX, e.clientY) !== -1 ? "pointer" : "grab";
+            container.style.cursor = careerHit !== -1 ? "pointer" : "grab";
           }
+          // Career markers win: a place label only shows when no career
+          // marker is under the pointer. Place dots never change the cursor,
+          // since they cannot be clicked.
+          setHovered(
+            careerHit,
+            careerHit === -1
+              ? findMarkerAt(e.clientX, e.clientY, placeSpritesRef.current)
+              : -1,
+          );
           return;
         }
+        setHovered(-1, -1);
 
         // Uniform sensitivity: one globe-radius of pointer travel = 90° rotation.
         // The sphere fills ~78% of the container, so apparent radius ≈ height × 0.39.
@@ -846,6 +1002,8 @@ export function GlobeVisualization({
       container.addEventListener("pointermove", onPointerMove);
       container.addEventListener("pointerup", onPointerUp);
       container.addEventListener("pointercancel", onPointerUp);
+      const onPointerLeave = () => setHovered(-1, -1);
+      container.addEventListener("pointerleave", onPointerLeave);
       container.addEventListener("wheel", onWheel, { passive: false });
       container.style.cursor = "grab";
 
@@ -930,12 +1088,60 @@ export function GlobeVisualization({
           spritesRef.current.forEach((sprite) => {
             sprite.scale.setScalar(sprite.userData.baseSize * s);
           });
+          placeSpritesRef.current.forEach((sprite) => {
+            sprite.scale.setScalar(sprite.userData.baseSize * s);
+          });
+        }
+
+        // Keep the arcs the same width on screen at every zoom level: their
+        // tubes are sized in globe units, so they would look thicker as the
+        // camera moves in. Rebuilding only the tube shape keeps each arc's
+        // material, so the dash animation carries on without a jump. Going
+        // through three-globe's arcStroke would reset the dashes instead.
+        const surfaceDist = camDist - globeRadius;
+        if (Math.abs(surfaceDist / lastArcSurfaceDist - 1) > 0.04) {
+          lastArcSurfaceDist = surfaceDist;
+          // Apparent width follows the distance to the surface, not to the
+          // centre: fully zoomed in, the camera is 115 from the centre but
+          // only 15 from the surface.
+          const radius =
+            (ARC_STROKE / 2) * (surfaceDist / (322.5 - globeRadius));
+          globe.traverse((obj) => {
+            const mesh = obj as Mesh;
+            if (mesh.geometry?.type !== "TubeGeometry") return;
+            const old = mesh.geometry as TubeGeometry;
+            const { path, tubularSegments, radialSegments, closed } =
+              old.parameters;
+            const tube = new THREE.TubeGeometry(
+              path,
+              tubularSegments,
+              radius,
+              radialSegments,
+              closed,
+            );
+            tube.setAttribute("color", old.getAttribute("color"));
+            tube.setAttribute("relDistance", old.getAttribute("relDistance"));
+            old.dispose();
+            mesh.geometry = tube;
+          });
         }
 
         // Slow atmospheric drift: clouds move independently of the globe surface.
         if (cloudMesh) cloudMesh.rotation.y += 0.00025;
 
         renderer.render(scene, camera);
+
+        // The label layer is flat HTML on top of the canvas, so the globe
+        // never covers it. Hide each label whose place has turned past the
+        // horizon: a point on the sphere faces the camera only when
+        // p · c > R² (p the point, c the camera, R the globe radius).
+        const horizon = globeRadius * globeRadius;
+        globe.traverse((obj) => {
+          if (!(obj as { isCSS2DObject?: boolean }).isCSS2DObject) return;
+          obj.getWorldPosition(_labelVec);
+          obj.visible = _labelVec.dot(camera.position) > horizon;
+        });
+        labelRenderer.render(scene, camera);
       }
 
       animate();
@@ -945,6 +1151,7 @@ export function GlobeVisualization({
         const w = container.offsetWidth;
         const h = container.offsetHeight;
         renderer.setSize(w, h);
+        labelRenderer.setSize(w, h);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
       });
@@ -961,6 +1168,7 @@ export function GlobeVisualization({
         () => container.removeEventListener("pointermove", onPointerMove),
         () => container.removeEventListener("pointerup", onPointerUp),
         () => container.removeEventListener("pointercancel", onPointerUp),
+        () => container.removeEventListener("pointerleave", onPointerLeave),
         () => container.removeEventListener("wheel", onWheel),
         // 3. Stop watching container size and visibility
         () => ro.disconnect(),
@@ -972,6 +1180,19 @@ export function GlobeVisualization({
           inactiveMarkerTexRef.current?.dispose();
           inactiveMarkerTexRef.current = null;
           spritesRef.current = [];
+        },
+        // 4b. Dispose place markers: shared texture plus each sprite's own
+        // material (THREE.Sprite doesn't extend Mesh, so the generic scene
+        // traversal in step 5 below never reaches these).
+        () => {
+          placeMarkerTexRef.current?.dispose();
+          placeMarkerTexRef.current = null;
+          placeSpritesRef.current.forEach((s) => {
+            (s.material as SpriteMaterial).dispose();
+          });
+          placeSpritesRef.current = [];
+          hoveredPlaceRef.current = -1;
+          hoveredCareerRef.current = -1;
         },
         // 5. Traverse scene and dispose all GPU resources
         () =>
@@ -998,6 +1219,9 @@ export function GlobeVisualization({
           if (container.contains(renderer.domElement)) {
             container.removeChild(renderer.domElement);
           }
+          if (container.contains(labelLayer)) {
+            container.removeChild(labelLayer);
+          }
         },
         // 8. Null refs so Effect 1 doesn't attempt updates after teardown
         () => {
@@ -1016,7 +1240,8 @@ export function GlobeVisualization({
         fn();
       }
     };
-  }, []);
+    // buildLabels is stable (useCallback with no deps), so this still runs once.
+  }, [buildLabels]);
 
   return (
     <div className="relative h-full w-full">

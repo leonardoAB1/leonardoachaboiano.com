@@ -13,6 +13,7 @@ import { Separator } from "@/components/ui/Separator";
 import { Eyebrow } from "@/components/ui/Typography";
 import { achievementKeys } from "@/data/achievements";
 import { languages } from "@/data/languages";
+import { visitedCountries, visitedPlaces } from "@/data/places-visited";
 import { allSkills, translatedSkillKeys } from "@/data/skills";
 import { timelineEntries } from "@/data/timeline";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -81,6 +82,18 @@ export function CVContent(): ReactElement {
     ...resolveTimelineEntry(e, tTimeline, locale),
     originalIndex: i,
   }));
+
+  // Country names come from the browser's own translations, so the places
+  // line and the globe's hover labels need no message strings per country.
+  const regionNames = new Intl.DisplayNames([locale], { type: "region" });
+  const countryName = (code: string) => regionNames.of(code) ?? code;
+  const countries = visitedCountries
+    .map((code) => ({ code, name: countryName(code) }))
+    .sort((a, b) => a.name.localeCompare(b.name, locale));
+  const careerLabels = allEntries.map((entry) => entry.location);
+  const placeLabels = visitedPlaces.map(
+    (place) => `${place.name}, ${countryName(place.country)}`,
+  );
 
   // Start downloading the globe bundle and its heavy deps as soon as we know
   // the viewport is desktop, so they are in the browser cache when
@@ -189,8 +202,9 @@ export function CVContent(): ReactElement {
             {isDesktop ? (
               <GlobeVisualization
                 activeIndex={selectedIndex}
-                activeLabel={allEntries[selectedIndex].location}
+                careerLabels={careerLabels}
                 onSelectIndex={handleSelect}
+                placeLabels={placeLabels}
               />
             ) : (
               // Cheap stand-in: CSS-hidden on mobile, and on desktop it covers
@@ -227,6 +241,31 @@ export function CVContent(): ReactElement {
                   </div>
                 ))}
               </div>
+            </AnimatedSection>
+
+            <Separator />
+
+            <AnimatedSection delay={0.15}>
+              <Eyebrow className="mb-6" id="cv-places">
+                {t("sections.places")}
+              </Eyebrow>
+              <ul
+                aria-labelledby="cv-places"
+                className="flex flex-wrap gap-x-4 gap-y-3"
+              >
+                {countries.map(({ code, name }) => (
+                  <li key={code} className="flex items-center gap-1.5">
+                    <Image
+                      alt=""
+                      className="rounded-sm"
+                      height={12}
+                      src={`https://flagcdn.com/32x24/${code.toLowerCase()}.png`}
+                      width={16}
+                    />
+                    <span className="text-sm text-ink-2">{name}</span>
+                  </li>
+                ))}
+              </ul>
             </AnimatedSection>
 
             <Separator />
