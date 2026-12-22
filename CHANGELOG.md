@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.1](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.20.0...v1.20.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* keep the globe dots the same size on screen and stop the zoom above the arcs ([#397](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/397)) ([3d12561](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/3d125618c7d52cf41d624a70fbb1e633458295cb))
+
 ## [1.20.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.19.1...v1.20.0) (2026-12-22)
 
 
