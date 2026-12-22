@@ -110,7 +110,7 @@ export function MobileMenu({ overHero }: { overHero: boolean }): ReactElement {
                   className={cn(
                     "rounded-md px-3 py-2.5",
                     "text-sm uppercase tracking-widest transition-colors",
-                    pathname === link.href
+                    pathname.startsWith(link.href)
                       ? "bg-surface-1 font-medium text-ink-1"
                       : "text-ink-3 hover:bg-surface-1 hover:text-ink-1",
                   )}

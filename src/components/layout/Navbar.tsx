@@ -5,6 +5,7 @@ import type { ReactElement } from "react";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { useHeroNameVisible } from "@/hooks/useHeroNameVisible";
 import { useScrolled } from "@/hooks/useScrolled";
 import { Link, usePathname } from "@/i18n/navigation";
 import { navLinks, siteConfig } from "@/lib/constants";
@@ -14,7 +15,9 @@ export function Navbar(): ReactElement {
   const pathname = usePathname();
   const t = useTranslations("Nav");
   const scrolled = useScrolled();
-  const overHero = pathname === "/" && !scrolled;
+  const onHomePage = pathname === "/";
+  const overHero = onHomePage && !scrolled;
+  const heroNameVisible = useHeroNameVisible(onHomePage);
 
   return (
     <header
@@ -36,7 +39,9 @@ export function Navbar(): ReactElement {
         <Link
           href="/"
           className={cn(
-            "whitespace-nowrap text-sm font-semibold tracking-tight transition-colors",
+            "whitespace-nowrap text-sm font-semibold tracking-tight transition-all duration-300",
+            // invisible, not only transparent: also skips keyboard focus.
+            heroNameVisible && "invisible opacity-0",
             overHero
               ? "text-white hover:text-white/80"
               : "text-ink-1 hover:text-brand",
@@ -57,7 +62,7 @@ export function Navbar(): ReactElement {
                       ? "text-white/70 hover:text-white"
                       : cn(
                           "hover:text-ink-1",
-                          pathname === link.href
+                          pathname.startsWith(link.href)
                             ? "font-medium text-ink-1"
                             : "text-ink-3",
                         ),
