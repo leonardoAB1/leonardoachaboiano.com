@@ -68,18 +68,18 @@ type MaterialTextureSlot = (typeof MATERIAL_TEXTURE_SLOTS)[number];
 
 interface GlobeVisualizationProps {
   activeIndex: number;
-  // Localized location label for the active entry, shown as the projected HTML
-  // tag on the globe. Resolved by the parent (which has the translations) so
-  // this heavy three.js component stays free of i18n hooks.
-  activeLabel?: string;
-  showLabel?: boolean;
+  // Localized location label for each timeline entry, same order. Shown as
+  // an HTML tag while the pointer is over that entry's marker. Resolved by the
+  // parent (which has the translations) so this heavy three.js component
+  // stays free of i18n hooks.
+  careerLabels?: string[];
   // Called when the user clicks a location marker on the globe, with the
   // timeline index to select. Optional: when omitted (e.g. the read-only modal
   // globe) the markers stay non-interactive. This is the globe -> timeline
   // direction that complements the timeline -> globe `activeIndex` prop.
   onSelectIndex?: (index: number) => void;
   // Localized hover labels for visitedPlaces, same order ("Kraków, Poland").
-  // Resolved by the parent for the same reason as activeLabel. Without them
+  // Resolved by the parent for the same reason as careerLabels. Without them
   // the yellow dots still show, just without a hover label.
   placeLabels?: string[];
 }
@@ -337,8 +337,7 @@ function resolveSelection(clickedIndex: number, activeIndex: number): number {
 
 export function GlobeVisualization({
   activeIndex,
-  activeLabel = "",
-  showLabel = true,
+  careerLabels,
   onSelectIndex,
   placeLabels,
 }: GlobeVisualizationProps) {
@@ -379,8 +378,9 @@ export function GlobeVisualization({
   // Tracks activeIndex for the animation loop (which runs as a closure and
   // can't read the prop directly after it changes).
   const activeIndexRef = useRef(activeIndex);
-  const showLabelRef = useRef(showLabel);
-  const activeLabelRef = useRef(activeLabel);
+  const careerLabelsRef = useRef(careerLabels);
+  // Timeline index of the career marker under the pointer, or -1.
+  const hoveredCareerRef = useRef(-1);
   // Init effect runs once and closes over this ref, so the pointer handlers
   // always call the current onSelectIndex without re-creating the globe.
   const onSelectIndexRef = useRef(onSelectIndex);
@@ -399,23 +399,24 @@ export function GlobeVisualization({
       ? GLOBE_FADE_REDUCED_MS
       : GLOBE_FADE_DURATION_MS;
     activeIndexRef.current = activeIndex;
-    showLabelRef.current = showLabel;
-    activeLabelRef.current = activeLabel;
+    careerLabelsRef.current = careerLabels;
     onSelectIndexRef.current = onSelectIndex;
     placeLabelsRef.current = placeLabels;
   });
 
-  // Labels shown on the globe: the selected career location (when showLabel)
-  // and the hovered place, if any. Reads refs only, so it is stable and safe
+  // Labels shown on the globe: only for the marker under the pointer, a
+  // career location (teal) or a visited place (yellow). Reads refs only, so it is stable and safe
   // to call from the init effect's long-lived handlers.
   const buildLabels = useCallback((): GlobeLabelDatum[] => {
     const labels: GlobeLabelDatum[] = [];
-    if (showLabelRef.current) {
-      const entry = timelineEntries[activeIndexRef.current];
+    const career = hoveredCareerRef.current;
+    const careerLabel = careerLabelsRef.current?.[career];
+    if (career !== -1 && careerLabel) {
+      const entry = timelineEntries[career];
       labels.push({
         lat: entry.coordinates[0],
         lng: entry.coordinates[1],
-        label: activeLabelRef.current,
+        label: careerLabel,
         kind: "career",
       });
     }
@@ -435,7 +436,6 @@ export function GlobeVisualization({
 
   // ── Effect 1: react to activeIndex changes ───────────────────────────────
   // Separated from the init effect so changes don't re-create the globe.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: activeLabel and showLabel are read through refs by buildLabels, but a change to either must still redraw the label
   useEffect(() => {
     if (
       !globeRef.current ||
@@ -477,12 +477,7 @@ export function GlobeVisualization({
       activeMarkerTexRef.current,
       inactiveMarkerTexRef.current,
     );
-
-    // Swap the HTML label to the new location, keeping any hover label.
-    // The refs buildLabels reads were synced by the effect above, which runs
-    // first in the same commit.
-    globeRef.current.htmlElementsData(buildLabels());
-  }, [activeIndex, activeLabel, showLabel, buildLabels]);
+  }, [activeIndex]);
 
   // ── Effect 2: initialise Three.js + three-globe (runs once) ─────────────
   useEffect(() => {
@@ -863,11 +858,17 @@ export function GlobeVisualization({
         container.style.cursor = "grabbing";
       };
 
-      // Show or hide the hover label of a yellow place dot. Only touches the
-      // label layer when the hovered place actually changes.
-      const setHoveredPlace = (index: number) => {
-        if (hoveredPlaceRef.current === index) return;
-        hoveredPlaceRef.current = index;
+      // Show the hover label of the marker under the pointer: a career
+      // location or a yellow place dot, never both. Only touches the label
+      // layer when the hovered marker actually changes.
+      const setHovered = (careerIndex: number, placeIndex: number) => {
+        if (
+          hoveredCareerRef.current === careerIndex &&
+          hoveredPlaceRef.current === placeIndex
+        )
+          return;
+        hoveredCareerRef.current = careerIndex;
+        hoveredPlaceRef.current = placeIndex;
         globe.htmlElementsData(buildLabels());
       };
 
@@ -882,14 +883,15 @@ export function GlobeVisualization({
           // Career markers win: a place label only shows when no career
           // marker is under the pointer. Place dots never change the cursor,
           // since they cannot be clicked.
-          setHoveredPlace(
+          setHovered(
+            careerHit,
             careerHit === -1
               ? findMarkerAt(e.clientX, e.clientY, placeSpritesRef.current)
               : -1,
           );
           return;
         }
-        setHoveredPlace(-1);
+        setHovered(-1, -1);
 
         // Uniform sensitivity: one globe-radius of pointer travel = 90° rotation.
         // The sphere fills ~78% of the container, so apparent radius ≈ height × 0.39.
@@ -993,7 +995,7 @@ export function GlobeVisualization({
       container.addEventListener("pointermove", onPointerMove);
       container.addEventListener("pointerup", onPointerUp);
       container.addEventListener("pointercancel", onPointerUp);
-      const onPointerLeave = () => setHoveredPlace(-1);
+      const onPointerLeave = () => setHovered(-1, -1);
       container.addEventListener("pointerleave", onPointerLeave);
       container.addEventListener("wheel", onWheel, { passive: false });
       container.style.cursor = "grab";
@@ -1150,6 +1152,7 @@ export function GlobeVisualization({
           });
           placeSpritesRef.current = [];
           hoveredPlaceRef.current = -1;
+          hoveredCareerRef.current = -1;
         },
         // 5. Traverse scene and dispose all GPU resources
         () =>

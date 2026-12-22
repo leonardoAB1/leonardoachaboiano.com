@@ -90,6 +90,7 @@ export function CVContent(): ReactElement {
   const countries = visitedCountries
     .map((code) => ({ code, name: countryName(code) }))
     .sort((a, b) => a.name.localeCompare(b.name, locale));
+  const careerLabels = allEntries.map((entry) => entry.location);
   const placeLabels = visitedPlaces.map(
     (place) => `${place.name}, ${countryName(place.country)}`,
   );
@@ -201,7 +202,7 @@ export function CVContent(): ReactElement {
             {isDesktop ? (
               <GlobeVisualization
                 activeIndex={selectedIndex}
-                activeLabel={allEntries[selectedIndex].location}
+                careerLabels={careerLabels}
                 onSelectIndex={handleSelect}
                 placeLabels={placeLabels}
               />
