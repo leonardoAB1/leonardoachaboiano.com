@@ -775,6 +775,8 @@ export function GlobeVisualization({
       let _dragOriginLatRad = 0; // latitude of drag origin (for X-clamp range)
       const _lastDragQuat = new THREE.Quaternion(); // target on the previous frame
       const _projVec = new THREE.Vector3(); // scratch for marker screen projection
+      const _labelVec = new THREE.Vector3(); // scratch for label horizon test
+      const globeRadius = globe.getGlobeRadius();
 
       // Find the timeline index of the location marker nearest the pointer, or
       // -1 if none is within MARKER_HIT_RADIUS_PX. Works in screen space:
@@ -1086,6 +1088,17 @@ export function GlobeVisualization({
         if (cloudMesh) cloudMesh.rotation.y += 0.00025;
 
         renderer.render(scene, camera);
+
+        // The label layer is flat HTML on top of the canvas, so the globe
+        // never covers it. Hide each label whose place has turned past the
+        // horizon: a point on the sphere faces the camera only when
+        // p · c > R² (p the point, c the camera, R the globe radius).
+        const horizon = globeRadius * globeRadius;
+        globe.traverse((obj) => {
+          if (!(obj as { isCSS2DObject?: boolean }).isCSS2DObject) return;
+          obj.getWorldPosition(_labelVec);
+          obj.visible = _labelVec.dot(camera.position) > horizon;
+        });
         labelRenderer.render(scene, camera);
       }
 
