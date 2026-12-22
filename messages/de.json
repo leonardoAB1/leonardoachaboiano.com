@@ -244,58 +244,331 @@
   },
   "Projects": {
     "differentialDriveRobot": {
-      "title": "Differentialantrieb-Roboter",
-      "description": "Mobiler Roboter mit eigener Leiterplatte, 3D-gedruckten DFMA-Teilen und geschlossener Motorregelung mit 5% Fehlertoleranz"
+      "title": "Zweirädriger Roboter",
+      "description": "Ein kleiner mobiler Roboter mit eigener Leiterplatte und gedruckten Teilen, über WLAN gesteuert.",
+      "context": "Universidad Católica Boliviana, 2023",
+      "role": "In einem Viererteam, mit Gonzalo Peralta, Bruno Ramiro Rejas und Andrés Ayala",
+      "coverAlt": "Kleiner Roboter mit zwei Rädern, weisser Grundplatte und oranger Leiterplatte mit einem ESP32",
+      "brief": "Auf dem Labortisch funktionierte die Motorregelung. Dann bauten wir den Roboter darum herum, und sie funktionierte nicht mehr gut.",
+      "story": [
+        {
+          "title": "Gleiche Motoren, anderer Roboter",
+          "text": "Mit den Motoren war alles in Ordnung. Aber jetzt musste ein Treiber zwei davon versorgen, der Strom kam aus einem Akku, und die Räder trugen das Gewicht des Roboters. Der Regler war auf ein System eingestellt, das es nicht mehr gab. Also stellten wir ihn neu ein, direkt am Roboter.",
+          "images": [
+            {
+              "alt": "Diagramme beider Motoren, die der roten Sollwertlinie nicht folgen",
+              "caption": "Vorher: Die Motoren verfehlen den Sollwert (rot)."
+            },
+            {
+              "alt": "Diagramme beider Motoren, die der roten Sollwertlinie genauer folgen",
+              "caption": "Nachher: Sie folgen ihm viel besser."
+            }
+          ]
+        },
+        {
+          "title": "Selber machen, was es nicht zu kaufen gibt",
+          "text": "Kein Rad in den Läden passte auf die Welle unserer Motoren, also entwarfen wir ein eigenes. Die Motorhalterungen halten durch Klemmung: leicht einzusetzen, aber ohne Spiel. Eine Leiterplatte ersetzte die losen Kabel.",
+          "images": [
+            {
+              "alt": "CAD-Modell eines Rads mit einer passend geformten Öffnung für die Motorwelle",
+              "caption": "Rad"
+            },
+            {
+              "alt": "CAD-Modell einer Motorhalterung mit kleinen Rippen auf der Innenseite",
+              "caption": "Motorhalterung"
+            },
+            {
+              "alt": "Layout der Leiterplatte mit einem ESP32 in der Mitte und Klemmen auf beiden Seiten",
+              "caption": "Leiterplatte"
+            }
+          ]
+        },
+        {
+          "title": "Fahren über WLAN",
+          "text": "Man schickt dem Roboter eine Geschwindigkeit und eine Drehrate. Der ESP32 berechnet, wie schnell sich jedes Rad drehen muss, und ein Regler pro Motor hält diese Drehzahl.",
+          "images": [
+            {
+              "alt": "Der fertige Roboter auf einem roten Boden, am Akkuladegerät angeschlossen"
+            }
+          ]
+        },
+        {
+          "title": "Wo es endete",
+          "text": "Beim Geradeausfahren kam der Roboter nahe an die vorgegebene Geschwindigkeit heran. Beim Drehen lag er noch weit daneben, und das steht auch so in unserem Bericht. Als Nächstes wäre das Timing der Tasks auf dem ESP32 dran gewesen."
+        }
+      ]
     },
     "microQuadruped": {
       "title": "Mikro-Vierbeiner",
       "description": "Ein günstiger Roboter mit zwölf Servos, der Studierenden die Kinematik von Laufrobotern greifbar macht.",
       "context": "Universidad Católica Boliviana, 2023 bis 2024",
-      "role": "Mechanik, Kinematik und 3D-Druck, in einem Team von vier Studierenden",
-      "problem": "Laufroboter werden meist mit Büchern und Simulatoren gelehrt, weil echte teuer sind.",
-      "work": [
-        "Wir entwarfen die Struktur nach den Kosten, mit drei Servos pro Bein",
-        "Wir leiteten die Vorwärts- und Rückwärtskinematik in MATLAB her und wählten die Servos anhand der Kraftanalyse",
-        "Wir übertrugen die Kinematik in C auf einen ESP32, mit Steuerung der Gelenke über WLAN"
-      ],
-      "result": "Ein funktionierender Prototyp, den andere Studierendenteams nachbauen können. Entwurf, Simulationen und Firmware sind öffentlich."
+      "role": "Teamleitung: Berechnungen, CAD, Prototypenbau und Tests. Mit Bruno Ramiro Rejas, Andrés Ayala und Gonzalo Peralta.",
+      "coverAlt": "Der Vierbeiner von oben: schwarzer gedruckter Körper, vier Beine und eine grüne Platine mit einem ESP32 zwischen vielen Kabeln",
+      "brief": "Laufroboter werden meist mit Büchern und Simulatoren gelehrt, weil echte teuer sind. Wir wollten einen, den sich Studierende leisten und selbst bauen können. Das war vor den KI-Werkzeugen, also dauerte jede Gleichung, jedes Teil und jede Codezeile viel länger.",
+      "story": [
+        {
+          "title": "Beim Motor anfangen, den man bekommt",
+          "text": "Das Servo MG90S ist klein, günstig und war in den Läden vor Ort erhältlich, also legten wir den Roboter darauf aus. Jedes Bein hat drei davon, das macht zwölf. Das Drehmoment des Servos setzt die Grenzen: Ein Bein gerade ausgestreckt zu halten braucht 0,16 kg cm, und das Servo liefert bis zu 2,2. Alle vier Beine zusammen können etwa 2,4 kg heben.",
+          "images": [
+            {
+              "alt": "Strichzeichnungen des Roboters von oben und in Schrägansicht, mit eingezeichnetem Schwerpunkt"
+            }
+          ]
+        },
+        {
+          "title": "Von Winkeln zum Fuss und zurück",
+          "text": "Ein Servo kennt nur seinen Winkel, aber entscheidend ist, wo der Fuss steht. Die Vorwärtskinematik berechnet aus den drei Winkeln die Position des Fusses. Die Rückwärtskinematik geht den umgekehrten Weg: Man wählt die Position und erhält die Winkel. Ein Gestänge bewegt das Knie, so kann dessen Motor oben am Körper bleiben.",
+          "images": [
+            {
+              "alt": "Zeichnungen eines Beins von drei Seiten, mit den Längen und Winkeln aus der Berechnung"
+            }
+          ]
+        },
+        {
+          "title": "Wohin kommt ein Fuss?",
+          "text": "Wir simulierten das Bein in MATLAB mit 20 Positionen pro Servo, das ergibt 8000 Kombinationen. Jeder blaue Punkt ist eine Stelle, die der Fuss erreichen kann. Die roten und rosa Linien sind das Bein.",
+          "images": [
+            {
+              "alt": "Drei MATLAB-Diagramme mit blauen Punkten, die die Reichweite eines Fusses von zwei Seiten und in 3D zeigen"
+            }
+          ]
+        },
+        {
+          "title": "Und alle vier?",
+          "text": "Danach übertrugen wir die Gleichungen von einem Bein auf den ganzen Roboter, mit der Körpermitte als Ursprung. Jetzt liegen alle vier Füsse im selben Koordinatensystem.",
+          "images": [
+            {
+              "alt": "3D-Diagramm aus MATLAB mit vier Wolken aus blauen Punkten, eine für die Reichweite jedes Fusses"
+            }
+          ]
+        },
+        {
+          "title": "Drucken, messen, neu drucken",
+          "text": "Das Bein änderte sich von einem Tag auf den anderen. Danach kamen viele Testdrucke, bis die Servos und die Gelenke ohne Spiel und ohne Kraftaufwand passten.",
+          "images": [
+            {
+              "alt": "CAD-Modell eines Beins mit einem dicken, geraden Segment",
+              "caption": "Erstes Bein"
+            },
+            {
+              "alt": "CAD-Modell eines schlankeren Beins mit Knie",
+              "caption": "Einen Tag später"
+            },
+            {
+              "alt": "Schwarze und graue gedruckte Teile, ausgebreitet auf einem weissen Tisch",
+              "caption": "Testdrucke"
+            }
+          ]
+        },
+        {
+          "title": "Er bewegte sich, aber die Beine brauchten mehr Arbeit",
+          "text": "Ein ESP32 bewegt die Gelenke mit Befehlen über WLAN. Die Gelenke bewegten sich, aber bis der Roboter richtig laufen konnte, hätten die Beine noch viel mehr Arbeit gebraucht. Der Entwurf, die Simulationen und der Code sind öffentlich, sodass ein anderes Team dort weitermachen kann."
+        }
+      ]
     },
     "smokeDetectorCamera": {
       "title": "Rauchmelder-Kamera",
-      "description": "IoT-Rauchmeldegerät mit ESP32CAM, C-Firmware auf ESP-IDF und in SolidWorks entworfenem Gehäuse für die Fernüberwachung"
+      "description": "Eine Kamera, die sich dreht, einen Raum beobachtet und nach rauchenden Personen sucht.",
+      "context": "Universidad Católica Boliviana, 2023",
+      "role": "Teamleitung, Firmware und Server. Mit Bruno Ramiro Rejas, Andrés Ayala und Matías Adorno.",
+      "coverAlt": "CAD-Rendering einer runden schwarzen Kamera mit durchsichtiger Oberseite und farbigen Zahnrädern im Inneren",
+      "brief": "In Bolivien gab es ein neues Gesetz: Geschlossene öffentliche Räume müssen frei von Tabakrauch sein. Ein normaler Rauchmelder kann eine Zigarette nicht von angebranntem Essen unterscheiden. Wir wollten eine Kamera, die den Unterschied sieht.",
+      "story": [
+        {
+          "title": "Ein Kasten und ein besserer Kasten",
+          "text": "Die erste Version war ein Kasten auf zwei Motoren. Die zweite bekam einen Lüfter, Lüftungsschlitze und einen Rauchsensor. Die dritte bekam eine Wandhalterung, einen Deckel zum Öffnen und einen Akku für Stromausfälle. Jede war besser, aber es war immer noch ein Kasten.",
+          "images": [
+            {
+              "alt": "Rotes CAD-Modell einer rechteckigen Kamera auf einem runden Sockel",
+              "caption": "Mark 0"
+            },
+            {
+              "alt": "Grau-blaues CAD-Modell mit Lüftungsschlitzen im Dach",
+              "caption": "Mark I"
+            },
+            {
+              "alt": "Grünes CAD-Modell mit Wandhalterung und der Aufschrift Mark II",
+              "caption": "Mark II"
+            }
+          ]
+        },
+        {
+          "title": "Noch einmal von vorn",
+          "text": "Also haben wir aufgehört, den Kasten zu verbessern. Wir haben Konzepte mit einer richtigen Entwicklungsmethode verglichen und alles geändert: die Form, die Bewegung und die Kühlung.",
+          "images": [
+            {
+              "alt": "Farbige Skizzen von vier verschiedenen Kameraformen auf violettem Hintergrund"
+            }
+          ]
+        },
+        {
+          "title": "Zwei Motoren, zwei Richtungen",
+          "text": "Zwei kleine Motoren arbeiten über ein Differentialgetriebe zusammen, damit sich die Kamera drehen und neigen kann. Die Mitte ist hohl: Dort strömt die Kühlluft hinunter zur Elektronik, und auch die Kabel laufen hindurch.",
+          "images": [
+            {
+              "alt": "CAD-Modell der farbigen Zahnräder auf einem runden grauen Sockel, von zwei Seiten",
+              "caption": "Die Zahnräder"
+            },
+            {
+              "alt": "Schnitt durch die Kamera mit gelben Pfeilen für die Luft",
+              "caption": "Der Weg der Luft"
+            }
+          ]
+        },
+        {
+          "title": "Zuerst Personen finden",
+          "text": "Die Kamera schickt ihre Bilder über WLAN an einen Server, und der Server sucht darin nach Personen. Das Ziel war zu erkennen, ob eine davon raucht, mit Gassensoren zur Bestätigung. Für das Training haben wir mehr als 2000 Bilder mit dem Gerät selbst aufgenommen."
+        },
+        {
+          "title": "Wo es endete",
+          "text": "Es wurden fünf Versionen. Die letzte, Mark IV, hat einen einfacheren Arm, der sich ohne Stützen drucken lässt, und einen besser platzierten Lüfter, damit die Elektronik immer frische Luft bekommt. Der Code und die CAD-Dateien aller fünf sind öffentlich."
+        }
+      ]
     },
     "propellerArm": {
-      "title": "Propeller-Schwebearm",
-      "description": "Schwebevorrichtung mit zwei Propellern, IMU-Rückkopplung und in MATLAB validiertem Regelalgorithmus; komplexe Teile per 3D-Druck gefertigt"
+      "title": "Propellerarm",
+      "description": "Ein Arm, der von Propellern in der Luft gehalten wird, gebaut, um zu verstehen, wie eine Drohne das Gleichgewicht hält.",
+      "context": "Universidad Católica Boliviana, 2022",
+      "role": "In einem Dreierteam, mit Darwin Ovando und Bruno Ramiro Rejas",
+      "coverAlt": "CAD-Rendering eines roten Ständers mit einem Arm, der an jedem Ende einen Propeller trägt",
+      "brief": "Wir wollten Drohnen verstehen. Eine Drohne hat vier Motoren und stürzt ab, wenn die Regelung nicht stimmt. Also begannen wir mit etwas Einfacherem: ein Arm, eine Achse und Propeller, die ihn oben halten.",
+      "story": [
+        {
+          "title": "Zwei Prototypen",
+          "text": "Der erste Prototyp zeigte uns, wo die Konstruktion schwierig war. Wir überarbeiteten das Mittelstück, damit die Elektronik hineinpasst, und die Motorhalterungen, damit die Kabel im Arm verlaufen.",
+          "images": [
+            {
+              "alt": "Roter Ständer mit der ersten Version des Arms auf einer vollen Werkbank",
+              "caption": "Erster Prototyp"
+            },
+            {
+              "alt": "CAD-Modelle einer grauen Motorhalterung und eines roten Mittelstücks",
+              "caption": "Neue Teile"
+            },
+            {
+              "alt": "Ständer aus Sperrholz mit der zweiten Version des Arms",
+              "caption": "Zweiter Prototyp"
+            }
+          ]
+        },
+        {
+          "title": "Zuerst dem Arm zuhören",
+          "text": "Der Bewegungssensor rauscht, also filterten wir sein Signal. Dann gaben wir dem Motor einen festen Befehl, zeichneten die Antwort des Arms auf und machten daraus ein Modell in MATLAB."
+        },
+        {
+          "title": "Sechs Regler, ein Arm",
+          "text": "Auf Basis dieses Modells entwarfen wir sechs Regler, und in der Simulation funktionierten alle. Am echten Arm brachte ihn der aggressivste zum Schwingen, ohne dass er zur Ruhe kam. Der Arm braucht einen sanften Regler.",
+          "images": [
+            {
+              "alt": "Diagramm des Armwinkels, der ständig um den Sollwert schwingt",
+              "caption": "Aggressiv (Deadbeat): Er schwingt weiter."
+            },
+            {
+              "alt": "Diagramm des Armwinkels, der einem stufenförmigen Sollwert folgt und sich einpendelt",
+              "caption": "Sanft (PID): Er kommt zur Ruhe."
+            }
+          ]
+        },
+        {
+          "title": "Wo es endete",
+          "text": "Der geregelte Prototyp funktioniert mit einem Propeller. Genau darum ging es im Projekt: sehen, wie sich Motoren, Sensoren und Regelung zusammen verhalten, bevor man etwas baut, das fliegt."
+        }
+      ]
     },
     "hotPlate": {
       "title": "Heizplatte zum SMD-Löten",
       "description": "Eine Heizplatte, die einer Temperaturkurve zum Löten folgt oder eine feste Temperatur hält.",
-      "context": "Studentenprojekt, 2024",
-      "role": "Modellierung, Regelung und Elektronik",
-      "problem": "Kleine oberflächenmontierte Bauteile brauchen zum Löten eine genaue Temperaturkurve, und gekaufte Reflow-Öfen sind für Studierende teuer.",
-      "work": [
-        "Ich modellierte in MATLAB, wie sich die Platte erwärmt und abkühlt",
-        "Auf diesem Modell entwarf ich den Temperaturregler",
-        "Den Regler übertrug ich auf einen Arduino"
-      ],
-      "result": "Die Platte folgt einer Reflow-Kurve oder hält eine feste Temperatur."
+      "context": "Universidad Católica Boliviana, 2022",
+      "role": "Modellierung, Regelung und Elektronik, mit Bruno Ramiro Rejas",
+      "coverAlt": "Weisse elektrische Heizplatte mit kleinem blauem Display, Tasten und einem Drehknopf an der Vorderseite",
+      "brief": "Ich habe diese Heizplatte gebaut, weil ich selbst eine wollte. Im Studium braucht man ständig Laborgeräte, und sie müssen günstig sein. Der Kurs in Leistungselektronik war die Gelegenheit, sie zu bauen.",
+      "story": [
+        {
+          "title": "Eine Kochplatte und ein Relais",
+          "text": "Geheizt wird mit einer gewöhnlichen elektrischen Kochplatte mit etwa 900 Watt. Ein Halbleiterrelais schaltet sie, und ein Arduino entscheidet, wann. Bedient wird sie mit einem Drehknopf, zwei Tasten und einem LCD-Display. Es waren wenige Bauteile, also löteten wir sie auf eine Lochrasterplatine.",
+          "images": [
+            {
+              "alt": "Kleine Schaltung auf Lochrasterplatine im weissen Gehäuse",
+              "caption": "Erste Schaltung"
+            },
+            {
+              "alt": "Offenes Gehäuse mit dem Relais, einem Lüfter und der endgültigen Schaltung",
+              "caption": "Endgültige Schaltung"
+            }
+          ]
+        },
+        {
+          "title": "Die Lötpaste gibt den Sollwert vor",
+          "text": "Lötpaste braucht eine bestimmte Temperaturkurve: aufwärmen, bei etwa 150 °C halten, kurz auf etwa 240 °C gehen und abkühlen. Der Hersteller gibt die Kurve vor, und die Platte muss ihr folgen."
+        },
+        {
+          "title": "Wärme ist gutmütig",
+          "text": "Zuerst schalteten wir die Platte ein und zeichneten auf, was passierte. Es dauert etwa eine halbe Minute, bis sie reagiert, dann steigt die Temperatur langsam und gleichmässig. Ein einfaches Modell beschreibt das gut, und daraus berechneten wir den PID-Regler."
+        },
+        {
+          "title": "Eine halbe Stunde zwischen den Tests",
+          "text": "Der Sensor im Inneren zeigte weniger an als die tatsächliche Temperatur aussen, also massen wir beide und korrigierten den Wert. Die ersten Tests schossen über die Kurve hinaus. Nach jedem mussten wir eine halbe Stunde warten, bis man die Platte wieder anfassen konnte. Im letzten Test folgt die Platte der Kurve und liegt an der steilsten Stelle etwa 30 °C zurück.",
+          "images": [
+            {
+              "alt": "Zwei Diagramme: Die Temperatur der Platte folgt der gestrichelten Sollkurve, und die Abweichung bleibt unter etwa 33 Grad",
+              "caption": "Oben: der Sollwert in Rot und die Platte in Schwarz, in °C. Unten: die Differenz zwischen beiden."
+            }
+          ]
+        },
+        {
+          "title": "Was ich ändern würde",
+          "text": "Die Platte kann nur heizen, deshalb kann sie dem Abkühlteil der Kurve nicht folgen. Die nächste Version braucht eine richtige Leiterplatte, grössere Tasten und einen höheren Sockel, damit die Wärme entweichen kann."
+        }
+      ]
     },
     "canCrusher": {
-      "title": "Dosenpressen-System",
-      "description": "Automatische Dosenpresse mit elektropneumatischen Steuerschaltungen, entworfen in Fluidsim, und in SolidWorks modelliertem Mechanismus"
+      "title": "Dosenpresse",
+      "description": "Eine automatische Dosenpresse mit Motor, Riemenscheiben und Pneumatik. Wir bauten den Prototyp aus Metall und Holz, mit vor Ort gefertigten Riemenscheiben, und ergänzten ein Schutzgitter um die beweglichen Teile."
     },
     "batteryTrolley": {
-      "title": "Tragbarer Batteriewagen",
-      "description": "Im Feld getesteter Wagen unter 20 kg für 200-250 kg Batterien, mit Festigkeitsberechnung in SolidWorks, gebaut zur Weiterentwicklung durch Swiss Contact"
+      "title": "Batteriewagen",
+      "description": "Ein Wagen unter 20 kg, der 200 bis 250 kg Altbatterien trägt, damit niemand sie auf dem Rücken schleppen muss.",
+      "context": "Studentenprojekt für Swisscontact, Bolivien",
+      "role": "Mechanische Konstruktion",
+      "coverAlt": "Brauner Stahlwagen mit blauen Rädern auf trockenem Gras, beladen mit Autobatterien",
+      "brief": "In den Anden legen viele Cholitas, indigene Frauen in traditioneller Tracht, weite Wege zurück, um alte Bleibatterien zu sammeln. Sie tragen sie auf dem Rücken zu den Stellen, die sie kaufen oder umtauschen. Swisscontact kam mit diesem Projekt zu uns: etwas bauen, das ihnen das Gewicht abnimmt.",
+      "story": [
+        {
+          "title": "Warum die Batterien wichtig sind",
+          "text": "In Bolivien werden jedes Jahr etwa 900 000 Batterien weggeworfen. Aus einer Batterie, die irgendwo liegen bleibt, können Blei und Säure in den Boden und ins Wasser gelangen. Die Menschen, die sie sammeln, leisten wichtige Arbeit, und es ist schwere Arbeit."
+        },
+        {
+          "title": "Leicht, aber stabil",
+          "text": "Der Wagen musste unter 20 kg bleiben und 200 bis 250 kg tragen. Ich konstruierte ihn in SolidWorks und berechnete die Spannungen. Das Material musste danach vier Fragen bestehen: Hält es, können wir es bezahlen, reicht die Zeit, und bekommen wir es hier?",
+          "images": [
+            {
+              "alt": "CAD-Modell des Wagens, leer und mit gelben Batterieblöcken beladen"
+            }
+          ]
+        },
+        {
+          "title": "Raus aus der Werkstatt",
+          "text": "Wir schweissten den Rahmen, beluden ihn mit echten Batterien und testeten ihn im Feld. Unterwegs wurde der Prototyp überarbeitet und verändert. Danach übernahm ihn Swisscontact, um ihn weiterzuentwickeln.",
+          "images": [
+            {
+              "alt": "Mit Batterien beladener Wagen, der über trockenes Gras geschoben wird",
+              "caption": "Beladen"
+            },
+            {
+              "alt": "Der Rahmen des Wagens mit zwei Batterien, von der Seite gesehen",
+              "caption": "Der Rahmen"
+            }
+          ]
+        }
+      ]
     },
     "temperatureAlarm": {
       "title": "Analoger Temperaturalarm",
-      "description": "Analoger Summer-Alarmschaltkreis, simuliert in Proteus, auf dem Breadboard validiert und auf einer CNC-gefrästen Leiterplatte gefertigt"
+      "description": "Ein Summer, der bei einer eingestellten Temperatur ertönt, nur mit analogen Bauteilen und ohne Mikrocontroller. Zuerst simuliert, dann auf dem Breadboard getestet, dann als Leiterplatte gefertigt."
     },
     "covidApp": {
       "title": "Coronavirus-Daten-App",
-      "description": "GUI-App zum Abfragen, Visualisieren und Vergleichen von COVID-19-Daten verschiedener Länder mithilfe öffentlicher APIs und gängiger Python-Datenbibliotheken"
+      "description": "Mein Projekt aus dem ersten Semester, 2020: ein Land nachschlagen, es mit einem anderen vergleichen oder die Weltkarte ansehen. Die App las ihre Zahlen von öffentlichen Websites und ging kaputt, als eine davon ihre Tabelle änderte."
     },
     "metaTitle": "Projekte",
     "metaDescription": "Engineering-Portfolio von Leonardo Acha Boiano - Robotik, eingebettete Systeme, Leiterplattendesign und Maschinenbau",
@@ -306,56 +579,198 @@
       "title": "TALOS, ein kletternder Roboter",
       "description": "Fährt in jede Richtung, spreizt sich zwischen zwei Wänden und klettert hoch. Sieger des ERH Physical AI Hackathon 2026.",
       "context": "ERH Physical AI Hackathon, Zürich, Oktober 2026",
-      "role": "Software und Elektronik, zu zweit, in einem Viererteam",
-      "problem": "Die meisten Roboter mit Rädern bleiben an der ersten Wand stehen. Wir wollten einen, der auf dem Boden fährt und dann klettert, in 30 Stunden und mit günstigen Servos.",
-      "work": [
-        "Mit vier Mecanum-Rädern fährt der Roboter seitwärts und dreht auf der Stelle",
-        "Ein Gelenk mit Zahnrädern öffnet den Körper, bis die Räder gegen zwei Wände drücken, und der Roboter klettert dazwischen hoch",
-        "Der Roboter durchläuft klare Modi: frei, ausrichten, klemmen und klettern",
-        "Er läuft mit ROS2 auf einem Raspberry Pi 5 und wird vom Handy mit Livekamera gesteuert"
-      ],
-      "result": "Gesamtsieg und Sieg im co:prod-Track."
+      "role": "Software und Elektronik, zusammen mit Anna Polova. Aarrav Anil und Heorhii Zolotarevskyi machten das CAD und den 3D-Druck.",
+      "coverAlt": "TALOS hält sich mit seinen gelben Rädern zwischen zwei Holzwänden",
+      "brief": "Ein Roboter mit Rädern bleibt an der ersten Wand stehen. Wir wollten einen, der bis zur Wand fährt und dann klettert, und wir hatten 30 Stunden. In der ersten Nacht hatten wir viele Teile, die funktionierten, und keinen Roboter.",
+      "story": [
+        {
+          "title": "Ein einziges Gelenk macht das Klettern möglich",
+          "text": "Der Körper ist ein umgekehrtes V mit einem Zahnradgelenk an der Spitze. Auf dem Boden bestimmt das Gelenk, wie breit der Roboter steht. Zwischen zwei Wänden öffnet es sich, bis die Räder gegen beide Seiten drücken, und dieselben vier Räder fahren ihn nach oben. Gelenk und Räder müssen sich gemeinsam bewegen: Wenn die Räder beim Öffnen des Gelenks nicht mitrollen, schleifen sie.",
+          "images": [
+            {
+              "alt": "CAD-Rendering von TALOS: zwei Beine mit gelben Rädern, verbunden durch ein Zahnradgelenk, das einen Raspberry Pi trägt"
+            }
+          ]
+        },
+        {
+          "title": "Viele Teile, keine Richtung",
+          "text": "Am Anfang baute jeder von uns irgendetwas. Viele Teile funktionierten, aber nichts war integriert, und wir hatten keine klare Richtung. In der Nacht setzten wir uns zusammen und machten einen Plan für den ganzen Roboter. Wir schrieben ihn als GitHub-Issues auf, 36 Stück in etwa einer Stunde, und verteilten sie laufend. Danach arbeiteten wir wieder parallel, diesmal am selben Roboter.",
+          "images": [
+            {
+              "alt": "Zwei Beine des Roboters mit Mecanum-Rädern auf einem Tisch voller Kabel, in der ersten Nacht"
+            }
+          ]
+        },
+        {
+          "title": "Fahren, ausrichten, klemmen, klettern",
+          "text": "Zum Klettern muss der Roboter gerade zwischen den Wänden stehen. Mit Mecanum-Rädern fährt er in jede Richtung und dreht auf der Stelle, so kann er sich ausrichten, ohne hin und her zu rangieren. Dann durchläuft er klare Modi, einen nach dem anderen, und wir steuern ihn vom Handy mit Livekamera. Die zwei Wände waren unser Demo-Aufbau, vor Ort gebaut.",
+          "images": [
+            {
+              "alt": "TALOS bei einem Klettertest zwischen zwei Wänden verkeilt, eine Hand ist bereit, ihn aufzufangen"
+            }
+          ]
+        },
+        {
+          "title": "Er kletterte, aber er korrigierte sich nicht",
+          "text": "Als alles integriert war, blieb keine Zeit mehr, die Regelung einzustellen. Der Roboter hätte sich beim Klettern selbst waagrecht und gerade halten sollen, und das haben wir nicht hinbekommen. Gezeigt haben wir eine Demo ohne Rückkopplung (Open Loop): Er folgt den Befehlen, aber er korrigiert seine Neigung nicht. Es war ein Machbarkeitsnachweis, und er gewann den Hackathon und den co:prod-Track. Der Code und die CAD-Dateien sind öffentlich.",
+          "images": [
+            {
+              "alt": "Das Viererteam um TALOS: Leonardo, Aarrav, Heorhii und Anna"
+            }
+          ]
+        }
+      ]
     },
     "sortingCell": {
       "title": "Sortierzelle mit Roboterarm",
       "description": "Ein kleiner Arm greift Legosteine, ein Kameramodell findet die defekten, und der Arm sortiert sie. Alles läuft auf einem Laptop.",
       "context": "Intel Physical AI Challenge, Zürich, Dezember 2026",
       "role": "Software, in einem Viererteam",
-      "problem": "Teile mit gelernten Modellen greifen, prüfen und sortieren, auf einem Laptop und ohne entfernten Server.",
-      "work": [
-        "Ein SO-101-Arm greift die Steine mit einem Modell, das mit unseren eigenen Aufnahmen trainiert wurde",
-        "Ein Modell zur Anomalieerkennung an der Prüfkamera unterscheidet perfekte von defekten Steinen",
-        "OpenVINO verteilt die Arbeit auf Prozessor, Grafikeinheit und KI-Einheit des Laptops",
-        "Nebenbei haben wir zwei Probleme in Physical AI Studio behoben"
-      ],
-      "result": "In drei Tagen gebaut. Code und Dokumentation sind öffentlich."
+      "coverAlt": "Ein weisser Roboterarm hält einen rosa Legostein neben einer roten und einer grünen Schale",
+      "brief": "Einen Legostein greifen, ihn anschauen und in die richtige Schale legen. Für einen Menschen ist das einfach. Wir hatten drei Tage, um es einem Roboterarm beizubringen, und alles musste auf einem Laptop laufen.",
+      "story": [
+        {
+          "title": "Zuerst gelernt, dann berechnet",
+          "text": "Der Arm lernt das Greifen aus Vorführungen, und wir nahmen am Wochenende 141 davon auf. Eine gelernte Fähigkeit passt sich gut an, aber sie scheitert auch auf Arten, die niemand geplant hat. Deshalb behielten wir daneben eine klassische Methode, die den Griff aus der Position des Steins berechnet. Wenn die gelernte Fähigkeit danebengreift oder hängen bleibt, übernimmt die klassische. Nach drei Fehlversuchen kommt die klassische zuerst dran.",
+          "images": [
+            {
+              "alt": "Der Arm hält einen grünen Stein über einem schwarzen Quadrat auf dem Tisch",
+              "caption": "Prüfen"
+            },
+            {
+              "alt": "Der Arm legt den grünen Stein in die rote Schale",
+              "caption": "Sortieren"
+            }
+          ]
+        },
+        {
+          "title": "Ein Arm, der zittert",
+          "text": "Unser erstes Modell begann jede Bewegung mit zufälligem Rauschen, und ein Teil davon blieb im Ergebnis, also zitterte der Arm. Wir bauten eine Einstellung ein, mit wie viel Rauschen es startet. Am Ende wechselten wir zu einem kleineren Modell, das auf dem Laptop auch 19-mal schneller war."
+        },
+        {
+          "title": "Nur auf den Stein schauen",
+          "text": "Der Detektor lernt, wie ein guter Stein aussieht, und meldet alles, was anders aussieht. An der echten Station verwirrte ihn der Hintergrund. Also schnitten wir den Hintergrund aus jedem Bild heraus. Auf einer Skala, auf der 0,5 Raten ist und 1 perfekt, stieg der Wert damit von 0,70 auf 0,84.",
+          "images": [
+            {
+              "alt": "Bild der Prüfkamera: Der Arm hält einen violetten Stein, um den ein roter Rahmen liegt",
+              "caption": "Die Prüfkamera meldet einen Stein."
+            }
+          ]
+        },
+        {
+          "title": "Wo es endete",
+          "text": "Auf unseren Aufnahmen meldete der Detektor selten einen guten Stein, in etwa 3% der Fälle, aber er fand nur etwa ein Drittel der defekten. Für richtige Experimente war die Zeit zu knapp, deshalb haben wir nie gemessen, wie oft die ganze Zelle richtig sortiert. Das wäre der nächste Schritt. Gewonnen haben wir nicht. Code und Dokumentation sind öffentlich."
+        }
+      ]
+    },
+    "crepeFlow": {
+      "title": "CrêpeFlow, Bildverarbeitung für einen Crêpe-Roboter",
+      "description": "Ein kleines Kameramodell, das einem Crêpe-Roboter sagt, wie der Teig verteilt ist, wo der Crêpe liegt und wie er gefaltet ist.",
+      "context": "BaselHack, Basel, November 2026",
+      "role": "Software, in einem Viererteam",
+      "coverAlt": "Kamerabild eines Crêpe-Roboters: Der Teig lief spiralförmig über die Heizplatte und liess Löcher, der Crêpe ist grün markiert",
+      "brief": "Bei diesem Crêpe ging etwas schief: Der Teig lief spiralförmig auseinander und liess Löcher. Ein Mensch sieht das sofort. Ein Crêpe-Roboter muss es aus einem einzigen Kamerabild herausfinden, in weniger als 0,3 Sekunden, auf einem Raspberry Pi 5. Mit dieser Aufgabe kam Maus Robotics an den BaselHack, und wir hatten ein Wochenende.",
+      "story": [
+        {
+          "title": "Ein kleines Modell mit einem grossen Lehrer",
+          "text": "Zuerst muss der Roboter wissen, welche Pixel zum Crêpe gehören. SAM 3, ein grosses Bildmodell, umrandet einen Crêpe sehr gut, braucht aber auf einer Grafikkarte etwa eine Sekunde pro Bild. Also liessen wir es 957 Bilder umranden und trainierten mit dem Ergebnis ein viel kleineres Modell. Das kleine braucht auf einem Desktop-Prozessor etwa 6 Millisekunden, und bei neuen Läufen stimmen seine Umrisse zu etwa 97% mit denen des Lehrers überein."
+        },
+        {
+          "title": "Von oben schauen, auch wenn die Kamera das nicht kann",
+          "text": "Die Kamera sieht die Platte schräg, deshalb wirkt ein runder Crêpe oval, und die Abstände stimmen nicht. Wir rechnen jedes Bild in eine Ansicht von oben um. Von dort aus sind Mittelpunkt, Winkel und Faltlinie einfache Geometrie.",
+          "images": [
+            {
+              "alt": "Kamerabild eines Crêpes auf einer runden Heizplatte, schräg gesehen, der Crêpe ist grün markiert",
+              "caption": "Was die Kamera sieht. Das Modell markiert den Crêpe grün."
+            },
+            {
+              "alt": "Derselbe Crêpe von oben, mit einem Kreis um die Platte und einem Punkt in der Mitte des Crêpes",
+              "caption": "Dasselbe Bild von oben, mit markiertem Mittelpunkt."
+            }
+          ]
+        },
+        {
+          "title": "Jeden Crêpe mit sich selbst vergleichen",
+          "text": "Um einen flachen Crêpe von einem gefalteten zu unterscheiden, misst man naheliegenderweise, wie viel der Platte er bedeckt. Das hielt nicht stand: Ein flacher Crêpe bedeckte je nach Roboter zwischen 48% und 83% der Platte. Also vergleichen wir jeden Crêpe mit seiner eigenen Grösse in flachem Zustand. Zur Hälfte gefaltet bedeckt er etwa 39% davon, zum Viertel gefaltet etwa 21%, bei jedem Roboter. Diese Regel stimmte in 99,5% von 991 Fällen mit den eigenen Prüfungen des Roboters überein, gegenüber 88,5% bei unserer früheren Methode. Die Grenzwerte haben wir auf denselben Bildern festgelegt, der wahre Wert liegt also wahrscheinlich etwas tiefer.",
+          "images": [
+            {
+              "alt": "Flacher Crêpe von oben, grün markiert, mit seinem Mittelpunkt",
+              "caption": "Flach"
+            },
+            {
+              "alt": "Zur Hälfte gefalteter Crêpe, mit der Faltlinie in Gelb und einem Pfeil für die Richtung",
+              "caption": "Zur Hälfte gefaltet"
+            },
+            {
+              "alt": "Zum Viertel gefalteter Crêpe, mit markierter Ecke und Richtung",
+              "caption": "Zum Viertel gefaltet"
+            }
+          ]
+        },
+        {
+          "title": "Was uns die Daten nicht sagen konnten",
+          "text": "Zuerst schien eine schlechte Teigverteilung eine schlechte Faltung vorherzusagen. Als wir nur Läufe desselben Roboters verglichen, verschwand dieser Zusammenhang grösstenteils. Es gab auch ein einfacheres Problem: Von 148 fehlgeschlagenen Läufen hatten 117 keine Prüfdaten, ihre Ursache lässt sich also nicht mehr feststellen. Der richtige nächste Schritt ist ein Experiment, kein weiteres Modell."
+        },
+        {
+          "title": "19 Läufe statt 729",
+          "text": "In den alten Läufen wurden mehrere Einstellungen gleichzeitig geändert, deshalb kann niemand sagen, welche geholfen hat. Mit statistischer Versuchsplanung planten wir Läufe, die das zeigen können. Sechs Einstellungen mit je einem tiefen, einem mittleren und einem hohen Wert ergeben 729 Kombinationen. Ein Definitive Screening Design braucht 19: 16 Läufe, die so gewählt sind, dass man die Wirkung jeder Einstellung für sich sieht, und drei mit allem in der Mitte, die zeigen, wie stark das Ergebnis von allein schwankt. Die Läufe werden in zufälliger Reihenfolge gemacht, damit eine neue Portion Teig nicht wie ein Effekt aussieht.",
+          "experiment": {
+            "caption": "Die 19 geplanten Läufe und ihre Einstellungen",
+            "run": "Lauf",
+            "settings": {
+              "fanPower": "Lüfterleistung",
+              "fanTail": "Lüfternachlauf aussen",
+              "flowRate": "Durchfluss innen",
+              "fanInset": "Lüfterversatz",
+              "plateCentre": "Plattenmitte (y)",
+              "scraperHeight": "Starthöhe Schaber"
+            },
+            "low": "Tief",
+            "middle": "Mittel",
+            "high": "Hoch",
+            "note": "Das Experiment ist vorbereitet, wurde aber noch nicht durchgeführt. Die letzten zwei Einstellungen gehören zur Maschine selbst, deshalb muss Maus sie zuerst bestätigen. Es ist ein Screening: Es zeigt, welche Einstellungen zählen, und ein paar weitere Läufe müssen das danach bestätigen."
+          }
+        },
+        {
+          "title": "Wo es endete",
+          "text": "Die ganze Analyse dauert auf einem Raspberry Pi 5 etwa 0,15 Sekunden pro Bild, die Hälfte des Limits. Eine einzelne Note für die Qualität der Teigverteilung gibt es noch nicht. Gewonnen haben wir nicht, aber der Code ist öffentlich, und wir haben ihn an Maus übergeben."
+        }
+      ]
     },
     "chipTestBoard": {
       "title": "Testplatine für photonische Chips",
-      "description": "Eine Leiterplatte, die Tests mit elektrostatischer Entladung an nur 20 Mikrometer entfernten Kontakten wiederholbar macht.",
+      "description": "Eine Leiterplatte, die Tests mit elektrostatischer Entladung wiederholbar macht, an Kontakten mit nur 20 Mikrometer Abstand.",
       "context": "Lumiphase, 2024 bis 2025",
       "role": "Entwurf der Platine",
-      "problem": "Photonische Chips mussten auf elektrostatische Entladung getestet werden. Die Kontakte lagen 20 Mikrometer auseinander, und die Spitze der Prüfpistole war 4 Millimeter breit.",
-      "work": [
-        "Ich entwarf eine Leiterplatte, die die winzigen Kontakte auf eine Grösse bringt, die die Spitze erreicht",
-        "Sacklöcher führen die Spitze jedes Mal an dieselbe Stelle"
-      ],
-      "result": "Stabiler, wiederholbarer Kontakt. Die Platine wurde Teil der Standardtests."
+      "coverAlt": "Eine Hand im Handschuh zeigt mit einer Pinzette auf eine grüne Leiterplatte mit kleinen Chips",
+      "brief": "Photonische Chips mussten vor dem Packaging auf elektrostatische Entladung getestet werden. Ihre Kontakte lagen 20 Mikrometer auseinander. Die Spitze der Prüfpistole war 4 Millimeter breit, 200-mal mehr.",
+      "story": [
+        {
+          "title": "Die Kontakte zur Spitze bringen",
+          "text": "Mit einer Spitze, die alle Kontakte überdeckt, kann man keinen einzelnen berühren. Also entwarf ich eine Leiterplatte, die die winzigen Kontakte auf eine Grösse auffächert, die die Spitze erreicht, und die zu den Prüfgeräten passt, die wir schon hatten."
+        },
+        {
+          "title": "Jedes Mal dieselbe Stelle",
+          "text": "Ein Test nützt nur etwas, wenn man ihn wiederholen kann. Die Platine hat Löcher, die nicht ganz durchgehen. Sie führen die Spitze jedes Mal an dieselbe Stelle. Damit sie stimmen, arbeitete ich eng mit dem Hersteller der Platine zusammen."
+        },
+        {
+          "title": "Wo es endete",
+          "text": "Der Kontakt ist stabil und wiederholbar, und die Platine wurde Teil der Standardtests."
+        }
+      ]
     },
     "labels": {
-      "main": "Hauptprojekte",
-      "more": "Studentenprojekte",
+      "hackathon": "Hackathons",
+      "professional": "Industrie",
+      "student": "Universität",
       "filter": "Projekte filtern",
-      "problem": "Problem",
-      "work": "Was wir gemacht haben",
-      "workOwn": "Was ich gemacht habe",
-      "result": "Ergebnis",
       "role": "Mein Teil",
       "technologies": "Technologien",
       "links": "Links",
       "code": "Quellcode",
       "post": "Beitrag zum Sieg",
-      "back": "Alle Projekte"
+      "back": "Alle Projekte",
+      "brochure": "Swisscontact über Altbatterien (Spanisch)"
     },
     "groups": {
       "all": "Alle",

@@ -244,58 +244,331 @@
   },
   "Projects": {
     "differentialDriveRobot": {
-      "title": "Robot de Tracción Diferencial",
-      "description": "Robot móvil con PCB a medida, piezas DFMA impresas en 3D y control de motor en lazo cerrado con un margen de error del 5%"
+      "title": "Robot de dos ruedas",
+      "description": "Un robot móvil pequeño con su propia placa electrónica y piezas impresas, que se maneja por WiFi.",
+      "context": "Universidad Católica Boliviana, 2023",
+      "role": "En un equipo de cuatro, con Gonzalo Peralta, Bruno Ramiro Rejas y Andrés Ayala",
+      "coverAlt": "Robot pequeño con dos ruedas, una base blanca y una placa electrónica naranja con un ESP32",
+      "brief": "En la mesa de trabajo, el control de los motores funcionaba. Luego construimos el robot alrededor y dejó de funcionar bien.",
+      "story": [
+        {
+          "title": "Los mismos motores, otro robot",
+          "text": "Los motores no tenían ningún problema. Pero ahora un solo driver tenía que alimentar a dos, la energía venía de una batería y las ruedas cargaban el peso del robot. El controlador estaba ajustado para un sistema que ya no existía. Así que lo volvimos a ajustar, esta vez en el propio robot.",
+          "images": [
+            {
+              "alt": "Gráficas de los dos motores, que no siguen la línea roja del objetivo",
+              "caption": "Antes: los motores no alcanzan el objetivo, en rojo."
+            },
+            {
+              "alt": "Gráficas de los dos motores, que siguen más de cerca la línea roja del objetivo",
+              "caption": "Después: lo siguen mucho mejor."
+            }
+          ]
+        },
+        {
+          "title": "Fabricar lo que no se puede comprar",
+          "text": "Ninguna rueda de las tiendas encajaba en el eje de nuestros motores, así que diseñamos las nuestras. Los soportes de los motores sujetan a presión: son fáciles de montar, pero no tienen juego. Una placa electrónica reemplazó los cables sueltos.",
+          "images": [
+            {
+              "alt": "Modelo CAD de una rueda con un agujero que tiene la forma del eje del motor",
+              "caption": "Rueda"
+            },
+            {
+              "alt": "Modelo CAD de un soporte de motor con pequeñas nervaduras por dentro",
+              "caption": "Soporte del motor"
+            },
+            {
+              "alt": "Diseño de la placa electrónica con un ESP32 en el centro y borneras a ambos lados",
+              "caption": "Placa electrónica"
+            }
+          ]
+        },
+        {
+          "title": "Manejarlo por WiFi",
+          "text": "Le envías al robot una velocidad y una velocidad de giro. El ESP32 calcula qué tan rápido tiene que girar cada rueda, y un controlador por motor mantiene esa velocidad.",
+          "images": [
+            {
+              "alt": "El robot terminado sobre un piso rojo, conectado al cargador de su batería"
+            }
+          ]
+        },
+        {
+          "title": "Hasta dónde llegó",
+          "text": "En línea recta, el robot se acercó a la velocidad que le pedíamos. En los giros todavía estaba lejos, y nuestro informe lo dice. Lo siguiente en la lista era la temporización de las tareas en el ESP32."
+        }
+      ]
     },
     "microQuadruped": {
       "title": "Micro robot cuadrúpedo",
       "description": "Un robot económico con doce servos que hace tangible para estudiantes la cinemática de los robots caminantes.",
       "context": "Universidad Católica Boliviana, 2023 a 2024",
-      "role": "Mecánica, cinemática e impresión 3D, en un equipo de cuatro estudiantes",
-      "problem": "Los robots caminantes suelen enseñarse con libros y simuladores, porque los reales son caros.",
-      "work": [
-        "Diseñamos la estructura en función del costo, con tres servos por pata",
-        "Derivamos la cinemática directa e inversa en MATLAB y usamos el análisis de fuerzas para elegir los servos",
-        "Llevamos la cinemática a C en un ESP32, con control de las articulaciones por WiFi"
-      ],
-      "result": "Un prototipo funcional que otros equipos de estudiantes pueden construir. El diseño, las simulaciones y el firmware son públicos."
+      "role": "Líder del equipo: cálculos, CAD, prototipos y pruebas. Con Bruno Ramiro Rejas, Andrés Ayala y Gonzalo Peralta.",
+      "coverAlt": "El cuadrúpedo visto desde arriba: cuerpo negro impreso, cuatro patas y una placa verde con un ESP32 entre muchos cables",
+      "brief": "Los robots caminantes suelen enseñarse con libros y simuladores, porque los reales son caros. Queríamos uno que un estudiante pudiera costear y construir. Esto fue antes de las herramientas de IA, así que cada ecuación, cada pieza y cada línea de código tomaba mucho más tiempo.",
+      "story": [
+        {
+          "title": "Partir del motor que se consigue",
+          "text": "El servo MG90S es pequeño, barato y se vendía en las tiendas locales, así que dimensionamos el robot a partir de él. Cada pata tiene tres, lo que da doce en total. El torque del servo pone los límites: mantener una pata estirada requiere 0,16 kg cm, y el servo da hasta 2,2. Las cuatro patas juntas pueden levantar unos 2,4 kg.",
+          "images": [
+            {
+              "alt": "Dibujos de líneas del robot desde arriba y en ángulo, con su centro de masa marcado"
+            }
+          ]
+        },
+        {
+          "title": "De los ángulos al pie, y de vuelta",
+          "text": "Un servo solo conoce su ángulo, pero lo que importa es dónde está el pie. La cinemática directa da la posición del pie a partir de los tres ángulos. La cinemática inversa va en sentido contrario: eliges la posición y te da los ángulos. Un mecanismo de barras mueve la rodilla, así que su motor puede quedarse arriba, junto al cuerpo.",
+          "images": [
+            {
+              "alt": "Dibujos de una pata desde tres lados, con las longitudes y los ángulos usados en el cálculo"
+            }
+          ]
+        },
+        {
+          "title": "¿Hasta dónde llega un pie?",
+          "text": "Simulamos la pata en MATLAB con 20 posiciones para cada servo, lo que da 8.000 combinaciones. Cada punto azul es un lugar que el pie puede alcanzar. Las líneas rojas y rosadas son la pata.",
+          "images": [
+            {
+              "alt": "Tres gráficas de MATLAB con puntos azules que muestran el alcance de un pie desde dos lados y en 3D"
+            }
+          ]
+        },
+        {
+          "title": "¿Y los cuatro?",
+          "text": "Luego llevamos las ecuaciones de una pata al robot completo, con el centro del cuerpo como origen. Ahora los cuatro pies comparten un mismo mapa.",
+          "images": [
+            {
+              "alt": "Gráfica 3D de MATLAB con cuatro nubes de puntos azules, una por el alcance de cada pie"
+            }
+          ]
+        },
+        {
+          "title": "Imprimir, medir, volver a imprimir",
+          "text": "La pata cambió de un día para otro. Después vinieron muchas impresiones de prueba, hasta que los servos y las articulaciones encajaron sin juego y sin forzarlos.",
+          "images": [
+            {
+              "alt": "Modelo CAD de una pata con un segmento grueso y recto",
+              "caption": "Primera pata"
+            },
+            {
+              "alt": "Modelo CAD de una pata más delgada con rodilla",
+              "caption": "Un día después"
+            },
+            {
+              "alt": "Piezas impresas negras y grises repartidas sobre una mesa blanca",
+              "caption": "Impresiones de prueba"
+            }
+          ]
+        },
+        {
+          "title": "Se movía, pero a las patas les faltaba trabajo",
+          "text": "Un ESP32 mueve las articulaciones con comandos por WiFi. Las articulaciones se movían, pero a las patas les faltaba mucho trabajo para que el robot pudiera caminar bien. El diseño, las simulaciones y el código son públicos, así que otro equipo puede partir de ahí."
+        }
+      ]
     },
     "smokeDetectorCamera": {
-      "title": "Cámara Detectora de Humo",
-      "description": "Dispositivo IoT de detección de humo que integra ESP32CAM, firmware en C sobre ESP-IDF y carcasa diseñada en SolidWorks para monitoreo remoto"
+      "title": "Cámara detectora de humo",
+      "description": "Una cámara que gira para vigilar una sala y busca personas que fuman.",
+      "context": "Universidad Católica Boliviana, 2023",
+      "role": "Líder del equipo, firmware y servidor. Con Bruno Ramiro Rejas, Andrés Ayala y Matías Adorno.",
+      "coverAlt": "Render CAD de una cámara negra y redonda con tapa transparente y engranajes de colores en su interior",
+      "brief": "Bolivia tenía una nueva ley: los lugares públicos cerrados tienen que estar libres de humo de tabaco. Un detector de humo normal no distingue un cigarrillo de una comida quemada. Queríamos una cámara que pudiera ver la diferencia.",
+      "story": [
+        {
+          "title": "Una caja, y una caja mejor",
+          "text": "La primera versión era una caja sobre dos motores. La segunda recibió un ventilador, rejillas y un sensor de humo. La tercera, un soporte de pared, una tapa que se abre y una batería para los cortes de luz. Cada una era mejor, pero seguía siendo una caja.",
+          "images": [
+            {
+              "alt": "Modelo CAD rojo de una cámara rectangular sobre una base redonda",
+              "caption": "Mark 0"
+            },
+            {
+              "alt": "Modelo CAD gris y azul con rejillas en el techo",
+              "caption": "Mark I"
+            },
+            {
+              "alt": "Modelo CAD verde con soporte de pared y el texto Mark II",
+              "caption": "Mark II"
+            }
+          ]
+        },
+        {
+          "title": "Empezar de nuevo",
+          "text": "Entonces dejamos de mejorar la caja. Comparamos conceptos con un método de diseño adecuado y cambiamos todo: la forma, el movimiento y la refrigeración.",
+          "images": [
+            {
+              "alt": "Bocetos a color de cuatro formas distintas de cámara sobre un fondo morado"
+            }
+          ]
+        },
+        {
+          "title": "Dos motores, dos direcciones",
+          "text": "Dos motores pequeños trabajan juntos a través de un engranaje diferencial, así la cámara puede girar e inclinarse. El centro es hueco: por ahí pasa el aire de refrigeración hasta la electrónica, y también los cables.",
+          "images": [
+            {
+              "alt": "Modelo CAD de los engranajes de colores sobre una base gris redonda, desde dos lados",
+              "caption": "Los engranajes"
+            },
+            {
+              "alt": "Corte de la cámara con flechas amarillas que muestran el aire",
+              "caption": "El camino del aire"
+            }
+          ]
+        },
+        {
+          "title": "Primero, buscar personas",
+          "text": "La cámara envía sus fotos por WiFi a un servidor, y el servidor busca personas en ellas. El objetivo era saber si una de ellas está fumando, con sensores de gas para confirmarlo. Tomamos más de 2000 fotos con el mismo dispositivo para entrenarlo."
+        },
+        {
+          "title": "Hasta dónde llegó",
+          "text": "Fueron cinco versiones. La última, Mark IV, tiene un brazo más simple que se imprime sin soportes y el ventilador en un lugar mejor, así la electrónica siempre recibe aire fresco. El código y los archivos CAD de las cinco son públicos."
+        }
+      ]
     },
     "propellerArm": {
-      "title": "Brazo Levitado por Hélices",
-      "description": "Plataforma de levitación de doble hélice con realimentación IMU y algoritmo de control validado en MATLAB; piezas complejas fabricadas por impresión 3D"
+      "title": "Brazo con hélices",
+      "description": "Un brazo sostenido por hélices, construido para entender cómo un dron mantiene el equilibrio.",
+      "context": "Universidad Católica Boliviana, 2022",
+      "role": "En un equipo de tres, con Darwin Ovando y Bruno Ramiro Rejas",
+      "coverAlt": "Render CAD de un soporte rojo que sostiene un brazo con una hélice en cada extremo",
+      "brief": "Queríamos entender los drones. Un dron tiene cuatro motores y se cae cuando el control está mal, así que empezamos con algo más simple: un brazo, un eje y hélices que lo sostienen.",
+      "story": [
+        {
+          "title": "Dos prototipos",
+          "text": "El primer prototipo nos mostró dónde estaba lo difícil del diseño. Rediseñamos el centro, para que la electrónica cupiera dentro, y los soportes de los motores, para que los cables pasaran por el interior del brazo.",
+          "images": [
+            {
+              "alt": "Soporte rojo con la primera versión del brazo sobre una mesa de trabajo llena",
+              "caption": "Primer prototipo"
+            },
+            {
+              "alt": "Modelos CAD de un soporte de motor gris y un bloque central rojo",
+              "caption": "Piezas nuevas"
+            },
+            {
+              "alt": "Soporte de madera contrachapada con la segunda versión del brazo",
+              "caption": "Segundo prototipo"
+            }
+          ]
+        },
+        {
+          "title": "Primero, escuchar al brazo",
+          "text": "El sensor de movimiento tiene ruido, así que filtramos su señal. Luego le dimos al motor un comando fijo, registramos cómo respondía el brazo y convertimos eso en un modelo en MATLAB."
+        },
+        {
+          "title": "Seis controladores, un brazo",
+          "text": "Diseñamos seis controladores sobre ese modelo, y en la simulación todos funcionaron. En el brazo real, el más agresivo lo hizo oscilar de un lado a otro sin estabilizarse. El brazo necesita un controlador suave.",
+          "images": [
+            {
+              "alt": "Gráfica del ángulo del brazo, que sigue oscilando alrededor del objetivo",
+              "caption": "Agresivo (dead beat): sigue oscilando."
+            },
+            {
+              "alt": "Gráfica del ángulo del brazo, que sigue un objetivo por escalones y se estabiliza",
+              "caption": "Suave (PID): se estabiliza."
+            }
+          ]
+        },
+        {
+          "title": "Hasta dónde llegó",
+          "text": "El prototipo controlado funciona con una hélice. Ese era el objetivo del proyecto: ver cómo se comportan juntos los motores, los sensores y el control antes de construir algo que vuele."
+        }
+      ]
     },
     "hotPlate": {
       "title": "Placa caliente para soldadura SMD",
       "description": "Una placa caliente que sigue una curva de temperatura de soldadura o mantiene una temperatura fija.",
-      "context": "Proyecto de estudiante, 2024",
-      "role": "Modelado, control y electrónica",
-      "problem": "Los componentes pequeños de montaje superficial necesitan una curva de temperatura precisa para soldarse bien, y los hornos de reflujo comerciales son caros para un estudiante.",
-      "work": [
-        "Modelé en MATLAB cómo se calienta y se enfría la placa",
-        "Diseñé el controlador de temperatura sobre ese modelo",
-        "Llevé el controlador a un Arduino"
-      ],
-      "result": "La placa sigue una curva de reflujo o mantiene una temperatura fija."
+      "context": "Universidad Católica Boliviana, 2022",
+      "role": "Modelado, control y electrónica, con Bruno Ramiro Rejas",
+      "coverAlt": "Placa caliente eléctrica blanca con una pequeña pantalla azul, botones y una perilla al frente",
+      "brief": "Hice esta placa caliente porque quería tener una. Como estudiante, siempre necesitas equipo de laboratorio, y tiene que ser barato. La materia de electrónica de potencia fue la oportunidad para construirla.",
+      "story": [
+        {
+          "title": "Una hornilla y un relé",
+          "text": "El calefactor es una hornilla eléctrica común de unos 900 vatios. Un relé de estado sólido la enciende y la apaga, y un Arduino decide cuándo. Se usa con una perilla, dos botones y una pantalla LCD. Eran pocos componentes, así que los soldamos en una placa perforada.",
+          "images": [
+            {
+              "alt": "Circuito pequeño en placa perforada dentro de la carcasa blanca",
+              "caption": "Primer circuito"
+            },
+            {
+              "alt": "Carcasa abierta con el relé, un ventilador y el circuito final",
+              "caption": "Circuito final"
+            }
+          ]
+        },
+        {
+          "title": "La pasta de soldar fija el objetivo",
+          "text": "La pasta de soldar necesita cierta curva de temperatura: calentar, mantener a unos 150 °C, subir a unos 240 °C por poco tiempo y enfriar. El fabricante da la curva, y la placa tiene que seguirla."
+        },
+        {
+          "title": "El calor se porta bien",
+          "text": "Primero encendimos la placa y registramos lo que pasaba. Tarda alrededor de medio minuto en reaccionar, y luego la temperatura sube de forma lenta y pareja. Un modelo simple describe bien eso, y a partir de él calculamos el controlador PID."
+        },
+        {
+          "title": "Media hora entre pruebas",
+          "text": "El sensor de adentro marcaba menos que la temperatura real de afuera, así que medimos ambas y lo corregimos. Las primeras pruebas se pasaron de la curva. Después de cada una teníamos que esperar media hora hasta que la placa se enfriara lo suficiente para tocarla. En la última prueba, la placa sigue la curva, con un retraso de unos 30 °C en la parte más empinada.",
+          "images": [
+            {
+              "alt": "Dos gráficas: la temperatura de la placa sigue la curva objetivo punteada, y el error se mantiene por debajo de unos 33 grados",
+              "caption": "Arriba: el objetivo en rojo y la placa en negro, en °C. Abajo: la diferencia entre ambos."
+            }
+          ]
+        },
+        {
+          "title": "Qué cambiaría",
+          "text": "La placa solo puede calentar, así que no puede seguir la parte de enfriamiento de la curva. La próxima versión necesita una placa electrónica de verdad, botones más grandes y una base más alta, para que el calor pueda salir."
+        }
+      ]
     },
     "canCrusher": {
-      "title": "Sistema Compactador de Latas",
-      "description": "Compactador de latas automático con circuitos de control electroneumáticos diseñados en Fluidsim y mecanismo modelado en SolidWorks"
+      "title": "Compactador de latas",
+      "description": "Un compactador de latas automático con motor, poleas y neumática. Construimos el prototipo en metal y madera, con poleas mecanizadas localmente, y agregamos una rejilla de seguridad alrededor de las partes móviles."
     },
     "batteryTrolley": {
-      "title": "Carro Portátil para Baterías",
-      "description": "Carro probado en campo de menos de 20 kg que transporta 200-250 kg de baterías, con análisis de esfuerzos en SolidWorks, construido para su posterior desarrollo por Swiss Contact"
+      "title": "Carro para baterías",
+      "description": "Un carro de menos de 20 kg que transporta de 200 a 250 kg de baterías viejas, para que nadie tenga que cargarlas en la espalda.",
+      "context": "Proyecto de estudiante para Swisscontact, Bolivia",
+      "role": "Diseño mecánico",
+      "coverAlt": "Carro de acero café con ruedas azules sobre pasto seco, cargado con baterías de auto",
+      "brief": "En los Andes, muchas cholitas caminan largas distancias para recolectar baterías de plomo viejas. Las cargan en la espalda hasta los centros que las compran o las cambian. Swisscontact nos trajo este proyecto: construir algo que cargue el peso por ellas.",
+      "story": [
+        {
+          "title": "Por qué importan las baterías",
+          "text": "En Bolivia se desechan unas 900.000 baterías cada año. Una batería abandonada puede filtrar plomo y ácido al suelo y al agua. Las personas que las recolectan hacen un trabajo importante, y es un trabajo pesado."
+        },
+        {
+          "title": "Liviano, pero resistente",
+          "text": "El carro tenía que pesar menos de 20 kg y cargar de 200 a 250 kg. Lo diseñé en SolidWorks y calculé los esfuerzos. Después, el material tenía que pasar cuatro preguntas: ¿resiste?, ¿podemos pagarlo?, ¿alcanza el tiempo? y ¿se puede comprar aquí?",
+          "images": [
+            {
+              "alt": "Modelo CAD del carro, vacío y cargado con bloques amarillos que representan baterías"
+            }
+          ]
+        },
+        {
+          "title": "Fuera del taller",
+          "text": "Soldamos el chasis, lo cargamos con baterías reales y lo probamos en campo. En el camino revisamos y cambiamos el prototipo. Luego Swisscontact lo tomó a su cargo para seguir desarrollándolo.",
+          "images": [
+            {
+              "alt": "Carro cargado con baterías, empujado sobre pasto seco",
+              "caption": "Cargado"
+            },
+            {
+              "alt": "El chasis del carro con dos baterías, visto de lado",
+              "caption": "El chasis"
+            }
+          ]
+        }
+      ]
     },
     "temperatureAlarm": {
-      "title": "Alarma de Temperatura Analógica",
-      "description": "Circuito de alarma con zumbador analógico simulado en Proteus, validado en protoboard y fabricado en una PCB fresada por CNC"
+      "title": "Alarma de temperatura analógica",
+      "description": "Un zumbador que suena a una temperatura fijada, solo con componentes analógicos y sin microcontrolador. Primero simulada, luego probada en protoboard y después fabricada como placa electrónica."
     },
     "covidApp": {
-      "title": "App de Datos del Coronavirus",
-      "description": "Aplicación con interfaz gráfica para consultar, visualizar y comparar datos de COVID-19 entre países usando APIs públicas y bibliotecas estándar de datos de Python"
+      "title": "App de datos del coronavirus",
+      "description": "Mi proyecto de primer semestre, en 2020: buscar un país, compararlo con otro o ver el mapa mundial. Leía los números de sitios web públicos, y dejó de funcionar cuando uno de ellos cambió su tabla."
     },
     "metaTitle": "Proyectos",
     "metaDescription": "Portafolio de ingeniería de Leonardo Acha Boiano - robótica, sistemas embebidos, diseño de PCB e ingeniería mecánica",
@@ -304,58 +577,200 @@
     "description": "Robots, electrónica y mecanismos que he construido en el trabajo, en hackathons y en la universidad",
     "talos": {
       "title": "TALOS, un robot que trepa paredes",
-      "description": "Se mueve en cualquier dirección, se abre entre dos paredes y trepa. Ganador del ERH Physical AI Hackathon 2026.",
+      "description": "Se mueve en cualquier dirección, pliega su cuerpo entre dos paredes y trepa. Ganador del ERH Physical AI Hackathon 2026.",
       "context": "ERH Physical AI Hackathon, Zúrich, octubre de 2026",
-      "role": "Software y electrónica, con otra persona, en un equipo de cuatro",
-      "problem": "La mayoría de los robots con ruedas se detienen en la primera pared. Queríamos uno que se moviera por el suelo y luego trepara, en 30 horas y con servos económicos.",
-      "work": [
-        "Cuatro ruedas mecanum permiten moverse de lado y girar en el sitio",
-        "Una bisagra con engranajes abre el cuerpo hasta que las ruedas presionan dos paredes, y el robot trepa entre ellas",
-        "El robot pasa por modos claros: libre, alineación, sujeción y ascenso",
-        "Usa ROS2 en una Raspberry Pi 5 y se maneja desde un teléfono con cámara en vivo"
-      ],
-      "result": "Ganador general y del track co:prod."
+      "role": "Software y electrónica, junto con Anna Polova. Aarrav Anil y Heorhii Zolotarevskyi hicieron el CAD y la impresión 3D.",
+      "coverAlt": "TALOS sostenido entre dos paredes de madera por sus ruedas amarillas",
+      "brief": "Un robot con ruedas se detiene en la primera pared. Queríamos uno que llegara hasta ella y luego trepara, y teníamos 30 horas. La primera noche teníamos muchas partes que funcionaban y ningún robot.",
+      "story": [
+        {
+          "title": "Una sola bisagra hace el trabajo de trepar",
+          "text": "El cuerpo es una V invertida con una bisagra con engranajes en la parte de arriba. En el suelo, la bisagra define qué tan abierto se para el robot. Entre dos paredes, se abre hasta que las ruedas presionan ambos lados, y esas mismas cuatro ruedas lo hacen subir. La bisagra y las ruedas tienen que moverse juntas: si las ruedas no giran mientras la bisagra se abre, se arrastran.",
+          "images": [
+            {
+              "alt": "Render CAD de TALOS: dos patas con ruedas amarillas, unidas por una bisagra con engranajes que lleva una Raspberry Pi"
+            }
+          ]
+        },
+        {
+          "title": "Muchas partes, ninguna dirección",
+          "text": "Al principio, cada uno construyó algo. Muchas partes funcionaban, pero nada estaba integrado y no teníamos una dirección clara. Durante la noche nos reunimos e hicimos un solo plan para todo el robot. Lo escribimos como issues de GitHub, 36 en más o menos una hora, y los fuimos asignando sobre la marcha. Después volvimos a trabajar en paralelo, esta vez en el mismo robot.",
+          "images": [
+            {
+              "alt": "Dos patas del robot con ruedas mecanum sobre un escritorio lleno de cables, la primera noche"
+            }
+          ]
+        },
+        {
+          "title": "Avanzar, alinearse, sujetarse, trepar",
+          "text": "Para trepar, el robot tiene que estar derecho entre las paredes. Las ruedas mecanum le permiten moverse en cualquier dirección y girar en el sitio, así que puede alinearse sin maniobrar hacia adelante y hacia atrás. Luego pasa por modos claros, uno a la vez, y lo manejamos desde un teléfono con cámara en vivo. Las dos paredes eran nuestro montaje de demostración, construido ahí mismo.",
+          "images": [
+            {
+              "alt": "TALOS encajado entre dos paredes durante una prueba de ascenso, con una mano lista para atraparlo"
+            }
+          ]
+        },
+        {
+          "title": "Trepó, pero no se corregía solo",
+          "text": "Cuando todo estuvo integrado, ya no quedaba tiempo para ajustar el control. El robot debía mantenerse nivelado y derecho mientras trepaba, y eso no lo logramos. Lo que mostramos fue una demo en lazo abierto: sigue los comandos, pero no corrige su propia inclinación. Era una prueba de concepto, y ganó el hackathon y el track co:prod. El código y los archivos CAD son públicos.",
+          "images": [
+            {
+              "alt": "El equipo de cuatro alrededor de TALOS: Leonardo, Aarrav, Heorhii y Anna"
+            }
+          ]
+        }
+      ]
     },
     "sortingCell": {
       "title": "Celda de clasificación con brazo robótico",
       "description": "Un brazo pequeño toma bloques de Lego, un modelo de cámara detecta los defectuosos y el brazo los clasifica. Todo funciona en una sola laptop.",
       "context": "Intel Physical AI Challenge, Zúrich, diciembre de 2026",
       "role": "Software, en un equipo de cuatro",
-      "problem": "Tomar, inspeccionar y clasificar piezas con modelos entrenados, en una sola laptop y sin servidor remoto.",
-      "work": [
-        "Un brazo SO-101 toma los bloques con una política entrenada con nuestras propias grabaciones",
-        "Un modelo de detección de anomalías en la cámara de inspección distingue los bloques perfectos de los defectuosos",
-        "OpenVINO reparte el trabajo entre el procesador, la unidad gráfica y la unidad de IA de la laptop",
-        "De paso corregimos dos problemas en Physical AI Studio"
-      ],
-      "result": "Construida en tres días. El código y la documentación son públicos."
+      "coverAlt": "Un brazo robótico blanco sostiene un bloque de Lego rosado junto a una bandeja roja y una verde",
+      "brief": "Tomar un bloque de Lego, mirarlo y ponerlo en la bandeja correcta. Para una persona es fácil. Teníamos tres días para enseñárselo a un brazo robótico, con todo funcionando en una sola laptop.",
+      "story": [
+        {
+          "title": "Primero lo aprendido, después lo calculado",
+          "text": "El brazo aprende a tomar bloques a partir de demostraciones, y grabamos 141 durante el fin de semana. Una habilidad aprendida se adapta bien, pero también falla de formas que nadie previó. Por eso mantuvimos al lado un método clásico, que calcula el agarre a partir de la posición del bloque. Cuando la habilidad aprendida falla o se traba, el método clásico toma el relevo. Después de tres fallas, el clásico va primero.",
+          "images": [
+            {
+              "alt": "El brazo sostiene un bloque verde sobre un cuadrado negro en la mesa",
+              "caption": "Inspeccionar"
+            },
+            {
+              "alt": "El brazo pone el bloque verde en la bandeja roja",
+              "caption": "Clasificar"
+            }
+          ]
+        },
+        {
+          "title": "Un brazo que tiembla",
+          "text": "Nuestro primer modelo empezaba cada movimiento a partir de ruido aleatorio, y parte de ese ruido quedaba en el resultado, así que el brazo temblaba. Agregamos un ajuste para la cantidad de ruido con la que empieza. Al final cambiamos a un modelo más pequeño, que además era 19 veces más rápido en la laptop."
+        },
+        {
+          "title": "Mirar solo el bloque",
+          "text": "El detector aprende cómo se ve un bloque bueno y marca todo lo que se ve distinto. En la estación real, el fondo lo confundía. Así que recortamos el fondo de cada imagen. En una escala donde 0,5 es adivinar y 1 es perfecto, eso llevó el puntaje de 0,70 a 0,84.",
+          "images": [
+            {
+              "alt": "Vista de la cámara de inspección: el brazo sostiene un bloque morado, con un recuadro rojo alrededor del bloque",
+              "caption": "La cámara de inspección marca un bloque."
+            }
+          ]
+        },
+        {
+          "title": "Hasta dónde llegó",
+          "text": "En nuestras grabaciones, el detector rara vez marcó un bloque bueno, cerca del 3% de las veces, pero solo encontró más o menos un tercio de los defectuosos. No alcanzó el tiempo para hacer experimentos como corresponde, así que nunca medimos con qué frecuencia la celda completa clasifica bien. Ese sería el siguiente paso. No ganamos. El código y la documentación son públicos."
+        }
+      ]
+    },
+    "crepeFlow": {
+      "title": "CrêpeFlow, visión para un robot de crepes",
+      "description": "Un modelo de cámara pequeño que le dice a un robot de crepes cómo quedó extendida la masa, dónde está el crepe y cómo está doblado.",
+      "context": "BaselHack, Basilea, noviembre de 2026",
+      "role": "Software, en un equipo de cuatro",
+      "coverAlt": "Vista de la cámara de un robot de crepes: la masa corrió en espiral sobre la plancha caliente y dejó huecos, con el crepe marcado en verde",
+      "brief": "Algo salió mal con este crepe: la masa corrió en espiral y dejó huecos. Una persona lo ve al instante. Un robot de crepes tiene que descubrirlo con una sola imagen de la cámara, en menos de 0,3 segundos, en una Raspberry Pi 5. Ese fue el desafío que Maus Robotics llevó a BaselHack, y teníamos un fin de semana.",
+      "story": [
+        {
+          "title": "Un modelo pequeño con un maestro grande",
+          "text": "Primero, el robot necesita saber qué píxeles son crepe. SAM 3, un modelo de visión grande, delimita muy bien un crepe, pero tarda cerca de un segundo por imagen en una tarjeta gráfica. Así que le hicimos delimitar 957 imágenes y entrenamos un modelo mucho más pequeño con el resultado. El pequeño tarda unos 6 milisegundos en un procesador de escritorio, y en ejecuciones nuevas sus contornos se superponen con los del maestro en cerca de un 97%."
+        },
+        {
+          "title": "Ver desde arriba, aunque la cámara no pueda",
+          "text": "La cámara ve la plancha en ángulo, así que un crepe redondo se ve ovalado y las distancias salen mal. Corregimos cada imagen a una vista desde arriba. A partir de ahí, el centro, el ángulo y la línea de doblez son geometría simple.",
+          "images": [
+            {
+              "alt": "Vista de la cámara de un crepe sobre una plancha redonda, visto en ángulo, con el crepe marcado en verde",
+              "caption": "Lo que ve la cámara. El modelo marca el crepe en verde."
+            },
+            {
+              "alt": "El mismo crepe visto desde arriba, con un círculo alrededor de la plancha y un punto en el centro del crepe",
+              "caption": "La misma imagen, vista desde arriba, con el centro marcado."
+            }
+          ]
+        },
+        {
+          "title": "Comparar cada crepe consigo mismo",
+          "text": "Para distinguir un crepe plano de uno doblado, lo obvio es medir cuánto de la plancha cubre. Eso no se sostuvo: un crepe plano cubría entre el 48% y el 83% de la plancha, según el robot. Así que comparamos cada crepe con su propio tamaño cuando estaba plano. Doblado por la mitad, cubre cerca del 39% de eso, y en cuartos cerca del 21%, en todos los robots. Esta regla coincidió con las verificaciones del propio robot en el 99,5% de 991 casos, frente al 88,5% de nuestro método anterior. Fijamos los límites con las mismas imágenes, así que el número real probablemente sea un poco menor.",
+          "images": [
+            {
+              "alt": "Crepe plano desde arriba, marcado en verde, con su centro",
+              "caption": "Plano"
+            },
+            {
+              "alt": "Crepe doblado por la mitad, con la línea de doblez en amarillo y una flecha que indica su dirección",
+              "caption": "Doblado por la mitad"
+            },
+            {
+              "alt": "Crepe doblado en cuartos, con su esquina y su dirección marcadas",
+              "caption": "Doblado en cuartos"
+            }
+          ]
+        },
+        {
+          "title": "Lo que los datos no podían decirnos",
+          "text": "Al principio, una masa mal extendida parecía predecir un mal doblez. Cuando comparamos solo ejecuciones del mismo robot, esa relación desapareció en su mayor parte. También había un problema más simple: de 148 ejecuciones fallidas, 117 no tenían datos de verificación, así que su causa no se puede recuperar. El siguiente paso correcto es un experimento, no otro modelo."
+        },
+        {
+          "title": "19 ejecuciones en lugar de 729",
+          "text": "En las ejecuciones anteriores se cambiaron varios ajustes al mismo tiempo, así que nadie puede saber cuál ayudó. Usamos el método de diseño de experimentos para planificar ejecuciones que sí lo permitan. Seis ajustes, cada uno con un valor bajo, uno medio y uno alto, dan 729 combinaciones. Un diseño de cribado definitivo necesita 19: 16 ejecuciones elegidas para que el efecto de cada ajuste se vea por separado, y tres con todo en el valor medio, que muestran cuánto varía el resultado por sí solo. Las ejecuciones se hacen en orden aleatorio, para que una nueva tanda de masa no parezca un efecto.",
+          "experiment": {
+            "caption": "Las 19 ejecuciones planificadas y sus ajustes",
+            "run": "Ejecución",
+            "settings": {
+              "fanPower": "Potencia del ventilador",
+              "fanTail": "Cola exterior del ventilador",
+              "flowRate": "Caudal interior",
+              "fanInset": "Margen del ventilador",
+              "plateCentre": "Centro de la plancha (y)",
+              "scraperHeight": "Altura inicial de la rasqueta"
+            },
+            "low": "Bajo",
+            "middle": "Medio",
+            "high": "Alto",
+            "note": "El experimento está preparado, pero todavía no se ha realizado. Los dos últimos ajustes pertenecen a la máquina misma, así que Maus tiene que confirmarlos primero. Esto es un cribado: muestra qué ajustes importan, y luego unas cuantas ejecuciones más tienen que confirmarlo."
+          }
+        },
+        {
+          "title": "Hasta dónde llegó",
+          "text": "El análisis completo tarda unos 0,15 segundos por imagen en una Raspberry Pi 5, la mitad del límite. Todavía no hay una nota única para la calidad de la masa extendida. No ganamos, pero el código es público y se lo entregamos a Maus."
+        }
+      ]
     },
     "chipTestBoard": {
       "title": "Placa de prueba para chips fotónicos",
       "description": "Una placa electrónica que hace repetibles las pruebas de descarga electrostática en contactos separados por solo 20 micrómetros.",
       "context": "Lumiphase, 2024 a 2025",
       "role": "Diseño de la placa",
-      "problem": "Había que probar chips fotónicos frente a descargas electrostáticas. Los contactos estaban a 20 micrómetros entre sí, y la punta de la pistola de prueba medía 4 milímetros.",
-      "work": [
-        "Diseñé una placa que lleva los contactos diminutos a un tamaño que la punta puede alcanzar",
-        "Usé agujeros ciegos que guían la punta siempre al mismo lugar"
-      ],
-      "result": "Contacto estable y repetible. La placa pasó a formar parte de las pruebas estándar."
+      "coverAlt": "Una mano con guante señala con pinzas una placa electrónica verde con chips pequeños encima",
+      "brief": "Había que probar chips fotónicos frente a descargas electrostáticas antes de encapsularlos. Sus contactos estaban a 20 micrómetros entre sí. La punta de la pistola de prueba medía 4 milímetros de ancho, 200 veces más.",
+      "story": [
+        {
+          "title": "Llevar los contactos a la punta",
+          "text": "No se puede tocar un solo contacto con una punta que los cubre todos. Así que diseñé una placa electrónica que lleva los contactos diminutos a un tamaño que la punta puede alcanzar, y que encaja en el equipo de prueba que ya teníamos."
+        },
+        {
+          "title": "El mismo lugar cada vez",
+          "text": "Una prueba solo sirve si se puede repetir. La placa tiene agujeros que no la atraviesan por completo. Guían la punta siempre al mismo lugar. Trabajé de cerca con el fabricante de la placa para que quedaran bien."
+        },
+        {
+          "title": "Hasta dónde llegó",
+          "text": "El contacto es estable y repetible, y la placa pasó a formar parte de las pruebas estándar."
+        }
+      ]
     },
     "labels": {
-      "main": "Proyectos principales",
-      "more": "Proyectos de estudiante",
+      "hackathon": "Hackathons",
+      "professional": "Industria",
+      "student": "Universidad",
       "filter": "Filtrar proyectos",
-      "problem": "Problema",
-      "work": "Qué hicimos",
-      "workOwn": "Qué hice",
-      "result": "Resultado",
       "role": "Mi parte",
       "technologies": "Tecnologías",
       "links": "Enlaces",
       "code": "Código fuente",
       "post": "Publicación sobre la victoria",
-      "back": "Todos los proyectos"
+      "back": "Todos los proyectos",
+      "brochure": "Swisscontact sobre las baterías usadas (en español)"
     },
     "groups": {
       "all": "Todos",
