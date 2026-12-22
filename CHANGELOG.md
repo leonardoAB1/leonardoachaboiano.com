@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.1](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.19.0...v1.19.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* start the auto-merge workflows on pull_request ([#391](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/391)) ([e2943f4](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/e2943f47b45266cf667e418c07f6c1fe52e608c8))
+
 ## [1.19.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.18.0...v1.19.0) (2026-12-22)
 
 
