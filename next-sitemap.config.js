@@ -20,6 +20,17 @@ const defaultLocale = "en";
 const pages = [
   { path: "", priority: 1.0, changefreq: "monthly" },
   { path: "/projects", priority: 0.8, changefreq: "monthly" },
+  ...[
+    "talos",
+    "chip-test-board",
+    "sorting-cell",
+    "micro-quadruped",
+    "smd-hot-plate",
+  ].map((slug) => ({
+    path: `/projects/${slug}`,
+    priority: 0.6,
+    changefreq: "yearly",
+  })),
   { path: "/cv", priority: 0.7, changefreq: "yearly" },
   { path: "/contact", priority: 0.5, changefreq: "yearly" },
 ];

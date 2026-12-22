@@ -1,15 +1,18 @@
 "use client";
 
 import { m } from "framer-motion";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { type ReactElement, useState } from "react";
+import { ProjectList } from "@/components/projects/ProjectList";
+import { StudentProjectCard } from "@/components/projects/StudentProjectCard";
+import { Heading } from "@/components/ui/Typography";
 import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/Card";
+  mainProjects,
+  type Project,
+  type ProjectGroup,
+  projectGroups,
+  studentProjects,
+} from "@/data/projects";
 import {
   fadeSlideUpCard,
   staggerContainer,
@@ -17,135 +20,67 @@ import {
 } from "@/lib/motion-variants";
 import { cn } from "@/lib/utils";
 
-interface Project {
-  id: string;
-  image: string;
-  tags: string[];
-}
+type Filter = ProjectGroup | "all";
 
-const projects: Project[] = [
-  {
-    id: "differentialDriveRobot",
-    image: "/images/projects/differential-robot.jpg",
-    tags: ["KiCad", "Python", "SolidWorks", "DFMA"],
-  },
-  {
-    id: "microQuadruped",
-    image: "/images/projects/micro-quadruped.jpg",
-    tags: ["SolidWorks", "MATLAB", "3D Printing"],
-  },
-  {
-    id: "smokeDetectorCamera",
-    image: "/images/projects/smoke-detector-camera.jpg",
-    tags: ["ESP32", "C", "ESP-IDF", "SolidWorks"],
-  },
-  {
-    id: "propellerArm",
-    image: "/images/projects/propeller-arm.jpg",
-    tags: ["SolidWorks", "Arduino", "MATLAB", "IMU"],
-  },
-  {
-    id: "hotPlate",
-    image: "/images/projects/hot-plate.jpg",
-    tags: ["Arduino", "MATLAB", "PCB", "Control"],
-  },
-  {
-    id: "canCrusher",
-    image: "/images/projects/can-crusher.jpg",
-    tags: ["SolidWorks", "Fluidsim", "Electropneumatics"],
-  },
-  {
-    id: "batteryTrolley",
-    image: "/images/projects/battery-trolley.jpg",
-    tags: ["SolidWorks", "Stress Analysis", "Welding"],
-  },
-  {
-    id: "temperatureAlarm",
-    image: "/images/projects/temperature-alarm.jpg",
-    tags: ["Proteus", "PCB", "CNC", "Analog"],
-  },
-  {
-    id: "covidApp",
-    image: "/images/projects/covid-app.jpg",
-    tags: ["Python", "Tkinter", "pandas", "matplotlib"],
-  },
-];
-
-const allTags = [...new Set(projects.flatMap((p) => p.tags))];
+const filters: Filter[] = ["all", ...projectGroups];
 
 export function ProjectsGrid(): ReactElement {
   const t = useTranslations("Projects");
-  const [active, setActive] = useState<string | null>(null);
-
-  const visible = active
-    ? projects.filter((p) => p.tags.includes(active))
-    : projects;
+  const [active, setActive] = useState<Filter>("all");
+  const matches = (project: Project): boolean =>
+    active === "all" || project.groups.includes(active);
+  const main = mainProjects.filter(matches);
+  const student = studentProjects.filter(matches);
 
   return (
-    <div>
-      {/* Opacity-driven filter row - active tag at full opacity, others dimmed.
-          Thin bottom rule anchors the row as a header element. */}
-      <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-5">
-        {["All", ...allTags].map((tag) => (
+    <div className="flex flex-col gap-12">
+      <fieldset className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <legend className="sr-only">{t("labels.filter")}</legend>
+        {filters.map((filter) => (
           <button
-            key={tag}
+            key={filter}
             type="button"
-            onClick={() => setActive(tag === "All" ? null : tag)}
+            aria-pressed={active === filter}
+            onClick={() => setActive(filter)}
             className={cn(
-              "text-xs font-semibold uppercase tracking-[0.24em] transition-opacity duration-200",
-              (tag === "All" ? active === null : active === tag)
-                ? "text-ink-1 opacity-100"
-                : "text-ink-3 opacity-50 hover:opacity-75",
+              "border-b-2 py-1 text-sm transition-colors duration-200",
+              active === filter
+                ? "border-brand font-medium text-ink-1"
+                : "border-transparent text-ink-3 hover:text-ink-1",
             )}
           >
-            {tag}
+            {t(`groups.${filter}`)}
           </button>
         ))}
+      </fieldset>
+
+      <div className="flex flex-col gap-6">
+        <Heading as="h2" size="md">
+          {t("labels.main")}
+        </Heading>
+        <ProjectList projects={main} />
       </div>
 
-      <m.ul
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
-        variants={staggerContainer}
-      >
-        {visible.map((project) => {
-          const title = t(`${project.id}.title`);
-          return (
-            <m.li
-              key={project.id}
-              className="group"
-              variants={fadeSlideUpCard}
-              whileHover={{
-                y: -4,
-                transition: { duration: 0.2, ease: "easeOut" },
-              }}
-            >
-              <Card className="flex h-full flex-col shadow-none hover:border-brand/20 hover:shadow-sm dark:shadow-none overflow-hidden">
-                <div className="relative aspect-video w-full overflow-hidden bg-surface-1">
-                  <Image
-                    src={project.image}
-                    alt={title}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                </div>
-                <CardHeader>
-                  <CardTitle>{title}</CardTitle>
-                  <CardDescription>
-                    {t(`${project.id}.description`)}
-                  </CardDescription>
-                  <p className="mt-1 text-xs tracking-wide text-ink-4">
-                    {project.tags.join(" · ")}
-                  </p>
-                </CardHeader>
-              </Card>
-            </m.li>
-          );
-        })}
-      </m.ul>
+      {student.length > 0 ? (
+        <div className="flex flex-col gap-6">
+          <Heading as="h2" size="md">
+            {t("labels.more")}
+          </Heading>
+          <m.ul
+            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            initial="hidden"
+            whileInView="show"
+            viewport={viewport}
+            variants={staggerContainer}
+          >
+            {student.map((project) => (
+              <m.li key={project.id} variants={fadeSlideUpCard}>
+                <StudentProjectCard project={project} />
+              </m.li>
+            ))}
+          </m.ul>
+        </div>
+      ) : null}
     </div>
   );
 }

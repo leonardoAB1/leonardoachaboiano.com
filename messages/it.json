@@ -42,7 +42,7 @@
         "Geek della tecnologia",
         "Maker"
       ],
-      "intro": "Lavoro tra progettazione elettronica, firmware embedded, sistemi di controllo e ingegneria meccanica, dalle schede a circuiti stampati ai meccanismi funzionanti.",
+      "intro": "Sviluppo software di robotica in ROS2, progetto l'elettronica e costruisco la meccanica che l'accompagna.",
       "viewCv": "Vedi CV",
       "getInTouch": "Contattami"
     },
@@ -72,7 +72,8 @@
       }
     },
     "FeaturedProjects": {
-      "heading": "Progetti in evidenza"
+      "heading": "Progetti in evidenza",
+      "viewAll": "Tutti i progetti"
     },
     "ContactCTA": {
       "heading": "Costruiamo qualcosa di entusiasmante.",
@@ -246,8 +247,17 @@
       "description": "Robot mobile con PCB personalizzata, parti DFMA stampate in 3D e controllo motore ad anello chiuso con margine di errore del 5%"
     },
     "microQuadruped": {
-      "title": "Micro Robot Quadrupede",
-      "description": "Quadrupede economico con analisi cinematica completa in MATLAB e SolidWorks, validato tramite simulazione e test fisici"
+      "title": "Micro robot quadrupede",
+      "description": "Un robot economico con dodici servo che rende tangibile per gli studenti la cinematica dei robot che camminano.",
+      "context": "Universidad Católica Boliviana, dal 2023 al 2024",
+      "role": "Meccanica, cinematica e stampa 3D, in un team di quattro studenti",
+      "problem": "I robot che camminano si insegnano di solito con libri e simulatori, perché quelli veri sono costosi.",
+      "work": [
+        "Abbiamo progettato la struttura in base al costo, con tre servo per zampa",
+        "Abbiamo ricavato la cinematica diretta e inversa in MATLAB e usato l'analisi delle forze per scegliere i servo",
+        "Abbiamo portato la cinematica in C su un ESP32, con controllo dei giunti via WiFi"
+      ],
+      "result": "Un prototipo funzionante che altri team di studenti possono costruire. Progetto, simulazioni e firmware sono pubblici."
     },
     "smokeDetectorCamera": {
       "title": "Telecamera Rilevatrice di Fumo",
@@ -258,8 +268,17 @@
       "description": "Sistema di levitazione a doppia elica con retroazione IMU e algoritmo di controllo validato in MATLAB; parti complesse realizzate con stampa 3D"
     },
     "hotPlate": {
-      "title": "Piastra Calda per Saldatura SMD",
-      "description": "Piastra calda di rifusione SMD con controllore di temperatura progettato in MATLAB, in grado di seguire una curva di rifusione o mantenere un setpoint"
+      "title": "Piastra calda per saldatura SMD",
+      "description": "Una piastra calda che segue una curva di temperatura per saldare o mantiene una temperatura fissa.",
+      "context": "Progetto da studente, 2024",
+      "role": "Modellazione, controllo ed elettronica",
+      "problem": "I piccoli componenti a montaggio superficiale richiedono una curva di temperatura precisa per essere saldati bene, e i forni di rifusione commerciali sono costosi per uno studente.",
+      "work": [
+        "Ho modellato in MATLAB come la piastra si scalda e si raffredda",
+        "Su quel modello ho progettato il controllore di temperatura",
+        "Ho portato il controllore su un Arduino"
+      ],
+      "result": "La piastra segue una curva di rifusione o mantiene una temperatura fissa."
     },
     "canCrusher": {
       "title": "Sistema Schiaccialattine",
@@ -267,7 +286,7 @@
     },
     "batteryTrolley": {
       "title": "Carrello Portabatterie Portatile",
-      "description": "Carrello testato sul campo, sotto i 20 kg, che trasporta 200-250 kg di batterie, simulato a sollecitazioni in SolidWorks e portato in produzione da Swiss Contact"
+      "description": "Carrello testato sul campo, sotto i 20 kg, che trasporta 200-250 kg di batterie, con analisi delle sollecitazioni in SolidWorks, costruito per l'ulteriore sviluppo da parte di Swiss Contact"
     },
     "temperatureAlarm": {
       "title": "Allarme di Temperatura Analogico",
@@ -281,7 +300,69 @@
     "metaDescription": "Portfolio ingegneristico di Leonardo Acha Boiano - robotica, sistemi embedded, progettazione PCB e ingegneria meccanica",
     "eyebrow": "Portfolio",
     "heading": "Progetti",
-    "description": "Una selezione di progetti ingegneristici che spaziano dalla robotica ai sistemi embedded, dall'elettronica al design meccanico"
+    "description": "Robot, elettronica e meccanismi che ho costruito al lavoro, agli hackathon e all'università",
+    "talos": {
+      "title": "TALOS, un robot che si arrampica sui muri",
+      "description": "Si muove in ogni direzione, si apre tra due muri e si arrampica. Vincitore dell'ERH Physical AI Hackathon 2026.",
+      "context": "ERH Physical AI Hackathon, Zurigo, ottobre 2026",
+      "role": "Software ed elettronica, in due, in un team di quattro",
+      "problem": "La maggior parte dei robot con ruote si ferma al primo muro. Ne volevamo uno che si muovesse sul pavimento e poi si arrampicasse, in 30 ore e con servo economici.",
+      "work": [
+        "Quattro ruote mecanum permettono di muoversi di lato e girare sul posto",
+        "Una cerniera a ingranaggi apre il corpo finché le ruote premono contro due muri, e il robot si arrampica tra di essi",
+        "Il robot passa per modalità chiare: libero, allineamento, bloccaggio e salita",
+        "Usa ROS2 su un Raspberry Pi 5 e si guida da un telefono con telecamera in diretta"
+      ],
+      "result": "Vincitore assoluto e del track co:prod."
+    },
+    "sortingCell": {
+      "title": "Cella di smistamento con braccio robotico",
+      "description": "Un piccolo braccio prende mattoncini Lego, un modello con telecamera trova quelli difettosi e il braccio li smista. Tutto funziona su un solo laptop.",
+      "context": "Intel Physical AI Challenge, Zurigo, dicembre 2026",
+      "role": "Software, in un team di quattro",
+      "problem": "Prendere, ispezionare e smistare pezzi con modelli addestrati, su un solo laptop e senza server remoto.",
+      "work": [
+        "Un braccio SO-101 prende i mattoncini con un modello addestrato sulle nostre registrazioni",
+        "Un modello di rilevamento delle anomalie sulla telecamera di ispezione distingue i mattoncini perfetti da quelli difettosi",
+        "OpenVINO divide il lavoro tra processore, unità grafica e unità di IA del laptop",
+        "Lungo il percorso abbiamo corretto due problemi in Physical AI Studio"
+      ],
+      "result": "Costruita in tre giorni. Il codice e la documentazione sono pubblici."
+    },
+    "chipTestBoard": {
+      "title": "Scheda di prova per chip fotonici",
+      "description": "Una scheda elettronica che rende ripetibili i test di scarica elettrostatica su contatti distanti solo 20 micrometri.",
+      "context": "Lumiphase, dal 2024 al 2025",
+      "role": "Progettazione della scheda",
+      "problem": "I chip fotonici dovevano essere testati contro le scariche elettrostatiche. I contatti distavano 20 micrometri, e la punta della pistola di prova era larga 4 millimetri.",
+      "work": [
+        "Ho progettato una scheda che porta i contatti minuscoli a una dimensione che la punta può raggiungere",
+        "Ho usato fori ciechi che guidano la punta sempre nello stesso punto"
+      ],
+      "result": "Contatto stabile e ripetibile. La scheda è entrata a far parte dei test standard."
+    },
+    "labels": {
+      "main": "Progetti principali",
+      "more": "Progetti da studente",
+      "filter": "Filtra i progetti",
+      "problem": "Problema",
+      "work": "Cosa abbiamo fatto",
+      "workOwn": "Cosa ho fatto",
+      "result": "Risultato",
+      "role": "La mia parte",
+      "technologies": "Tecnologie",
+      "links": "Link",
+      "code": "Codice sorgente",
+      "post": "Post sulla vittoria",
+      "back": "Tutti i progetti"
+    },
+    "groups": {
+      "all": "Tutti",
+      "robotics": "Robotica",
+      "electronics": "Elettronica",
+      "mechanics": "Meccanica",
+      "software": "Software"
+    }
   },
   "Posts": {
     "smdHotPlate": {
