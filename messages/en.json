@@ -244,118 +244,601 @@
   },
   "Projects": {
     "differentialDriveRobot": {
-      "title": "Differential Drive Robot",
-      "description": "Mobile robot with custom PCB, 3D-printed DFMA parts, and closed-loop motor control achieving 5% error margin"
+      "title": "Two-wheeled robot",
+      "description": "A differential drive robot with its own PCB and 3D printed parts, driven over WiFi.",
+      "context": "Universidad Católica Boliviana, 2023",
+      "role": "In a team of four, with Gonzalo Peralta, Bruno Ramiro Rejas, and Andrés Ayala",
+      "coverAlt": "Small robot with two wheels, a white base plate, and an orange circuit board with an ESP32",
+      "brief": "On the bench, the motor control worked. Then we built the robot around it, and it no longer worked well.",
+      "story": [
+        {
+          "title": "Same motors, different robot",
+          "text": "Nothing was wrong with the motors, but the plant had changed. One motor driver now fed two motors, the supply was a battery, and the wheels carried the weight of the robot. The PID gains came from a system identification on the bench, without that load. So we tuned them again, on the robot itself.",
+          "images": [
+            {
+              "alt": "Plots of both motors, which do not follow the red target line",
+              "caption": "Before: the wheel speed misses the setpoint, in red."
+            },
+            {
+              "alt": "Plots of both motors, which follow the red target line more closely",
+              "caption": "After: it tracks the setpoint much better."
+            }
+          ]
+        },
+        {
+          "title": "Make what you cannot buy",
+          "text": "No wheel in the shops fitted the shaft of our motors, so we designed our own. The motor mounts are a press fit: easy to assemble, but without play. A PCB replaced the loose wiring.",
+          "images": [
+            {
+              "alt": "CAD model of a wheel with a shaped hole for the motor shaft",
+              "caption": "Wheel"
+            },
+            {
+              "alt": "CAD model of a motor mount with small ribs inside",
+              "caption": "Motor mount"
+            },
+            {
+              "alt": "Circuit board layout with an ESP32 in the middle and terminals on both sides",
+              "caption": "Circuit board"
+            }
+          ]
+        },
+        {
+          "title": "Drive it over WiFi",
+          "text": "The robot receives a linear and an angular velocity. The ESP32 solves the inverse differential kinematics to get the speed of each wheel, and one PID loop per motor, with encoder feedback, holds that speed.",
+          "images": [
+            {
+              "alt": "The finished robot on a red floor, connected to its battery charger"
+            }
+          ]
+        },
+        {
+          "title": "Where it ended",
+          "text": "Driving straight, the robot came close to the speed we asked for. Turning was still far off, and our report says so. The timing of the tasks on the ESP32 was next on the list."
+        }
+      ]
     },
     "microQuadruped": {
       "title": "Micro quadruped robot",
       "description": "A low-cost robot with twelve servos that makes the kinematics of walking robots tangible for students.",
       "context": "Universidad Católica Boliviana, 2023 to 2024",
-      "role": "Mechanics, kinematics, and 3D printing, in a team of four students",
-      "problem": "Walking robots are usually taught with books and simulators, because real ones are expensive.",
-      "work": [
-        "Designed the structure around cost, with three servos per leg",
-        "Derived the forward and inverse kinematics in MATLAB and used the force analysis to size the servos",
-        "Moved the kinematics to C on an ESP32, with control of the joints over WiFi"
-      ],
-      "result": "A working prototype that other student teams can build. Design, simulations, and firmware are public."
+      "role": "Team lead: calculations, CAD, prototyping, and tests. With Bruno Ramiro Rejas, Andrés Ayala, and Gonzalo Peralta.",
+      "coverAlt": "The quadruped from above: black printed body, four legs, and a green board with an ESP32 between many cables",
+      "brief": "Walking robots are usually taught with books and simulators, because real ones are expensive. We wanted one that a student can afford to build. This was before AI tools, so every equation, every part, and every line of code took much longer.",
+      "story": [
+        {
+          "title": "Start from the motor you can get",
+          "text": "The MG90S servo is small, cheap, and was sold in local shops, so we sized the robot around it. Each leg has three degrees of freedom, which makes twelve servos. The stall torque sets the limits: holding a leg straight out needs 0.16 kg cm, and the servo gives up to 2.2. The four legs together can lift about 2.4 kg.",
+          "images": [
+            {
+              "alt": "Line drawings of the robot from above and at an angle, with its centre of mass marked"
+            }
+          ]
+        },
+        {
+          "title": "From angles to a foot, and back",
+          "text": "A servo only knows its angle, but what matters is where the foot is. Forward kinematics gives the position of the foot from the three angles. Inverse kinematics goes the other way: you choose the position, and it gives the angles. A linkage moves the knee, so its motor can stay up at the body.",
+          "images": [
+            {
+              "alt": "Drawings of one leg from three sides, with the lengths and angles used in the calculation"
+            }
+          ]
+        },
+        {
+          "title": "Where can one foot go?",
+          "text": "We simulated the workspace of the leg in MATLAB with 20 positions per joint, which gives 8,000 configurations. Every blue dot is a point the foot can reach. The red and pink lines are the links of the leg.",
+          "images": [
+            {
+              "alt": "Three MATLAB plots of blue dots that show the reach of one foot from two sides and in 3D"
+            }
+          ]
+        },
+        {
+          "title": "And all four?",
+          "text": "Then we transformed the equations of one leg into the body frame, with its origin at the centre of the robot. Now all four feet share one coordinate system.",
+          "images": [
+            {
+              "alt": "MATLAB 3D plot with four clouds of blue dots, one for the reach of each foot"
+            }
+          ]
+        },
+        {
+          "title": "Print, measure, print again",
+          "text": "The leg changed from one day to the next. After that came many test prints, until the servos and the joints fitted without play or force.",
+          "images": [
+            {
+              "alt": "CAD model of a leg with one thick, straight segment",
+              "caption": "First leg"
+            },
+            {
+              "alt": "CAD model of a slimmer leg with a knee",
+              "caption": "One day later"
+            },
+            {
+              "alt": "Black and grey printed parts spread out on a white table",
+              "caption": "Test prints"
+            }
+          ]
+        },
+        {
+          "title": "It moved, but the legs needed more work",
+          "text": "An ESP32 moves the joints with commands over WiFi. The joints moved, but the legs needed much more work before the robot could walk properly. The design, the simulations, and the code are public, so another team can start from there."
+        }
+      ]
     },
     "smokeDetectorCamera": {
-      "title": "Smoke Detector Camera",
-      "description": "IoT smoke detection device integrating ESP32CAM, C firmware on ESP-IDF, and SolidWorks-designed housing for remote monitoring"
+      "title": "Smoke detector camera",
+      "description": "A camera that turns to watch a room and looks for people who smoke.",
+      "context": "Universidad Católica Boliviana, 2023",
+      "role": "Team lead, firmware, and server. With Bruno Ramiro Rejas, Andrés Ayala, and Matías Adorno.",
+      "coverAlt": "CAD render of a round black camera with a clear top and coloured gears inside",
+      "brief": "Bolivia had a new law: closed public places have to be free of tobacco smoke. A normal smoke detector can't tell a cigarette from burnt food. We wanted a camera that can see the difference.",
+      "story": [
+        {
+          "title": "A box, and a better box",
+          "text": "The first version was a box on two motors. The second got a fan, vents, and a smoke sensor. The third got a wall mount, a lid that opens, and a battery for power cuts. Each one was better, but it was still a box.",
+          "images": [
+            {
+              "alt": "Red CAD model of a rectangular camera on a round base",
+              "caption": "Mark 0"
+            },
+            {
+              "alt": "Grey and blue CAD model with vents on the roof",
+              "caption": "Mark I"
+            },
+            {
+              "alt": "Green CAD model with a wall mount and the text Mark II",
+              "caption": "Mark II"
+            }
+          ]
+        },
+        {
+          "title": "Start again",
+          "text": "So we stopped improving the box. We compared concepts with a proper design method and changed everything: the shape, the movement, and the cooling.",
+          "images": [
+            {
+              "alt": "Coloured sketches of four different camera shapes on a purple background"
+            }
+          ]
+        },
+        {
+          "title": "Two motors, two directions",
+          "text": "Two servos work together through a differential gear, so the camera can pan and tilt. The shaft is hollow: the cooling air goes through it, down to the electronics, and so does the wiring.",
+          "images": [
+            {
+              "alt": "CAD model of the coloured gears on a round grey base, from two sides",
+              "caption": "The gears"
+            },
+            {
+              "alt": "Cut through the camera, with yellow arrows for the air",
+              "caption": "The path of the air"
+            }
+          ]
+        },
+        {
+          "title": "Look for people first",
+          "text": "The ESP32-CAM streams its frames over WiFi to a server, and the server detects people with HOG features and a linear SVM. The goal was to classify whether one of them is smoking, with MQ gas sensors to confirm it. We built our own dataset for it: more than 2,000 frames taken with the device itself."
+        },
+        {
+          "title": "Where it ended",
+          "text": "It took five versions. The last one, Mark IV, has a simpler arm that prints without supports, and a fan in a better place, so the electronics always get fresh air. The code and the CAD files of all five are public."
+        }
+      ]
     },
     "propellerArm": {
-      "title": "Propeller Levitated Arm",
-      "description": "Dual-propeller levitation rig with IMU feedback and MATLAB-validated control algorithm, complex parts manufactured via 3D printing"
+      "title": "Propeller arm",
+      "description": "A single-axis arm held up by propellers, built to understand attitude control in drones.",
+      "context": "Universidad Católica Boliviana, 2022",
+      "role": "In a team of three, with Darwin Ovando and Bruno Ramiro Rejas",
+      "coverAlt": "CAD render of a red stand that carries an arm with a propeller at each end",
+      "brief": "We wanted to understand drones. A drone has four motors and falls when the control is wrong, so we started with something simpler: one arm, one axis, and propellers that hold it up.",
+      "story": [
+        {
+          "title": "Two prototypes",
+          "text": "The first prototype showed us where the design was difficult. We redesigned the centre, so the electronics fit inside it, and the motor mounts, so the cables run inside the arm.",
+          "images": [
+            {
+              "alt": "Red stand with the first version of the arm on a full workbench",
+              "caption": "First prototype"
+            },
+            {
+              "alt": "CAD models of a grey motor mount and a red centre block",
+              "caption": "New parts"
+            },
+            {
+              "alt": "Plywood stand with the second version of the arm",
+              "caption": "Second prototype"
+            }
+          ]
+        },
+        {
+          "title": "Listen to the arm first",
+          "text": "The angle signal of the IMU is noisy, so we applied a digital filter. Then we recorded the open-loop step response of the arm, identified a second-order model from it in MATLAB, and simplified it to first order for the controller design."
+        },
+        {
+          "title": "Six controllers, one arm",
+          "text": "We designed six controllers on that model, and in simulation they were all stable. On the real arm, the dead-beat controller, the most aggressive one, caused a sustained oscillation. The arm needs a less aggressive controller.",
+          "images": [
+            {
+              "alt": "Plot of the arm angle that keeps swinging around the target",
+              "caption": "Dead-beat controller: sustained oscillation."
+            },
+            {
+              "alt": "Plot of the arm angle that follows a target in steps and settles",
+              "caption": "PID controller: it settles."
+            }
+          ]
+        },
+        {
+          "title": "Where it ended",
+          "text": "The controlled prototype works with one propeller. That was the point of the project: see how motors, sensors, and control behave together before building anything that flies."
+        }
+      ]
     },
     "hotPlate": {
       "title": "Hot plate for SMD soldering",
-      "description": "A hot plate that follows a soldering temperature curve or holds a fixed temperature.",
-      "context": "Student project, 2024",
-      "role": "Modelling, control, and electronics",
-      "problem": "Small surface-mounted parts need a precise temperature curve to be soldered well, and commercial reflow ovens are expensive for a student.",
-      "work": [
-        "Modelled how the plate heats up and cools down in MATLAB",
-        "Designed the temperature controller on that model",
-        "Moved the controller to an Arduino"
-      ],
-      "result": "The plate follows a reflow curve or holds a set temperature."
+      "description": "A hot plate for SMD soldering that follows a reflow profile or holds a fixed temperature.",
+      "context": "Universidad Católica Boliviana, 2022",
+      "role": "Modelling, control, and electronics, with Bruno Ramiro Rejas",
+      "coverAlt": "White electric hot plate with a small blue display, buttons, and a knob on the front",
+      "brief": "I made this hot plate because I wanted one. As a student, you always need lab equipment, and it has to be cheap. The power electronics class was the chance to build it.",
+      "story": [
+        {
+          "title": "A cooker and a relay",
+          "text": "The heater is an ordinary electric cooker of about 900 watts. A solid-state relay (SSR) switches it, and an Arduino controls the relay. The user interface is a knob, two buttons, and an LCD display. There were few components, so we soldered them on perfboard.",
+          "images": [
+            {
+              "alt": "Small circuit on prototyping board inside the white housing",
+              "caption": "First circuit"
+            },
+            {
+              "alt": "Open housing with the relay, a fan, and the final circuit",
+              "caption": "Final circuit"
+            }
+          ]
+        },
+        {
+          "title": "The solder paste sets the target",
+          "text": "Solder paste needs a reflow profile: preheat, soak at about 150 °C, reflow at a peak of about 240 °C, and cooling. The manufacturer specifies the profile, and it is the setpoint of the controller."
+        },
+        {
+          "title": "Heat is well behaved",
+          "text": "First we recorded the open-loop step response of the plate. It has a dead time of about half a minute, and then the temperature rises slowly without oscillating. A first-order model with dead time describes that well, and we tuned the PID controller from it with the Dahlin method."
+        },
+        {
+          "title": "Half an hour between tests",
+          "text": "The internal sensor read lower than the surface temperature, so we measured both and calibrated it. The first closed-loop tests overshot the profile. After each one, we had to wait half an hour until the plate was cool enough to touch. In the last test, the plate follows the profile, with a tracking error of more than 30 °C on the steepest ramp.",
+          "images": [
+            {
+              "alt": "Two plots: the plate temperature follows the dashed target curve, and the error grows past 30 degrees on the steepest part",
+              "caption": "Top: the setpoint in red and the plate temperature in black, in °C. Bottom: the tracking error."
+            }
+          ]
+        },
+        {
+          "title": "What I would change",
+          "text": "There is no active cooling, so the plate cannot follow the cooling ramp of the profile. The next version needs a proper PCB, bigger buttons, and a taller base for better heat dissipation."
+        }
+      ]
     },
     "canCrusher": {
-      "title": "Can Crusher System",
-      "description": "Automatic can crusher with electropneumatic control circuits designed in Fluidsim and mechanism modeled in SolidWorks"
+      "title": "Can crusher",
+      "description": "An automatic can crusher with a motor, pulleys, and pneumatics. We built the prototype in metal and wood, with pulleys machined locally, and added a safety grid around the moving parts."
     },
     "batteryTrolley": {
-      "title": "Portable Battery Trolley",
-      "description": "Field-tested trolley under 20 kg carrying 200-250 kg of batteries, with stress analysis in SolidWorks, built for further development by Swiss Contact"
+      "title": "Battery trolley",
+      "description": "A trolley under 20 kg that carries 200 to 250 kg of old batteries, so that nobody has to carry them on their back.",
+      "context": "Student project for Swisscontact, Bolivia",
+      "role": "Mechanical design",
+      "coverAlt": "Brown steel trolley with blue wheels on dry grass, loaded with car batteries",
+      "brief": "In the Andes, many cholitas walk long distances to collect old lead batteries. They carry them on their backs to the centres that buy or exchange them. Swisscontact came to us with this project: build something that carries the weight for them.",
+      "story": [
+        {
+          "title": "Why the batteries matter",
+          "text": "About 900,000 batteries are thrown away in Bolivia every year. A battery that is left somewhere can leak lead and acid into the soil and the water. The people who collect them do important work, and it is heavy work."
+        },
+        {
+          "title": "Light, but strong",
+          "text": "The trolley had to stay under 20 kg and carry 200 to 250 kg. I designed it in SolidWorks and ran a stress analysis on the frame. I then selected the material by four criteria: strength, cost, lead time, and local availability.",
+          "images": [
+            {
+              "alt": "CAD model of the trolley, empty, folded, and loaded with yellow battery blocks"
+            }
+          ]
+        },
+        {
+          "title": "Out of the workshop",
+          "text": "We welded the frame, loaded it with real batteries, and tested it in the field. The prototype was revised and changed on the way. Swisscontact then took it over to develop it further.",
+          "images": [
+            {
+              "alt": "Trolley loaded with batteries, pushed over dry grass",
+              "caption": "Loaded"
+            },
+            {
+              "alt": "The frame of the trolley with two batteries, seen from the side",
+              "caption": "The frame"
+            }
+          ]
+        }
+      ]
     },
     "temperatureAlarm": {
-      "title": "Analog Temperature Alarm",
-      "description": "Analog buzzer alarm circuit simulated in Proteus, validated on breadboard, and manufactured on a CNC-milled PCB"
+      "title": "Analog temperature alarm",
+      "description": "A buzzer that sounds at a set temperature, with analog parts only and no microcontroller. Simulated first, then tested on a breadboard, then made as a circuit board."
     },
     "covidApp": {
-      "title": "Coronavirus Data App",
-      "description": "GUI app to query, visualize, and compare COVID-19 data across countries using public APIs and standard Python data libraries"
+      "title": "Coronavirus data app",
+      "description": "My first-semester project in 2020: look up a country, compare it with another one, or see the world map. It read its numbers from public websites, and it broke when one of them changed its table."
     },
     "metaTitle": "Projects",
     "metaDescription": "Engineering portfolio of Leonardo Acha Boiano - robotics, embedded systems, PCB design, and mechanical engineering projects",
     "eyebrow": "Portfolio",
     "heading": "Projects",
-    "description": "Robots, electronics, and mechanisms I have built, at work, at hackathons, and at university",
+    "description": "Things I have built at work, at hackathons, and at university. Each one starts with the same question: what is the proper way to do this?",
     "talos": {
       "title": "TALOS, a wall-climbing robot",
       "description": "Drives in any direction, folds its body between two walls, and climbs. Winner of the ERH Physical AI Hackathon 2026.",
       "context": "ERH Physical AI Hackathon, Zurich, October 2026",
-      "role": "Software and electronics, with one teammate, in a team of four",
-      "problem": "Most wheeled robots stop at the first wall. We wanted one that drives on the floor and then climbs, in 30 hours and with low-cost servos.",
-      "work": [
-        "Four mecanum wheels let the robot drive sideways and turn on the spot",
-        "A geared hinge opens the body until the wheels press against two walls, and the robot climbs between them",
-        "The robot moves through clear modes: free, aligning, clamping, and climbing",
-        "It runs ROS2 on a Raspberry Pi 5 and is driven from a phone with a live camera"
-      ],
-      "result": "Overall winner and winner of the co:prod track."
+      "role": "Software and electronics, together with Anna Polova. Aarrav Anil and Heorhii Zolotarevskyi did the CAD and the 3D printing.",
+      "coverAlt": "TALOS held up between two wooden walls by its yellow wheels",
+      "brief": "A wheeled robot stops at the first wall. We wanted one that drives up to it and then climbs, and we had 30 hours. On the first night, we had many parts that worked and no robot.",
+      "story": [
+        {
+          "title": "One hinge does the climbing",
+          "text": "The body is an inverted V with a geared hinge at the top. On the floor, the hinge sets how wide the robot stands. Between two walls, it opens until the wheels press against both sides, and the same four wheels drive it up. The hinge and the wheels have to move together: if the wheels do not roll while the hinge opens, they drag.",
+          "images": [
+            {
+              "alt": "CAD render of TALOS: two legs with yellow wheels, joined by a geared hinge that carries a Raspberry Pi"
+            }
+          ]
+        },
+        {
+          "title": "Many parts, no direction",
+          "text": "At first, each of us built something. Many parts worked, but nothing was integrated, and we had no clear direction. During the night we got together and made one plan for the whole robot. We wrote it down as GitHub issues, 36 of them in about an hour, and assigned them as we went. After that we worked in parallel again, this time on the same robot.",
+          "images": [
+            {
+              "alt": "Two legs of the robot with mecanum wheels on a desk full of cables, on the first night"
+            }
+          ]
+        },
+        {
+          "title": "Drive, line up, clamp, climb",
+          "text": "To climb, the robot has to stand square between the walls. The mecanum wheels make it omnidirectional, so it can align itself without manoeuvring back and forth. A state machine then takes it through the sequence, one state at a time, and we teleoperate it from a phone with a live camera. The two walls were our demo setup, built on the spot.",
+          "images": [
+            {
+              "alt": "TALOS wedged between two walls during a climbing test, with a hand ready to catch it"
+            }
+          ]
+        },
+        {
+          "title": "It climbed, but it did not correct itself",
+          "text": "Once everything was integrated, there was no time left to tune the control. The robot should have closed the loop on its attitude and stayed level while climbing, and we did not get that working. What we showed was an open-loop demo: it follows the commands, but it does not correct its own tilt. It was a proof of concept, and it won the hackathon and the co:prod track. The code and the CAD files are public.",
+          "images": [
+            {
+              "alt": "The team of four around TALOS: Leonardo, Aarrav, Heorhii, and Anna"
+            }
+          ]
+        }
+      ]
     },
     "sortingCell": {
       "title": "Sorting cell with a robot arm",
-      "description": "A small arm picks Lego blocks, a camera model finds the defective ones, and the arm sorts them. Everything runs on one laptop.",
+      "description": "A robot arm picks Lego bricks with an imitation learning policy, an anomaly detection model finds the defective ones, and the arm sorts them. Everything runs on one laptop.",
       "context": "Intel Physical AI Challenge, Zurich, December 2026",
       "role": "Software, in a team of four",
-      "problem": "Pick, inspect, and sort parts with learned models, on one laptop and without a remote server.",
-      "work": [
-        "An SO-101 arm picks the blocks with a policy trained on our own recordings",
-        "An anomaly detection model on the inspection camera tells perfect blocks from defective ones",
-        "OpenVINO splits the work across the processor, the graphics unit, and the AI unit of the laptop",
-        "We fixed two problems in Physical AI Studio on the way"
-      ],
-      "result": "Built in three days. The code and the documentation are public."
+      "coverAlt": "A white robot arm holds a pink Lego brick next to a red and a green tray",
+      "brief": "Pick up a Lego brick, look at it, and put it in the right tray. That is easy for a person. We had three days to teach it to a robot arm, with everything running on one laptop.",
+      "story": [
+        {
+          "title": "Learned first, calculated second",
+          "text": "The arm picks with an imitation learning policy, trained on 141 demonstrations that we recorded over the weekend. A learned policy adapts well, but it also fails in ways nobody planned. So we kept a classical pipeline next to it, which computes the grasp pose from the detected position of the brick. When the policy misses or gets stuck, the classical pipeline takes over. After three failures, the classical one goes first.",
+          "images": [
+            {
+              "alt": "The arm holds a green brick over a black square on the table",
+              "caption": "Inspect"
+            },
+            {
+              "alt": "The arm puts the green brick into the red tray",
+              "caption": "Sort"
+            }
+          ]
+        },
+        {
+          "title": "An arm that shakes",
+          "text": "Our first policy, a fine-tuned SmolVLA, generates every movement from random noise, and some of that noise stayed in the action, so the arm jittered. We added a parameter that scales the starting noise. In the end we switched to a smaller policy, ACT, which also ran inference 19 times faster on the laptop."
+        },
+        {
+          "title": "Look only at the brick",
+          "text": "The anomaly detection model learns only from good bricks and flags anything that deviates from them. On the real station, the background confused it. So we segmented the brick and masked the background in every image. The AUROC, where 0.5 is guessing and 1 is perfect, went from 0.70 to 0.84.",
+          "images": [
+            {
+              "alt": "Inspection camera view of the arm holding a pink brick",
+              "caption": "What the inspection camera sees."
+            },
+            {
+              "alt": "Inspection camera view of the arm holding a purple brick, with a red box around the brick",
+              "caption": "The inspection camera flags a brick."
+            }
+          ]
+        },
+        {
+          "title": "Where it ended",
+          "text": "On our recordings, the detector had a false positive rate of about 3%, but a recall of only about one third: it missed the other defective bricks. Time was too short for proper experiments, so we never measured the end-to-end accuracy of the cell. That would be the next step. We did not win. The code and the documentation are public."
+        }
+      ]
+    },
+    "crepeFlow": {
+      "title": "CrêpeFlow, vision for a crêpe robot",
+      "description": "A small segmentation model that tells a crêpe robot how the batter spread, where the crêpe is, and how it is folded.",
+      "context": "BaselHack, Basel, November 2026",
+      "role": "Software, in a team of four",
+      "coverAlt": "Camera view of a crêpe robot: the batter ran in a spiral on the hot plate and left holes, with the crêpe marked in green",
+      "brief": "Something went wrong with this crêpe: the batter ran in a spiral and left holes. A person sees that at once. A crêpe robot has to find out from one camera frame, in less than 0.3 seconds, on a Raspberry Pi 5. That was the challenge Maus Robotics brought to BaselHack, and we had one weekend.",
+      "story": [
+        {
+          "title": "A small model with a large teacher",
+          "text": "First, the robot needs a segmentation mask of the crêpe. SAM 3, a large foundation model, segments a crêpe very well, but it takes about a second per frame on a GPU. So we used knowledge distillation: SAM 3 labelled 957 frames, and we trained a much smaller model on them. The small one takes about 6 milliseconds on a desktop CPU, and on new runs it reaches an IoU (overlap) of about 0.97 against SAM 3."
+        },
+        {
+          "title": "Look from above, even if the camera can't",
+          "text": "The camera sees the plate at an angle, so perspective distortion makes a round crêpe look oval. We rectify every frame with a homography into a top-down view of the plate. From there, the centre, the orientation, and the fold line are plane geometry.",
+          "images": [
+            {
+              "alt": "Camera view of a crêpe on a round hot plate, seen at an angle, with the crêpe marked in green",
+              "caption": "The camera frame. The segmentation mask is in green."
+            },
+            {
+              "alt": "The same crêpe seen from above, with a circle around the plate and a dot on the crêpe's centre",
+              "caption": "The same frame, rectified to a top-down view, with the centre marked."
+            }
+          ]
+        },
+        {
+          "title": "Compare each crêpe with itself",
+          "text": "To tell a flat crêpe from a folded one, the obvious way is to measure how much of the plate it covers. That did not hold: a flat crêpe covered between 48% and 83% of the plate, depending on the robot. So we compare each crêpe with its own size when it was flat. Folded in half, it covers about 39% of that, and in quarters about 21%, on every robot. This rule agreed with the robot's own checks in 99.5% of 991 cases, against 88.5% for our earlier method. We set the limits on the same frames, so the real number is probably a bit lower.",
+          "images": [
+            {
+              "alt": "Flat crêpe from above, marked in green, with its centre",
+              "caption": "Flat"
+            },
+            {
+              "alt": "Crêpe folded in half, with the fold line in yellow and an arrow for its direction",
+              "caption": "Folded in half"
+            },
+            {
+              "alt": "Crêpe folded in quarters, with its corner and direction marked",
+              "caption": "Folded in quarters"
+            }
+          ]
+        },
+        {
+          "title": "What the data could not tell us",
+          "text": "At first, a bad spread seemed to correlate with a bad fold. When we compared only runs of the same robot, the correlation mostly disappeared: the robot was a confounder. There was also a simpler problem: of 148 failed runs, 117 had no check data, so their root cause can't be recovered. The proper next step is an experiment, not another model."
+        },
+        {
+          "title": "19 runs instead of 729",
+          "text": "In the old runs, several factors were changed at the same time, so their effects are confounded. We used design of experiments (DoE) to plan runs that separate them. A full factorial with six factors at three levels needs 729 runs. A definitive screening design needs 19: 16 runs in which the main effects are independent of each other, and three centre points, which estimate the experimental error. The run order is randomised, so a new batch of batter does not look like an effect.",
+          "experiment": {
+            "caption": "The 19 planned runs and their settings",
+            "run": "Run",
+            "settings": {
+              "fanPower": "Fan power",
+              "fanTail": "Outer fan tail",
+              "flowRate": "Inner flow rate",
+              "fanInset": "Fan inset",
+              "plateCentre": "Plate centre (y)",
+              "scraperHeight": "Scraper start height"
+            },
+            "low": "Low",
+            "middle": "Middle",
+            "high": "High",
+            "note": "The experiment is prepared, but it has not been run yet. The last two settings belong to the machine itself, so Maus has to confirm them first. This is a screening: it shows which settings matter, and a few more runs then have to confirm it."
+          }
+        },
+        {
+          "title": "Where it ended",
+          "text": "The whole analysis takes about 0.15 seconds per frame on a Raspberry Pi 5, half of the limit. There is still no single score for the quality of a spread. We did not win, but the code is public, and we handed it over to Maus."
+        }
+      ]
+    },
+    "cryoWriterOne": {
+      "title": "cryoWriter One",
+      "description": "A robot for cryo-EM sample preparation: it writes nanolitres of protein onto an EM grid and vitrifies it. I develop its software and its control architecture, and take it from prototype to production.",
+      "context": "cryoWrite, Basel, since 2025, in progress",
+      "role": "Robotics Engineer: main developer of the software, control architecture, and electrical integration",
+      "coverAlt": "A tall machine under a dark cloth; the name cryoWriter One shows through",
+      "brief": "Cryo-electron microscopy (cryo-EM) resolves the structure of a protein, but only if the sample is vitrified well. The cryoWriter aspirates a few nanolitres with a glass capillary, writes them onto a 3 mm EM grid, and plunge-freezes the grid within 200 milliseconds. The first version, the cryoWriter AP (academic prototype), already does this in research labs. The cryoWriter One takes it from prototype to production, and it launches in 2027.",
+      "story": [
+        {
+          "title": "The sample is the hard part",
+          "text": "The standard method is blotting: a drop goes onto the grid, and filter paper removes most of it. The cryoWriter dispenses only the volume the grid needs. For that, the capillary tip has to stay about 3 micrometres above the grid, with the temperature, the humidity, the dispense rate, and the spot-to-plunge time under control. Together they set the thickness of the ice, and with it the quality of the data.",
+          "images": [
+            {
+              "alt": "Close-up of a thin capillary touching down on a grid, which tweezers hold on a small metal block",
+              "caption": "The capillary above the EM grid, which the tweezers hold on the cooled stage. Photo: cryoWrite."
+            },
+            {
+              "alt": "Microscope view of the glass tip of the capillary just above a fine round grid",
+              "caption": "The tip and the grid, which is 3 mm wide. Image: KV et al., Nature Communications 2026, CC BY 4.0, cropped."
+            }
+          ]
+        },
+        {
+          "title": "From prototype to product",
+          "text": "The AP proved the method, and the results are published in Nature Communications. A product also has to be safe, maintainable, and reproducible, and it has to run without the people who built it. I am the main developer of its ROS2 software: motion control, camera drivers, protocol execution, and the PyQt operator interface. One example is stall handling. When an axis stalls, the run goes into a fault hold and the operator is notified. It resumes only when the door interlock is closed and the safety level permits motion. The plunge is excluded from any retry.",
+          "images": [
+            {
+              "alt": "A screen with two camera views, a joystick, and the lit inside of a cryoWriter AP behind glass doors",
+              "caption": "Operator station of a cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Real time on the PLC, process on ROS2",
+          "text": "For the cryoWriter One, I design the control architecture. A CODESYS controller runs the deterministic part and drives the axes over EtherCAT. ROS2 runs the process layer above it: protocol execution, computer vision, and the operator interface. The split keeps real-time motion independent of the process software. I define the interface between the two layers and test it on real hardware."
+        },
+        {
+          "title": "One specification for all disciplines",
+          "text": "The machine combines mechanics, electronics, microfluidics, optics, and biology, and several teams work on it. I write the functional specification: every function of the machine, with its actuator or sensor, its I/O signals, and its control interface. The electrical schematic, the PLC program, and the software are built on it. Before a new component replaces a proven one, I benchmark both on the test bench.",
+          "images": [
+            {
+              "alt": "The open inside of a cryoWriter AP from above, with motors, a camera, circuit boards, tubes, and a grid box",
+              "caption": "Inside a cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Out in the labs",
+          "text": "The cryoWriter APs already work in research labs. I commission and service them on site, and I do the root cause analysis when a run fails. I also built the CI/CD pipeline that builds, tests, and packages each release, and I deploy it to the machines.",
+          "images": [
+            {
+              "alt": "Leonardo in a grey suit beside a closed cryoWriter AP with dark glass doors",
+              "caption": "With a cryoWriter AP, August 2025."
+            }
+          ]
+        },
+        {
+          "title": "Still under the cloth",
+          "text": "The cryoWriter One is work in progress, and it launches in 2027. The next big step is system integration: all modules in one machine. Until the launch, the picture at the top, from the announcement by cryoWrite, is all I can show."
+        }
+      ]
     },
     "chipTestBoard": {
       "title": "Test board for photonic chips",
-      "description": "A circuit board that makes static discharge tests repeatable on contacts only 20 micrometres apart.",
+      "description": "A PCB that makes electrostatic discharge (ESD) tests repeatable on contact pads with a pitch of only 20 micrometres.",
       "context": "Lumiphase, 2024 to 2025",
       "role": "Design of the board",
-      "problem": "Photonic chips had to be tested for static discharge. The contacts were 20 micrometres apart, and the tip of the test gun was 4 millimetres wide.",
-      "work": [
-        "Designed a circuit board that spreads the tiny contacts out to a size the tip can reach",
-        "Used blind holes that guide the tip to the same place every time"
-      ],
-      "result": "Stable, repeatable contact. The board became part of the standard tests."
+      "coverAlt": "A gloved hand points with tweezers at a green circuit board with small chips on it",
+      "brief": "Photonic chips had to pass electrostatic discharge (ESD) tests before packaging. Their contact pads were 20 micrometres apart. The tip of the ESD gun was 4 millimetres wide, 200 times more.",
+      "story": [
+        {
+          "title": "Bring the contacts to the tip",
+          "text": "You cannot discharge into one pad with a tip that covers all of them. So I designed a fan-out PCB that routes the fine-pitch pads to test points the tip can reach, and that fits the test equipment we already had."
+        },
+        {
+          "title": "The same place every time",
+          "text": "A test is only useful if it is repeatable. The board has blind holes that locate the tip in the same position every time. I worked closely with the PCB manufacturer to get them right."
+        },
+        {
+          "title": "Where it ended",
+          "text": "The contact is stable and repeatable, and the board became part of the standard tests."
+        }
+      ]
     },
     "labels": {
-      "main": "Main projects",
-      "more": "Student projects",
+      "hackathon": "Hackathons",
+      "professional": "Industry",
+      "student": "University",
       "filter": "Filter projects",
-      "problem": "Problem",
-      "work": "What we did",
-      "workOwn": "What I did",
-      "result": "Result",
-      "role": "My part",
+      "role": "Role",
       "technologies": "Technologies",
       "links": "Links",
       "code": "Source code",
       "post": "Post about the win",
-      "back": "All projects"
+      "back": "All projects",
+      "brochure": "Swisscontact on used batteries (Spanish)",
+      "company": "cryoWrite website",
+      "paper": "Paper in Nature Communications"
     },
     "groups": {
       "all": "All",
@@ -384,7 +867,7 @@
         "bullets": [
           "Developing the **ROS2** control software of an automated lab machine, from motion control and cameras to the **PyQt** operator interface",
           "Designing the machine control architecture: real-time **PLC** and **EtherCAT** I/O integrated with **ROS2** process software",
-          "Built the release pipeline on **GitHub Actions** and the offline updater",
+          "Built the **CI/CD** pipeline on **GitHub Actions** that builds, tests, and packages each release for deployment",
           "On-site installation, servicing, and troubleshooting at client labs"
         ],
         "note": "Work GitHub: github.com/leonardoAB-cw"

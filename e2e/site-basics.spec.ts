@@ -13,7 +13,7 @@ test("projects page is reachable from the menu and shows its cards", async ({
     .click();
 
   await expect(page).toHaveURL(/\/en\/projects$/);
-  const card = page.getByRole("heading", { name: "Differential Drive Robot" });
+  const card = page.getByRole("heading", { name: "Two-wheeled robot" });
   await card.scrollIntoViewIfNeeded();
   await expect(card).toBeVisible();
 });

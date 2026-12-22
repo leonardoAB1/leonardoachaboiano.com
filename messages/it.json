@@ -244,58 +244,331 @@
   },
   "Projects": {
     "differentialDriveRobot": {
-      "title": "Robot a Trazione Differenziale",
-      "description": "Robot mobile con PCB personalizzata, parti DFMA stampate in 3D e controllo motore ad anello chiuso con margine di errore del 5%"
+      "title": "Robot a due ruote",
+      "description": "Un robot a trazione differenziale con un PCB progettato da noi e parti stampate in 3D, guidato via WiFi.",
+      "context": "Universidad Católica Boliviana, 2023",
+      "role": "In un team di quattro, con Gonzalo Peralta, Bruno Ramiro Rejas e Andrés Ayala",
+      "coverAlt": "Piccolo robot con due ruote, una base bianca e un circuito stampato arancione con un ESP32",
+      "brief": "Sul banco il controllo dei motori funzionava. Poi ci abbiamo costruito intorno il robot, e non funzionava più bene.",
+      "story": [
+        {
+          "title": "Stessi motori, robot diverso",
+          "text": "I motori andavano bene, ma l'impianto era cambiato. Un solo driver alimentava ora due motori, l'alimentazione era una batteria e le ruote portavano il peso del robot. I guadagni del PID venivano da un'identificazione del sistema al banco, senza quel carico. Così li abbiamo ritarati, direttamente sul robot.",
+          "images": [
+            {
+              "alt": "Grafici dei due motori, che non seguono la linea rossa del riferimento",
+              "caption": "Prima: la velocità della ruota manca il riferimento, in rosso."
+            },
+            {
+              "alt": "Grafici dei due motori, che seguono più da vicino la linea rossa del riferimento",
+              "caption": "Dopo: segue il riferimento molto meglio."
+            }
+          ]
+        },
+        {
+          "title": "Costruire quello che non si trova",
+          "text": "Nessuna ruota in commercio andava bene per l'albero dei nostri motori, quindi abbiamo progettato la nostra. I supporti motore hanno un accoppiamento con interferenza: facili da montare, ma senza gioco. Un PCB ha sostituito il cablaggio volante.",
+          "images": [
+            {
+              "alt": "Modello CAD di una ruota con un foro sagomato per l'albero del motore",
+              "caption": "Ruota"
+            },
+            {
+              "alt": "Modello CAD di un supporto motore con piccole nervature all'interno",
+              "caption": "Supporto motore"
+            },
+            {
+              "alt": "Layout del circuito stampato con un ESP32 al centro e morsetti su entrambi i lati",
+              "caption": "Circuito stampato"
+            }
+          ]
+        },
+        {
+          "title": "Guidarlo via WiFi",
+          "text": "Il robot riceve una velocità lineare e una angolare. L'ESP32 risolve la cinematica differenziale inversa per ottenere la velocità di ogni ruota, e un anello PID per motore, con retroazione da encoder, mantiene quella velocità.",
+          "images": [
+            {
+              "alt": "Il robot finito su un pavimento rosso, collegato al caricabatterie"
+            }
+          ]
+        },
+        {
+          "title": "Dove siamo arrivati",
+          "text": "In linea retta il robot si avvicinava alla velocità richiesta. In curva era ancora molto lontano, e la nostra relazione lo dice. Il passo successivo era la temporizzazione dei task sull'ESP32."
+        }
+      ]
     },
     "microQuadruped": {
       "title": "Micro robot quadrupede",
       "description": "Un robot economico con dodici servo che rende tangibile per gli studenti la cinematica dei robot che camminano.",
       "context": "Universidad Católica Boliviana, dal 2023 al 2024",
-      "role": "Meccanica, cinematica e stampa 3D, in un team di quattro studenti",
-      "problem": "I robot che camminano si insegnano di solito con libri e simulatori, perché quelli veri sono costosi.",
-      "work": [
-        "Abbiamo progettato la struttura in base al costo, con tre servo per zampa",
-        "Abbiamo ricavato la cinematica diretta e inversa in MATLAB e usato l'analisi delle forze per scegliere i servo",
-        "Abbiamo portato la cinematica in C su un ESP32, con controllo dei giunti via WiFi"
-      ],
-      "result": "Un prototipo funzionante che altri team di studenti possono costruire. Progetto, simulazioni e firmware sono pubblici."
+      "role": "Responsabile del team: calcoli, CAD, prototipi e prove. Con Bruno Ramiro Rejas, Andrés Ayala e Gonzalo Peralta.",
+      "coverAlt": "Il quadrupede visto dall'alto: corpo nero stampato in 3D, quattro zampe e una scheda verde con un ESP32 in mezzo a molti cavi",
+      "brief": "I robot che camminano si insegnano di solito con libri e simulatori, perché quelli veri sono costosi. Ne volevamo uno che uno studente potesse permettersi di costruire. Era prima degli strumenti di IA, quindi ogni equazione, ogni pezzo e ogni riga di codice richiedevano molto più tempo.",
+      "story": [
+        {
+          "title": "Partire dal motore che si trova",
+          "text": "Il servo MG90S è piccolo, economico e si trovava nei negozi locali, quindi abbiamo dimensionato il robot attorno a esso. Ogni zampa ha tre gradi di libertà, quindi dodici servo. La coppia di stallo fissa i limiti: tenere una zampa distesa richiede 0,16 kg cm, e il servo arriva a 2,2. Le quattro zampe insieme possono sollevare circa 2,4 kg.",
+          "images": [
+            {
+              "alt": "Disegni al tratto del robot dall'alto e di tre quarti, con il baricentro indicato"
+            }
+          ]
+        },
+        {
+          "title": "Dagli angoli al piede, e ritorno",
+          "text": "Un servo conosce solo il proprio angolo, ma quello che conta è dove si trova il piede. La cinematica diretta dà la posizione del piede a partire dai tre angoli. Quella inversa fa il contrario: si sceglie la posizione e si ottengono gli angoli. Il ginocchio è mosso da un leveraggio, così il suo motore può restare in alto, vicino al corpo.",
+          "images": [
+            {
+              "alt": "Disegni di una zampa da tre lati, con le lunghezze e gli angoli usati nel calcolo"
+            }
+          ]
+        },
+        {
+          "title": "Dove può arrivare un piede?",
+          "text": "Abbiamo simulato lo spazio di lavoro della zampa in MATLAB con 20 posizioni per giunto, cioè 8000 configurazioni. Ogni punto blu è un punto che il piede può raggiungere. Le linee rossa e rosa sono i segmenti della zampa.",
+          "images": [
+            {
+              "alt": "Tre grafici MATLAB con punti blu che mostrano lo spazio raggiungibile da un piede, da due lati e in 3D"
+            }
+          ]
+        },
+        {
+          "title": "E tutti e quattro?",
+          "text": "Poi abbiamo trasformato le equazioni di una zampa nel sistema di riferimento del corpo, con l'origine al centro del robot. Ora i quattro piedi condividono un unico sistema di coordinate.",
+          "images": [
+            {
+              "alt": "Grafico 3D di MATLAB con quattro nuvole di punti blu, una per lo spazio raggiungibile da ogni piede"
+            }
+          ]
+        },
+        {
+          "title": "Stampare, misurare, ristampare",
+          "text": "La zampa è cambiata da un giorno all'altro. Poi sono venute molte stampe di prova, finché i servo e i giunti si sono incastrati senza gioco e senza forzare.",
+          "images": [
+            {
+              "alt": "Modello CAD di una zampa con un unico segmento spesso e dritto",
+              "caption": "Prima zampa"
+            },
+            {
+              "alt": "Modello CAD di una zampa più sottile con un ginocchio",
+              "caption": "Un giorno dopo"
+            },
+            {
+              "alt": "Pezzi stampati neri e grigi sparsi su un tavolo bianco",
+              "caption": "Stampe di prova"
+            }
+          ]
+        },
+        {
+          "title": "Si muoveva, ma le zampe erano da migliorare",
+          "text": "Un ESP32 muove i giunti con comandi via WiFi. I giunti si muovevano, ma le zampe richiedevano ancora molto lavoro prima che il robot potesse camminare bene. Il progetto, le simulazioni e il codice sono pubblici, così un altro team può partire da lì."
+        }
+      ]
     },
     "smokeDetectorCamera": {
-      "title": "Telecamera Rilevatrice di Fumo",
-      "description": "Dispositivo IoT di rilevamento fumo che integra ESP32CAM, firmware in C su ESP-IDF e involucro progettato in SolidWorks per il monitoraggio remoto"
+      "title": "Telecamera con rilevatore di fumo",
+      "description": "Una telecamera che gira per sorvegliare una stanza e cerca persone che fumano.",
+      "context": "Universidad Católica Boliviana, 2023",
+      "role": "Responsabile del team, firmware e server. Con Bruno Ramiro Rejas, Andrés Ayala e Matías Adorno.",
+      "coverAlt": "Render CAD di una telecamera nera rotonda con la parte superiore trasparente e ingranaggi colorati all'interno",
+      "brief": "In Bolivia c'era una nuova legge: i luoghi pubblici chiusi devono essere liberi dal fumo di tabacco. Un normale rilevatore di fumo non distingue una sigaretta dal cibo bruciato. Volevamo una telecamera capace di vedere la differenza.",
+      "story": [
+        {
+          "title": "Una scatola, e una scatola migliore",
+          "text": "La prima versione era una scatola su due motori. La seconda ha avuto una ventola, delle griglie e un sensore di fumo. La terza un supporto a parete, un coperchio che si apre e una batteria per i blackout. Ognuna era migliore, ma era sempre una scatola.",
+          "images": [
+            {
+              "alt": "Modello CAD rosso di una telecamera rettangolare su una base rotonda",
+              "caption": "Mark 0"
+            },
+            {
+              "alt": "Modello CAD grigio e blu con griglie sul tetto",
+              "caption": "Mark I"
+            },
+            {
+              "alt": "Modello CAD verde con supporto a parete e la scritta Mark II",
+              "caption": "Mark II"
+            }
+          ]
+        },
+        {
+          "title": "Ricominciare da capo",
+          "text": "Così abbiamo smesso di migliorare la scatola. Abbiamo confrontato vari concetti con un vero metodo di progettazione e abbiamo cambiato tutto: la forma, il movimento e il raffreddamento.",
+          "images": [
+            {
+              "alt": "Schizzi a colori di quattro forme diverse di telecamera su sfondo viola"
+            }
+          ]
+        },
+        {
+          "title": "Due motori, due direzioni",
+          "text": "Due servo lavorano insieme attraverso un ingranaggio differenziale, così la telecamera può fare pan e tilt. L'albero è cavo: ci passano l'aria di raffreddamento, fino all'elettronica, e il cablaggio.",
+          "images": [
+            {
+              "alt": "Modello CAD degli ingranaggi colorati su una base grigia rotonda, da due lati",
+              "caption": "Gli ingranaggi"
+            },
+            {
+              "alt": "Sezione della telecamera con frecce gialle che indicano l'aria",
+              "caption": "Il percorso dell'aria"
+            }
+          ]
+        },
+        {
+          "title": "Prima, trovare le persone",
+          "text": "La ESP32-CAM invia le immagini via WiFi a un server, e il server rileva le persone con feature HOG e una SVM lineare. L'obiettivo era classificare se una di loro sta fumando, con sensori di gas MQ per confermarlo. Per questo abbiamo creato un nostro dataset: più di 2000 immagini riprese con il dispositivo stesso."
+        },
+        {
+          "title": "Dove siamo arrivati",
+          "text": "Sono servite cinque versioni. L'ultima, Mark IV, ha un braccio più semplice che si stampa senza supporti e una ventola in una posizione migliore, così l'elettronica riceve sempre aria fresca. Il codice e i file CAD di tutte e cinque sono pubblici."
+        }
+      ]
     },
     "propellerArm": {
-      "title": "Braccio Levitato a Eliche",
-      "description": "Sistema di levitazione a doppia elica con retroazione IMU e algoritmo di controllo validato in MATLAB; parti complesse realizzate con stampa 3D"
+      "title": "Braccio a eliche",
+      "description": "Un braccio a un solo asse sostenuto da eliche, costruito per capire il controllo d'assetto dei droni.",
+      "context": "Universidad Católica Boliviana, 2022",
+      "role": "In un team di tre, con Darwin Ovando e Bruno Ramiro Rejas",
+      "coverAlt": "Render CAD di un supporto rosso che regge un braccio con un'elica a ogni estremità",
+      "brief": "Volevamo capire i droni. Un drone ha quattro motori e cade se il controllo è sbagliato, quindi abbiamo iniziato con qualcosa di più semplice: un braccio, un asse e delle eliche che lo tengono su.",
+      "story": [
+        {
+          "title": "Due prototipi",
+          "text": "Il primo prototipo ci ha mostrato dove il progetto era difficile. Abbiamo riprogettato il centro, perché contenesse l'elettronica, e i supporti dei motori, perché i cavi passassero dentro il braccio.",
+          "images": [
+            {
+              "alt": "Supporto rosso con la prima versione del braccio su un banco da lavoro pieno di oggetti",
+              "caption": "Primo prototipo"
+            },
+            {
+              "alt": "Modelli CAD di un supporto motore grigio e di un blocco centrale rosso",
+              "caption": "Nuovi pezzi"
+            },
+            {
+              "alt": "Supporto in compensato con la seconda versione del braccio",
+              "caption": "Secondo prototipo"
+            }
+          ]
+        },
+        {
+          "title": "Prima ascoltare il braccio",
+          "text": "Il segnale d'angolo dell'IMU è rumoroso, quindi abbiamo applicato un filtro digitale. Poi abbiamo registrato la risposta al gradino del braccio ad anello aperto, ne abbiamo identificato un modello del secondo ordine in MATLAB e lo abbiamo semplificato al primo ordine per progettare i controllori."
+        },
+        {
+          "title": "Sei controllori, un braccio",
+          "text": "Su quel modello abbiamo progettato sei controllori, e in simulazione erano tutti stabili. Sul braccio reale il controllore dead beat, il più aggressivo, ha causato un'oscillazione persistente. Il braccio richiede un controllore meno aggressivo.",
+          "images": [
+            {
+              "alt": "Grafico dell'angolo del braccio che continua a oscillare attorno al riferimento",
+              "caption": "Controllore dead beat: oscillazione persistente."
+            },
+            {
+              "alt": "Grafico dell'angolo del braccio che segue un riferimento a gradini e si stabilizza",
+              "caption": "Controllore PID: si assesta."
+            }
+          ]
+        },
+        {
+          "title": "Dove siamo arrivati",
+          "text": "Il prototipo controllato funziona con una sola elica. Era questo lo scopo del progetto: vedere come si comportano insieme motori, sensori e controllo prima di costruire qualcosa che vola."
+        }
+      ]
     },
     "hotPlate": {
       "title": "Piastra calda per saldatura SMD",
-      "description": "Una piastra calda che segue una curva di temperatura per saldare o mantiene una temperatura fissa.",
-      "context": "Progetto da studente, 2024",
-      "role": "Modellazione, controllo ed elettronica",
-      "problem": "I piccoli componenti a montaggio superficiale richiedono una curva di temperatura precisa per essere saldati bene, e i forni di rifusione commerciali sono costosi per uno studente.",
-      "work": [
-        "Ho modellato in MATLAB come la piastra si scalda e si raffredda",
-        "Su quel modello ho progettato il controllore di temperatura",
-        "Ho portato il controllore su un Arduino"
-      ],
-      "result": "La piastra segue una curva di rifusione o mantiene una temperatura fissa."
+      "description": "Una piastra calda per saldatura SMD che segue un profilo di rifusione o mantiene una temperatura fissa.",
+      "context": "Universidad Católica Boliviana, 2022",
+      "role": "Modellazione, controllo ed elettronica, con Bruno Ramiro Rejas",
+      "coverAlt": "Piastra elettrica bianca con un piccolo display blu, pulsanti e una manopola sul davanti",
+      "brief": "Ho costruito questa piastra calda perché ne volevo una. Da studente hai sempre bisogno di attrezzatura da laboratorio, e deve costare poco. Il corso di elettronica di potenza è stato l'occasione per costruirla.",
+      "story": [
+        {
+          "title": "Un fornello e un relè",
+          "text": "Il riscaldatore è un comune fornello elettrico da circa 900 watt. Un relè a stato solido (SSR) lo commuta, e un Arduino comanda il relè. L'interfaccia utente è una manopola, due pulsanti e un display LCD. I componenti erano pochi, quindi li abbiamo saldati su una basetta millefori.",
+          "images": [
+            {
+              "alt": "Piccolo circuito su basetta millefori dentro l'involucro bianco",
+              "caption": "Primo circuito"
+            },
+            {
+              "alt": "Involucro aperto con il relè, una ventola e il circuito finale",
+              "caption": "Circuito finale"
+            }
+          ]
+        },
+        {
+          "title": "È la pasta saldante a fissare l'obiettivo",
+          "text": "La pasta saldante richiede un profilo di rifusione: preriscaldamento, mantenimento a circa 150 °C, rifusione con un picco di circa 240 °C e raffreddamento. Il produttore specifica il profilo, che è il riferimento del controllore."
+        },
+        {
+          "title": "Il calore si comporta bene",
+          "text": "Per prima cosa abbiamo registrato la risposta al gradino della piastra ad anello aperto. Ha un tempo morto di circa mezzo minuto, poi la temperatura sale lentamente e senza oscillare. Un modello del primo ordine con tempo morto la descrive bene, e con quello abbiamo tarato il controllore PID con il metodo di Dahlin."
+        },
+        {
+          "title": "Mezz'ora tra una prova e l'altra",
+          "text": "Il sensore interno segnava meno della temperatura superficiale, quindi le abbiamo misurate entrambe e lo abbiamo calibrato. Le prime prove ad anello chiuso avevano una sovraelongazione rispetto al profilo. Dopo ognuna bisognava aspettare mezz'ora prima di poter toccare la piastra. Nell'ultima prova la piastra segue il profilo, con un errore di inseguimento di oltre 30 °C sulla rampa più ripida.",
+          "images": [
+            {
+              "alt": "Due grafici: la temperatura della piastra segue la curva di riferimento tratteggiata, e l'errore supera i 30 gradi nel tratto più ripido",
+              "caption": "Sopra: il riferimento in rosso e la temperatura della piastra in nero, in °C. Sotto: l'errore di inseguimento."
+            }
+          ]
+        },
+        {
+          "title": "Che cosa cambierei",
+          "text": "Non c'è raffreddamento attivo, quindi la piastra non può seguire la rampa di raffreddamento del profilo. La prossima versione richiede un vero PCB, pulsanti più grandi e una base più alta per dissipare meglio il calore."
+        }
+      ]
     },
     "canCrusher": {
-      "title": "Sistema Schiaccialattine",
-      "description": "Schiaccialattine automatico con circuiti di controllo elettropneumatici progettati in Fluidsim e meccanismo modellato in SolidWorks"
+      "title": "Schiaccialattine",
+      "description": "Uno schiaccialattine automatico con motore, pulegge e pneumatica. Abbiamo costruito il prototipo in metallo e legno, con pulegge lavorate da un'officina locale, e aggiunto una griglia di sicurezza attorno alle parti in movimento."
     },
     "batteryTrolley": {
-      "title": "Carrello Portabatterie Portatile",
-      "description": "Carrello testato sul campo, sotto i 20 kg, che trasporta 200-250 kg di batterie, con analisi delle sollecitazioni in SolidWorks, costruito per l'ulteriore sviluppo da parte di Swiss Contact"
+      "title": "Carrello portabatterie",
+      "description": "Un carrello sotto i 20 kg che trasporta da 200 a 250 kg di batterie usate, così nessuno deve portarle sulla schiena.",
+      "context": "Progetto studentesco per Swisscontact, Bolivia",
+      "role": "Progettazione meccanica",
+      "coverAlt": "Carrello marrone in acciaio con ruote blu sull'erba secca, carico di batterie per auto",
+      "brief": "Sulle Ande, molte cholitas, donne indigene in abito tradizionale, percorrono a piedi lunghe distanze per raccogliere vecchie batterie al piombo. Le portano sulla schiena fino ai centri che le comprano o le scambiano. Swisscontact è venuta da noi con questo progetto: costruire qualcosa che porti il peso al posto loro.",
+      "story": [
+        {
+          "title": "Perché le batterie contano",
+          "text": "In Bolivia si buttano circa 900.000 batterie all'anno. Una batteria abbandonata può rilasciare piombo e acido nel suolo e nell'acqua. Chi le raccoglie fa un lavoro importante, ed è un lavoro pesante."
+        },
+        {
+          "title": "Leggero, ma robusto",
+          "text": "Il carrello doveva pesare meno di 20 kg e portare da 200 a 250 kg. L'ho progettato in SolidWorks e ho fatto l'analisi delle tensioni del telaio. Poi ho scelto il materiale in base a quattro criteri: resistenza, costo, tempi di consegna e disponibilità locale.",
+          "images": [
+            {
+              "alt": "Modello CAD del carrello, vuoto, piegato e carico di blocchi gialli che rappresentano le batterie"
+            }
+          ]
+        },
+        {
+          "title": "Fuori dall'officina",
+          "text": "Abbiamo saldato il telaio, lo abbiamo caricato con batterie vere e lo abbiamo provato sul campo. Lungo il percorso il prototipo è stato rivisto e modificato. Poi Swisscontact lo ha preso in carico per svilupparlo ulteriormente.",
+          "images": [
+            {
+              "alt": "Carrello carico di batterie, spinto sull'erba secca",
+              "caption": "Carico"
+            },
+            {
+              "alt": "Il telaio del carrello con due batterie, visto di lato",
+              "caption": "Il telaio"
+            }
+          ]
+        }
+      ]
     },
     "temperatureAlarm": {
-      "title": "Allarme di Temperatura Analogico",
-      "description": "Circuito di allarme con cicalino analogico simulato in Proteus, validato su breadboard e realizzato su una PCB fresata a CNC"
+      "title": "Allarme di temperatura analogico",
+      "description": "Un cicalino che suona a una temperatura impostata, solo con componenti analogici e senza microcontrollore. Prima simulato, poi provato su breadboard, infine realizzato su circuito stampato."
     },
     "covidApp": {
-      "title": "App Dati Coronavirus",
-      "description": "App con interfaccia grafica per interrogare, visualizzare e confrontare i dati COVID-19 tra paesi usando API pubbliche e librerie dati standard di Python"
+      "title": "App con i dati sul coronavirus",
+      "description": "Il mio progetto del primo semestre, nel 2020: cercare un paese, confrontarlo con un altro o vedere la mappa del mondo. Leggeva i numeri da siti web pubblici, e si è rotta quando uno di questi ha cambiato la sua tabella."
     },
     "metaTitle": "Progetti",
     "metaDescription": "Portfolio ingegneristico di Leonardo Acha Boiano - robotica, sistemi embedded, progettazione PCB e ingegneria meccanica",
@@ -304,58 +577,268 @@
     "description": "Robot, elettronica e meccanismi che ho costruito al lavoro, agli hackathon e all'università",
     "talos": {
       "title": "TALOS, un robot che si arrampica sui muri",
-      "description": "Si muove in ogni direzione, si apre tra due muri e si arrampica. Vincitore dell'ERH Physical AI Hackathon 2026.",
+      "description": "Si muove in ogni direzione, piega il corpo tra due muri e si arrampica. Vincitore dell'ERH Physical AI Hackathon 2026.",
       "context": "ERH Physical AI Hackathon, Zurigo, ottobre 2026",
-      "role": "Software ed elettronica, in due, in un team di quattro",
-      "problem": "La maggior parte dei robot con ruote si ferma al primo muro. Ne volevamo uno che si muovesse sul pavimento e poi si arrampicasse, in 30 ore e con servo economici.",
-      "work": [
-        "Quattro ruote mecanum permettono di muoversi di lato e girare sul posto",
-        "Una cerniera a ingranaggi apre il corpo finché le ruote premono contro due muri, e il robot si arrampica tra di essi",
-        "Il robot passa per modalità chiare: libero, allineamento, bloccaggio e salita",
-        "Usa ROS2 su un Raspberry Pi 5 e si guida da un telefono con telecamera in diretta"
-      ],
-      "result": "Vincitore assoluto e del track co:prod."
+      "role": "Software ed elettronica, insieme ad Anna Polova. Aarrav Anil e Heorhii Zolotarevskyi si sono occupati del CAD e della stampa 3D.",
+      "coverAlt": "TALOS sospeso tra due pareti di legno, sostenuto dalle sue ruote gialle",
+      "brief": "Un robot con ruote si ferma al primo muro. Ne volevamo uno che arrivasse fino al muro e poi si arrampicasse, e avevamo 30 ore. La prima notte avevamo molte parti che funzionavano e nessun robot.",
+      "story": [
+        {
+          "title": "Una sola cerniera per arrampicarsi",
+          "text": "Il corpo è una V rovesciata con una cerniera a ingranaggi in cima. Sul pavimento, la cerniera regola la larghezza d'appoggio del robot. Tra due muri si apre finché le ruote premono contro entrambi i lati, e le stesse quattro ruote lo portano su. Cerniera e ruote devono muoversi insieme: se le ruote non girano mentre la cerniera si apre, strisciano.",
+          "images": [
+            {
+              "alt": "Render CAD di TALOS: due gambe con ruote gialle, unite da una cerniera a ingranaggi che porta un Raspberry Pi"
+            }
+          ]
+        },
+        {
+          "title": "Molte parti, nessuna direzione",
+          "text": "All'inizio ognuno di noi costruiva qualcosa. Molte parti funzionavano, ma niente era integrato e non avevamo una direzione chiara. Durante la notte ci siamo riuniti e abbiamo fatto un unico piano per tutto il robot. Lo abbiamo scritto come issue su GitHub, 36 in circa un'ora, assegnandole man mano. Poi abbiamo ripreso a lavorare in parallelo, questa volta sullo stesso robot.",
+          "images": [
+            {
+              "alt": "Due gambe del robot con ruote mecanum su una scrivania piena di cavi, la prima notte"
+            }
+          ]
+        },
+        {
+          "title": "Guida, allineamento, bloccaggio, salita",
+          "text": "Per arrampicarsi, il robot deve stare dritto tra i muri. Le ruote mecanum lo rendono omnidirezionale, così si allinea senza fare manovre avanti e indietro. Poi una macchina a stati lo guida nella sequenza, uno stato alla volta, e lo teleoperiamo da un telefono con telecamera in diretta. I due muri erano il nostro allestimento per la demo, costruito sul posto.",
+          "images": [
+            {
+              "alt": "TALOS incastrato tra due muri durante una prova di salita, con una mano pronta a prenderlo"
+            }
+          ]
+        },
+        {
+          "title": "Si è arrampicato, ma non si correggeva da solo",
+          "text": "Quando tutto era integrato, non restava più tempo per tarare il controllo. Il robot avrebbe dovuto chiudere l'anello sul proprio assetto e restare in piano durante la salita, e non ci siamo riusciti. Quella che abbiamo mostrato era una demo ad anello aperto: segue i comandi, ma non corregge la propria inclinazione. Era un proof of concept, e ha vinto l'hackathon e la categoria co:prod. Il codice e i file CAD sono pubblici.",
+          "images": [
+            {
+              "alt": "Il team di quattro attorno a TALOS: Leonardo, Aarrav, Heorhii e Anna"
+            }
+          ]
+        }
+      ]
     },
     "sortingCell": {
       "title": "Cella di smistamento con braccio robotico",
-      "description": "Un piccolo braccio prende mattoncini Lego, un modello con telecamera trova quelli difettosi e il braccio li smista. Tutto funziona su un solo laptop.",
+      "description": "Un braccio robotico prende mattoncini Lego con una policy di imitation learning, un modello di rilevamento delle anomalie trova quelli difettosi e il braccio li smista. Tutto funziona su un solo laptop.",
       "context": "Intel Physical AI Challenge, Zurigo, dicembre 2026",
       "role": "Software, in un team di quattro",
-      "problem": "Prendere, ispezionare e smistare pezzi con modelli addestrati, su un solo laptop e senza server remoto.",
-      "work": [
-        "Un braccio SO-101 prende i mattoncini con un modello addestrato sulle nostre registrazioni",
-        "Un modello di rilevamento delle anomalie sulla telecamera di ispezione distingue i mattoncini perfetti da quelli difettosi",
-        "OpenVINO divide il lavoro tra processore, unità grafica e unità di IA del laptop",
-        "Lungo il percorso abbiamo corretto due problemi in Physical AI Studio"
-      ],
-      "result": "Costruita in tre giorni. Il codice e la documentazione sono pubblici."
+      "coverAlt": "Un braccio robotico bianco tiene un mattoncino Lego rosa accanto a un vassoio rosso e uno verde",
+      "brief": "Prendere un mattoncino Lego, guardarlo e metterlo nel vassoio giusto. Per una persona è facile. Avevamo tre giorni per insegnarlo a un braccio robotico, con tutto su un solo laptop.",
+      "story": [
+        {
+          "title": "Prima l'appreso, poi il calcolato",
+          "text": "Il braccio prende i mattoncini con una policy di imitation learning, addestrata con 141 dimostrazioni registrate durante il fine settimana. Una policy appresa si adatta bene, ma fallisce anche in modi che nessuno aveva previsto. Per questo le abbiamo affiancato un metodo classico, che calcola la posa di presa dalla posizione rilevata del mattoncino. Quando la policy sbaglia o si blocca, subentra il metodo classico. Dopo tre fallimenti, il classico va per primo.",
+          "images": [
+            {
+              "alt": "Il braccio tiene un mattoncino verde sopra un quadrato nero sul tavolo",
+              "caption": "Ispezione"
+            },
+            {
+              "alt": "Il braccio mette il mattoncino verde nel vassoio rosso",
+              "caption": "Smistamento"
+            }
+          ]
+        },
+        {
+          "title": "Un braccio che trema",
+          "text": "La nostra prima policy, uno SmolVLA con fine-tuning, genera ogni movimento a partire da rumore casuale, e parte di quel rumore restava nell'azione, così il braccio tremava. Abbiamo aggiunto un parametro che scala il rumore iniziale. Alla fine siamo passati a una policy più piccola, ACT, la cui inferenza sul laptop era anche 19 volte più veloce."
+        },
+        {
+          "title": "Guardare solo il mattoncino",
+          "text": "Il modello di rilevamento delle anomalie impara solo da mattoncini buoni e segnala tutto ciò che se ne discosta. Sulla stazione reale lo sfondo lo confondeva. Così abbiamo segmentato il mattoncino e mascherato lo sfondo in ogni immagine. L'AUROC, dove 0,5 è tirare a indovinare e 1 è perfetto, è passato da 0,70 a 0,84.",
+          "images": [
+            {
+              "alt": "Vista della telecamera di ispezione: il braccio tiene un mattoncino rosa",
+              "caption": "Quello che vede la telecamera di ispezione."
+            },
+            {
+              "alt": "Vista della telecamera di ispezione: il braccio tiene un mattoncino viola, con un riquadro rosso attorno al mattoncino",
+              "caption": "La telecamera di ispezione segnala un mattoncino."
+            }
+          ]
+        },
+        {
+          "title": "Dove siamo arrivati",
+          "text": "Sulle nostre registrazioni il rilevatore aveva un tasso di falsi positivi di circa il 3%, ma un recall di solo un terzo circa: gli altri mattoncini difettosi gli sfuggivano. Il tempo era troppo poco per esperimenti veri, quindi non abbiamo mai misurato l'accuratezza end-to-end della cella. Sarebbe il passo successivo. Non abbiamo vinto. Il codice e la documentazione sono pubblici."
+        }
+      ]
+    },
+    "crepeFlow": {
+      "title": "CrêpeFlow, visione per un robot che fa crêpe",
+      "description": "Un piccolo modello di segmentazione che dice a un robot per crêpe come si è stesa la pastella, dove si trova la crêpe e com'è piegata.",
+      "context": "BaselHack, Basilea, novembre 2026",
+      "role": "Software, in un team di quattro",
+      "coverAlt": "Vista della telecamera di un robot per crêpe: la pastella è colata a spirale sulla piastra calda e ha lasciato dei buchi, con la crêpe evidenziata in verde",
+      "brief": "Con questa crêpe qualcosa è andato storto: la pastella è colata a spirale e ha lasciato dei buchi. Una persona lo vede subito. Un robot per crêpe deve capirlo da una sola immagine della telecamera, in meno di 0,3 secondi, su un Raspberry Pi 5. Era la sfida che Maus Robotics ha portato a BaselHack, e avevamo un fine settimana.",
+      "story": [
+        {
+          "title": "Un modello piccolo con un insegnante grande",
+          "text": "Per prima cosa il robot ha bisogno di una maschera di segmentazione della crêpe. SAM 3, un grande modello fondazionale, segmenta molto bene una crêpe, ma impiega circa un secondo per immagine su una GPU. Così abbiamo usato la distillazione della conoscenza: SAM 3 ha etichettato 957 immagini, e con quelle abbiamo addestrato un modello molto più piccolo. Quello piccolo impiega circa 6 millisecondi su una CPU desktop, e su esecuzioni nuove raggiunge un IoU (sovrapposizione) di circa 0,97 rispetto a SAM 3."
+        },
+        {
+          "title": "Guardare dall'alto, anche se la telecamera non può",
+          "text": "La telecamera vede la piastra di sbieco, quindi la distorsione prospettica fa sembrare ovale una crêpe rotonda. Rettifichiamo ogni immagine con un'omografia in una vista dall'alto della piastra. Da lì il centro, l'orientamento e la linea di piega sono geometria piana.",
+          "images": [
+            {
+              "alt": "Vista della telecamera di una crêpe su una piastra rotonda, ripresa in obliquo, con la crêpe evidenziata in verde",
+              "caption": "L'immagine della telecamera. La maschera di segmentazione è in verde."
+            },
+            {
+              "alt": "La stessa crêpe vista dall'alto, con un cerchio attorno alla piastra e un punto al centro della crêpe",
+              "caption": "La stessa immagine, rettificata in vista dall'alto, con il centro indicato."
+            }
+          ]
+        },
+        {
+          "title": "Confrontare ogni crêpe con sé stessa",
+          "text": "Per distinguere una crêpe distesa da una piegata, il modo ovvio è misurare quanta piastra copre. Non ha retto: una crêpe distesa copriva tra il 48% e l'83% della piastra, a seconda del robot. Così confrontiamo ogni crêpe con la dimensione che aveva da distesa. Piegata a metà ne copre circa il 39%, e in quattro circa il 21%, su ogni robot. Questa regola coincideva con i controlli del robot stesso nel 99,5% di 991 casi, contro l'88,5% del nostro metodo precedente. Abbiamo fissato i limiti sulle stesse immagini, quindi il valore reale è probabilmente un po' più basso.",
+          "images": [
+            {
+              "alt": "Crêpe distesa vista dall'alto, evidenziata in verde, con il suo centro",
+              "caption": "Distesa"
+            },
+            {
+              "alt": "Crêpe piegata a metà, con la linea di piega in giallo e una freccia per la direzione",
+              "caption": "Piegata a metà"
+            },
+            {
+              "alt": "Crêpe piegata in quattro, con il vertice e la direzione indicati",
+              "caption": "Piegata in quattro"
+            }
+          ]
+        },
+        {
+          "title": "Quello che i dati non potevano dirci",
+          "text": "All'inizio una cattiva stesura sembrava correlata a una cattiva piega. Confrontando solo esecuzioni dello stesso robot, la correlazione è quasi scomparsa: il robot era un fattore confondente. C'era anche un problema più semplice: di 148 esecuzioni fallite, 117 non avevano dati di verifica, quindi la loro causa radice non si può ricostruire. Il passo successivo giusto è un esperimento, non un altro modello."
+        },
+        {
+          "title": "19 esecuzioni invece di 729",
+          "text": "Nelle esecuzioni precedenti più fattori erano stati cambiati insieme, quindi i loro effetti sono confusi. Abbiamo usato il design of experiments (DoE) per pianificare esecuzioni che li separino. Un piano fattoriale completo con sei fattori a tre livelli richiede 729 esecuzioni. Un definitive screening design ne richiede 19: 16 in cui gli effetti principali sono indipendenti tra loro, e tre punti centrali, che stimano l'errore sperimentale. L'ordine è randomizzato, così un nuovo lotto di pastella non sembra un effetto.",
+          "experiment": {
+            "caption": "Le 19 esecuzioni pianificate e le loro impostazioni",
+            "run": "N.",
+            "settings": {
+              "fanPower": "Potenza ventola",
+              "fanTail": "Coda ventola esterna",
+              "flowRate": "Portata interna",
+              "fanInset": "Rientro ventola",
+              "plateCentre": "Centro piastra (y)",
+              "scraperHeight": "Altezza iniziale raschietto"
+            },
+            "low": "Basso",
+            "middle": "Medio",
+            "high": "Alto",
+            "note": "L'esperimento è pronto, ma non è ancora stato eseguito. Le ultime due impostazioni riguardano la macchina stessa, quindi Maus deve prima confermarle. È uno screening: mostra quali impostazioni contano, e poi qualche altra esecuzione deve confermarlo."
+          }
+        },
+        {
+          "title": "Dove siamo arrivati",
+          "text": "L'intera analisi richiede circa 0,15 secondi per immagine su un Raspberry Pi 5, la metà del limite. Non c'è ancora un punteggio unico per la qualità della stesura. Non abbiamo vinto, ma il codice è pubblico e lo abbiamo consegnato a Maus."
+        }
+      ]
+    },
+    "cryoWriterOne": {
+      "title": "cryoWriter One",
+      "description": "Un robot per la preparazione di campioni crio-EM: scrive nanolitri di proteina su una griglia EM e la vetrifica. Sviluppo il suo software e la sua architettura di controllo, e lo porto dal prototipo alla produzione.",
+      "context": "cryoWrite, Basilea, dal 2025, in corso",
+      "role": "Ingegnere robotico: sviluppatore principale del software, architettura di controllo e integrazione elettrica",
+      "coverAlt": "Una macchina alta sotto un telo scuro; si intravede il nome cryoWriter One",
+      "brief": "La criomicroscopia elettronica (crio-EM) risolve la struttura di una proteina, ma solo se il campione è ben vetrificato. Il cryoWriter aspira pochi nanolitri con un capillare di vetro, li scrive su una griglia EM di 3 mm e la congela per immersione entro 200 millisecondi. La prima versione, il cryoWriter AP (prototipo accademico), lo fa già in laboratori di ricerca. Il cryoWriter One lo porta dal prototipo alla produzione ed esce nel 2027.",
+      "story": [
+        {
+          "title": "Il difficile è il campione",
+          "text": "Il metodo standard è il blotting: si mette una goccia sulla griglia e la carta da filtro ne rimuove la maggior parte. Il cryoWriter dispensa solo il volume che serve alla griglia. Per questo la punta del capillare deve restare a circa 3 micrometri dalla griglia, con temperatura, umidità, portata di dispensazione e tempo fino all'immersione sotto controllo. Insieme determinano lo spessore del ghiaccio e, con esso, la qualità dei dati.",
+          "images": [
+            {
+              "alt": "Primo piano di un capillare sottile sopra una griglia, tenuta da una pinzetta su un piccolo blocco di metallo",
+              "caption": "Il capillare sopra la griglia EM, che la pinzetta tiene sul piano raffreddato. Foto: cryoWrite."
+            },
+            {
+              "alt": "Vista al microscopio della punta di vetro del capillare appena sopra una griglia rotonda e sottile",
+              "caption": "La punta e la griglia, larga 3 mm. Immagine: KV et al., Nature Communications 2026, CC BY 4.0, ritagliata."
+            }
+          ]
+        },
+        {
+          "title": "Dal prototipo al prodotto",
+          "text": "L'AP ha dimostrato il metodo, e i risultati sono pubblicati su Nature Communications. Un prodotto deve anche essere sicuro, manutenibile e riproducibile, e deve funzionare senza le persone che lo hanno costruito. Sono lo sviluppatore principale del suo software ROS2: controllo del movimento, driver delle telecamere, esecuzione dei protocolli e interfaccia operatore in PyQt. Un esempio è la gestione dello stallo. Quando un asse va in stallo, l'esecuzione passa in sospensione per guasto e l'operatore viene avvisato. Riprende solo con l'interblocco della porta chiuso e un livello di sicurezza che consente il movimento. L'immersione è esclusa da qualsiasi nuovo tentativo.",
+          "images": [
+            {
+              "alt": "Uno schermo con due immagini delle telecamere, un joystick e l'interno illuminato di un cryoWriter AP dietro porte di vetro",
+              "caption": "Postazione operatore di un cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Tempo reale sul PLC, processo su ROS2",
+          "text": "Per il cryoWriter One progetto l'architettura di controllo. Un controllore CODESYS esegue la parte deterministica e muove gli assi su EtherCAT. ROS2 esegue il livello di processo al di sopra: esecuzione dei protocolli, visione artificiale e interfaccia operatore. Questa separazione mantiene il movimento in tempo reale indipendente dal software di processo. Io definisco l'interfaccia tra i due livelli e la provo su hardware reale."
+        },
+        {
+          "title": "Una specifica per tutte le discipline",
+          "text": "La macchina combina meccanica, elettronica, microfluidica, ottica e biologia, e ci lavorano diversi team. Scrivo la specifica funzionale: ogni funzione della macchina, con il suo attuatore o sensore, i suoi segnali di I/O e la sua interfaccia di controllo. Lo schema elettrico, il programma del PLC e il software si basano su di essa. Prima che un componente nuovo ne sostituisca uno collaudato, confronto le prestazioni di entrambi sul banco di prova.",
+          "images": [
+            {
+              "alt": "L'interno aperto di un cryoWriter AP visto dall'alto, con motori, una telecamera, schede elettroniche, tubi e una scatola per griglie",
+              "caption": "Dentro un cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Nei laboratori",
+          "text": "I cryoWriter AP lavorano già in laboratori di ricerca. Mi occupo della messa in servizio e della manutenzione sul posto, e dell'analisi della causa radice quando un'esecuzione fallisce. Ho anche costruito la pipeline CI/CD che compila, testa e pacchettizza ogni release, e la distribuisco sulle macchine.",
+          "images": [
+            {
+              "alt": "Leonardo in abito grigio accanto a un cryoWriter AP chiuso con porte di vetro scuro",
+              "caption": "Con un cryoWriter AP, agosto 2025."
+            }
+          ]
+        },
+        {
+          "title": "Ancora sotto il telo",
+          "text": "Il cryoWriter One è un lavoro in corso ed esce nel 2027. Il prossimo grande passo è l'integrazione di sistema: tutti i moduli in una sola macchina. Fino al lancio, l'immagine in alto, dall'annuncio di cryoWrite, è tutto ciò che posso mostrare."
+        }
+      ]
     },
     "chipTestBoard": {
       "title": "Scheda di prova per chip fotonici",
-      "description": "Una scheda elettronica che rende ripetibili i test di scarica elettrostatica su contatti distanti solo 20 micrometri.",
+      "description": "Un PCB che rende ripetibili i test di scarica elettrostatica (ESD) su pad di contatto distanti solo 20 micrometri.",
       "context": "Lumiphase, dal 2024 al 2025",
       "role": "Progettazione della scheda",
-      "problem": "I chip fotonici dovevano essere testati contro le scariche elettrostatiche. I contatti distavano 20 micrometri, e la punta della pistola di prova era larga 4 millimetri.",
-      "work": [
-        "Ho progettato una scheda che porta i contatti minuscoli a una dimensione che la punta può raggiungere",
-        "Ho usato fori ciechi che guidano la punta sempre nello stesso punto"
-      ],
-      "result": "Contatto stabile e ripetibile. La scheda è entrata a far parte dei test standard."
+      "coverAlt": "Una mano guantata indica con delle pinzette un circuito stampato verde con sopra piccoli chip",
+      "brief": "I chip fotonici dovevano superare i test di scarica elettrostatica (ESD) prima del packaging. I loro pad di contatto distavano 20 micrometri. La punta della pistola ESD era larga 4 millimetri, 200 volte di più.",
+      "story": [
+        {
+          "title": "Portare i contatti alla punta",
+          "text": "Non si può scaricare su un singolo pad con una punta che li copre tutti. Così ho progettato un PCB di fan-out che porta i pad a passo fine su punti di test raggiungibili dalla punta, e che si adatta all'attrezzatura di prova che avevamo già."
+        },
+        {
+          "title": "Ogni volta nello stesso punto",
+          "text": "Un test è utile solo se è ripetibile. La scheda ha fori ciechi che posizionano la punta ogni volta nello stesso punto. Ho lavorato a stretto contatto con il produttore del PCB per realizzarli bene."
+        },
+        {
+          "title": "Il risultato",
+          "text": "Il contatto è stabile e ripetibile, e la scheda è entrata a far parte dei test standard."
+        }
+      ]
     },
     "labels": {
-      "main": "Progetti principali",
-      "more": "Progetti da studente",
+      "hackathon": "Hackathon",
+      "professional": "Industria",
+      "student": "Università",
       "filter": "Filtra i progetti",
-      "problem": "Problema",
-      "work": "Cosa abbiamo fatto",
-      "workOwn": "Cosa ho fatto",
-      "result": "Risultato",
-      "role": "La mia parte",
+      "role": "Ruolo",
       "technologies": "Tecnologie",
       "links": "Link",
       "code": "Codice sorgente",
       "post": "Post sulla vittoria",
-      "back": "Tutti i progetti"
+      "back": "Tutti i progetti",
+      "brochure": "Swisscontact sulle batterie usate (in spagnolo)",
+      "company": "Sito web di cryoWrite",
+      "paper": "Articolo su Nature Communications"
     },
     "groups": {
       "all": "Tutti",
@@ -384,7 +867,7 @@
         "bullets": [
           "Sviluppo del software di controllo **ROS2** di una macchina da laboratorio automatizzata, dal movimento e dalle telecamere all'interfaccia operatore **PyQt**",
           "Progettazione dell'architettura di controllo della macchina: **PLC** in tempo reale e I/O **EtherCAT** integrati con il software di processo **ROS2**",
-          "Pipeline di release su **GitHub Actions** e aggiornamento offline",
+          "Pipeline **CI/CD** su **GitHub Actions** che compila, testa e pacchettizza ogni release per la distribuzione",
           "Installazione, assistenza e riparazione in loco nei laboratori clienti"
         ],
         "note": "GitHub di lavoro: github.com/leonardoAB-cw"

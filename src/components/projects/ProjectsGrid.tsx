@@ -11,6 +11,7 @@ import {
   type Project,
   type ProjectGroup,
   projectGroups,
+  projectSettings,
   studentProjects,
 } from "@/data/projects";
 import {
@@ -29,11 +30,10 @@ export function ProjectsGrid(): ReactElement {
   const [active, setActive] = useState<Filter>("all");
   const matches = (project: Project): boolean =>
     active === "all" || project.groups.includes(active);
-  const main = mainProjects.filter(matches);
   const student = studentProjects.filter(matches);
 
   return (
-    <div className="flex flex-col gap-12">
+    <div className="flex flex-col gap-16">
       <fieldset className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <legend className="sr-only">{t("labels.filter")}</legend>
         {filters.map((filter) => (
@@ -54,33 +54,42 @@ export function ProjectsGrid(): ReactElement {
         ))}
       </fieldset>
 
-      <div className="flex flex-col gap-6">
-        <Heading as="h2" size="md">
-          {t("labels.main")}
-        </Heading>
-        <ProjectList projects={main} />
-      </div>
-
-      {student.length > 0 ? (
-        <div className="flex flex-col gap-6">
-          <Heading as="h2" size="md">
-            {t("labels.more")}
-          </Heading>
-          <m.ul
-            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-            initial="hidden"
-            whileInView="show"
-            viewport={viewport}
-            variants={staggerContainer}
-          >
-            {student.map((project) => (
-              <m.li key={project.id} variants={fadeSlideUpCard}>
-                <StudentProjectCard project={project} />
-              </m.li>
-            ))}
-          </m.ul>
-        </div>
-      ) : null}
+      {projectSettings.map((setting) => {
+        const main = mainProjects.filter(
+          (project) => project.setting === setting && matches(project),
+        );
+        const cards = setting === "student" ? student : [];
+        if (main.length + cards.length === 0) return null;
+        return (
+          <section key={setting} className="flex flex-col gap-6">
+            <Heading as="h2" size="md">
+              {t(`labels.${setting}`)}
+            </Heading>
+            {main.length > 0 ? (
+              <ProjectList projects={main} hasLead={setting === "hackathon"} />
+            ) : null}
+            {cards.length > 0 ? (
+              <m.ul
+                className="mt-6 flex flex-wrap gap-4"
+                initial="hidden"
+                whileInView="show"
+                viewport={viewport}
+                variants={staggerContainer}
+              >
+                {cards.map((project) => (
+                  <m.li
+                    key={project.id}
+                    className="grow basis-72"
+                    variants={fadeSlideUpCard}
+                  >
+                    <StudentProjectCard project={project} />
+                  </m.li>
+                ))}
+              </m.ul>
+            ) : null}
+          </section>
+        );
+      })}
     </div>
   );
 }

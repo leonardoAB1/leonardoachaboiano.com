@@ -244,58 +244,331 @@
   },
   "Projects": {
     "differentialDriveRobot": {
-      "title": "Robot à traction différentielle",
-      "description": "Robot mobile avec PCB sur mesure, pièces DFMA imprimées en 3D et contrôle moteur en boucle fermée atteignant une marge d'erreur de 5 %"
+      "title": "Robot à deux roues",
+      "description": "Un robot à entraînement différentiel avec son propre circuit imprimé et des pièces imprimées en 3D, piloté par WiFi.",
+      "context": "Universidad Católica Boliviana, 2023",
+      "role": "Dans une équipe de quatre, avec Gonzalo Peralta, Bruno Ramiro Rejas et Andrés Ayala",
+      "coverAlt": "Petit robot à deux roues avec une base blanche et un circuit imprimé orange portant un ESP32",
+      "brief": "Sur le banc d'essai, la commande des moteurs fonctionnait. Puis nous avons construit le robot autour, et elle ne fonctionnait plus bien.",
+      "story": [
+        {
+          "title": "Mêmes moteurs, autre robot",
+          "text": "Les moteurs n'avaient rien, mais le système à commander avait changé. Un seul driver alimentait désormais deux moteurs, l'alimentation était une batterie et les roues portaient le poids du robot. Les gains du PID venaient d'une identification du système sur le banc, sans cette charge. Nous les avons donc réglés à nouveau, sur le robot lui-même.",
+          "images": [
+            {
+              "alt": "Courbes des deux moteurs, qui ne suivent pas la ligne de consigne rouge",
+              "caption": "Avant : la vitesse de la roue manque la consigne, en rouge."
+            },
+            {
+              "alt": "Courbes des deux moteurs, qui suivent de plus près la ligne de consigne rouge",
+              "caption": "Après : elle suit la consigne beaucoup mieux."
+            }
+          ]
+        },
+        {
+          "title": "Fabriquer ce qui ne s'achète pas",
+          "text": "Aucune roue du commerce n'allait sur l'arbre de nos moteurs, nous avons donc conçu la nôtre. Les supports de moteur sont à ajustement serré : faciles à monter, mais sans jeu. Un circuit imprimé a remplacé le câblage volant.",
+          "images": [
+            {
+              "alt": "Modèle CAO d'une roue avec un trou à la forme de l'axe du moteur",
+              "caption": "Roue"
+            },
+            {
+              "alt": "Modèle CAO d'un support de moteur avec de petites nervures à l'intérieur",
+              "caption": "Support de moteur"
+            },
+            {
+              "alt": "Tracé du circuit imprimé avec un ESP32 au milieu et des borniers des deux côtés",
+              "caption": "Circuit imprimé"
+            }
+          ]
+        },
+        {
+          "title": "Le piloter par WiFi",
+          "text": "Le robot reçoit une vitesse linéaire et une vitesse angulaire. L'ESP32 résout la cinématique différentielle inverse pour obtenir la vitesse de chaque roue, et une boucle PID par moteur, avec retour d'encodeur, maintient cette vitesse.",
+          "images": [
+            {
+              "alt": "Le robot terminé sur un sol rouge, branché à son chargeur de batterie"
+            }
+          ]
+        },
+        {
+          "title": "Où nous en sommes restés",
+          "text": "En ligne droite, le robot s'approchait de la vitesse demandée. En rotation, il en était encore loin, et notre rapport le dit. La prochaine étape sur la liste était la cadence des tâches sur l'ESP32."
+        }
+      ]
     },
     "microQuadruped": {
       "title": "Micro robot quadrupède",
       "description": "Un robot bon marché à douze servos qui rend la cinématique des robots marcheurs concrète pour les étudiants.",
       "context": "Universidad Católica Boliviana, de 2023 à 2024",
-      "role": "Mécanique, cinématique et impression 3D, dans une équipe de quatre étudiants",
-      "problem": "Les robots marcheurs s'enseignent souvent avec des livres et des simulateurs, car les vrais coûtent cher.",
-      "work": [
-        "Nous avons conçu la structure en fonction du coût, avec trois servos par patte",
-        "Nous avons établi la cinématique directe et inverse sous MATLAB et choisi les servos grâce à l'analyse des forces",
-        "Nous avons porté la cinématique en C sur un ESP32, avec commande des articulations par WiFi"
-      ],
-      "result": "Un prototype fonctionnel que d'autres équipes d'étudiants peuvent construire. La conception, les simulations et le firmware sont publics."
+      "role": "Chef d'équipe : calculs, CAO, prototypage et tests. Avec Bruno Ramiro Rejas, Andrés Ayala et Gonzalo Peralta.",
+      "coverAlt": "Le quadrupède vu de dessus : corps noir imprimé en 3D, quatre pattes et une carte verte avec un ESP32 au milieu de nombreux câbles",
+      "brief": "Les robots marcheurs s'enseignent souvent avec des livres et des simulateurs, car les vrais coûtent cher. Nous en voulions un qu'un étudiant ait les moyens de construire. C'était avant les outils d'IA : chaque équation, chaque pièce et chaque ligne de code prenait beaucoup plus de temps.",
+      "story": [
+        {
+          "title": "Partir du moteur disponible",
+          "text": "Le servo MG90S est petit, bon marché et se vendait dans les magasins locaux, nous avons donc dimensionné le robot autour de lui. Chaque patte a trois degrés de liberté, soit douze servos. Le couple de blocage fixe les limites : tenir une patte tendue demande 0,16 kg cm, et le servo donne jusqu'à 2,2. Les quatre pattes ensemble peuvent soulever environ 2,4 kg.",
+          "images": [
+            {
+              "alt": "Dessins au trait du robot vu de dessus et de biais, avec son centre de masse indiqué"
+            }
+          ]
+        },
+        {
+          "title": "Des angles au pied, et retour",
+          "text": "Un servo ne connaît que son angle, mais ce qui compte, c'est où se trouve le pied. La cinématique directe donne la position du pied à partir des trois angles. La cinématique inverse fait le chemin contraire : on choisit la position, et elle donne les angles. Une tringlerie actionne le genou, ce qui permet de garder son moteur en haut, contre le corps.",
+          "images": [
+            {
+              "alt": "Dessins d'une patte vue de trois côtés, avec les longueurs et les angles utilisés dans le calcul"
+            }
+          ]
+        },
+        {
+          "title": "Jusqu'où va un pied ?",
+          "text": "Nous avons simulé l'espace de travail de la patte dans MATLAB avec 20 positions par articulation, soit 8 000 configurations. Chaque point bleu est un point que le pied peut atteindre. Les lignes rouge et rose sont les segments de la patte.",
+          "images": [
+            {
+              "alt": "Trois graphiques MATLAB de points bleus montrant la zone atteignable par un pied, de deux côtés et en 3D"
+            }
+          ]
+        },
+        {
+          "title": "Et les quatre ?",
+          "text": "Ensuite, nous avons transformé les équations d'une patte dans le repère du corps, avec l'origine au centre du robot. Les quatre pieds partagent maintenant un même système de coordonnées.",
+          "images": [
+            {
+              "alt": "Graphique MATLAB en 3D avec quatre nuages de points bleus, un pour la zone atteignable de chaque pied"
+            }
+          ]
+        },
+        {
+          "title": "Imprimer, mesurer, réimprimer",
+          "text": "La patte a changé d'un jour à l'autre. Il a fallu ensuite beaucoup d'impressions d'essai, jusqu'à ce que les servos et les articulations s'emboîtent sans jeu et sans forcer.",
+          "images": [
+            {
+              "alt": "Modèle CAO d'une patte avec un seul segment droit et épais",
+              "caption": "Première patte"
+            },
+            {
+              "alt": "Modèle CAO d'une patte plus fine avec un genou",
+              "caption": "Un jour plus tard"
+            },
+            {
+              "alt": "Pièces imprimées noires et grises étalées sur une table blanche",
+              "caption": "Impressions d'essai"
+            }
+          ]
+        },
+        {
+          "title": "Il bougeait, mais les pattes demandaient encore du travail",
+          "text": "Un ESP32 fait bouger les articulations à partir de commandes envoyées par WiFi. Les articulations bougeaient, mais les pattes demandaient encore beaucoup de travail avant que le robot puisse marcher correctement. La conception, les simulations et le code sont publics, donc une autre équipe peut repartir de là."
+        }
+      ]
     },
     "smokeDetectorCamera": {
       "title": "Caméra détecteur de fumée",
-      "description": "Dispositif IoT de détection de fumée intégrant ESP32CAM, firmware C sur ESP-IDF et boîtier conçu sous SolidWorks pour la surveillance à distance"
+      "description": "Une caméra qui tourne pour surveiller une pièce et cherche les personnes qui fument.",
+      "context": "Universidad Católica Boliviana, 2023",
+      "role": "Responsable de l'équipe, firmware et serveur. Avec Bruno Ramiro Rejas, Andrés Ayala et Matías Adorno.",
+      "coverAlt": "Rendu CAO d'une caméra ronde et noire avec un dessus transparent et des engrenages colorés à l'intérieur",
+      "brief": "La Bolivie avait une nouvelle loi : les lieux publics fermés doivent être sans fumée de tabac. Un détecteur de fumée normal ne distingue pas une cigarette d'un plat brûlé. Nous voulions une caméra capable de voir la différence.",
+      "story": [
+        {
+          "title": "Une boîte, puis une meilleure boîte",
+          "text": "La première version était une boîte sur deux moteurs. La deuxième a reçu un ventilateur, des grilles et un capteur de fumée. La troisième, un support mural, un couvercle qui s'ouvre et une batterie pour les coupures de courant. Chacune était meilleure, mais c'était toujours une boîte.",
+          "images": [
+            {
+              "alt": "Modèle CAO rouge d'une caméra rectangulaire sur un socle rond",
+              "caption": "Mark 0"
+            },
+            {
+              "alt": "Modèle CAO gris et bleu avec des grilles sur le toit",
+              "caption": "Mark I"
+            },
+            {
+              "alt": "Modèle CAO vert avec support mural et l'inscription Mark II",
+              "caption": "Mark II"
+            }
+          ]
+        },
+        {
+          "title": "Repartir de zéro",
+          "text": "Nous avons donc arrêté d'améliorer la boîte. Nous avons comparé des concepts avec une vraie méthode de conception et tout changé : la forme, le mouvement et le refroidissement.",
+          "images": [
+            {
+              "alt": "Croquis en couleur de quatre formes de caméra différentes sur fond violet"
+            }
+          ]
+        },
+        {
+          "title": "Deux moteurs, deux directions",
+          "text": "Deux servos travaillent ensemble par un engrenage différentiel, la caméra peut donc pivoter et s'incliner (pan et tilt). L'arbre est creux : l'air de refroidissement y passe jusqu'à l'électronique, et le câblage aussi.",
+          "images": [
+            {
+              "alt": "Modèle CAO des engrenages colorés sur un socle gris rond, vu de deux côtés",
+              "caption": "Les engrenages"
+            },
+            {
+              "alt": "Coupe de la caméra avec des flèches jaunes pour l'air",
+              "caption": "Le trajet de l'air"
+            }
+          ]
+        },
+        {
+          "title": "D'abord, trouver les personnes",
+          "text": "L'ESP32-CAM envoie ses images par WiFi à un serveur, et le serveur détecte les personnes avec des descripteurs HOG et une SVM linéaire. Le but était de classifier si l'une d'elles fume, avec des capteurs de gaz MQ pour le confirmer. Nous avons créé notre propre jeu de données : plus de 2000 images prises avec l'appareil lui-même."
+        },
+        {
+          "title": "Où nous en sommes restés",
+          "text": "Il a fallu cinq versions. La dernière, Mark IV, a un bras plus simple qui s'imprime sans supports et un ventilateur mieux placé, pour que l'électronique reçoive toujours de l'air frais. Le code et les fichiers CAO des cinq versions sont publics."
+        }
+      ]
     },
     "propellerArm": {
-      "title": "Bras à lévitation par hélices",
-      "description": "Plateforme de lévitation à double hélice avec retour IMU et algorithme de contrôle validé sous MATLAB ; pièces complexes fabriquées par impression 3D"
+      "title": "Bras à hélices",
+      "description": "Un bras à un seul axe soutenu par des hélices, construit pour comprendre la commande d'attitude des drones.",
+      "context": "Universidad Católica Boliviana, 2022",
+      "role": "Dans une équipe de trois, avec Darwin Ovando et Bruno Ramiro Rejas",
+      "coverAlt": "Rendu CAO d'un support rouge qui porte un bras avec une hélice à chaque extrémité",
+      "brief": "Nous voulions comprendre les drones. Un drone a quatre moteurs et tombe quand la commande est mauvaise, alors nous avons commencé par plus simple : un bras, un axe et des hélices qui le soutiennent.",
+      "story": [
+        {
+          "title": "Deux prototypes",
+          "text": "Le premier prototype nous a montré où la conception posait problème. Nous avons redessiné le centre, pour y loger l'électronique, et les supports de moteur, pour faire passer les câbles à l'intérieur du bras.",
+          "images": [
+            {
+              "alt": "Support rouge avec la première version du bras sur un établi encombré",
+              "caption": "Premier prototype"
+            },
+            {
+              "alt": "Modèles CAO d'un support de moteur gris et d'un bloc central rouge",
+              "caption": "Nouvelles pièces"
+            },
+            {
+              "alt": "Support en contreplaqué avec la deuxième version du bras",
+              "caption": "Deuxième prototype"
+            }
+          ]
+        },
+        {
+          "title": "D'abord écouter le bras",
+          "text": "Le signal d'angle de l'IMU est bruité, nous avons donc appliqué un filtre numérique. Ensuite, nous avons enregistré la réponse indicielle du bras en boucle ouverte, identifié à partir de celle-ci un modèle du second ordre dans MATLAB, puis simplifié ce modèle au premier ordre pour concevoir les régulateurs."
+        },
+        {
+          "title": "Six régulateurs, un bras",
+          "text": "Nous avons conçu six régulateurs sur ce modèle, et en simulation ils étaient tous stables. Sur le vrai bras, le régulateur à réponse pile (dead beat), le plus agressif, a provoqué une oscillation entretenue. Le bras demande un régulateur moins agressif.",
+          "images": [
+            {
+              "alt": "Courbe de l'angle du bras, qui continue d'osciller autour de la consigne",
+              "caption": "Régulateur à réponse pile (dead beat) : oscillation entretenue."
+            },
+            {
+              "alt": "Courbe de l'angle du bras, qui suit une consigne par paliers et se stabilise",
+              "caption": "Régulateur PID : il se stabilise."
+            }
+          ]
+        },
+        {
+          "title": "Où nous en sommes restés",
+          "text": "Le prototype régulé fonctionne avec une seule hélice. C'était le but du projet : voir comment les moteurs, les capteurs et la commande se comportent ensemble avant de construire quoi que ce soit qui vole."
+        }
+      ]
     },
     "hotPlate": {
       "title": "Plaque chauffante pour soudure SMD",
-      "description": "Une plaque chauffante qui suit une courbe de température de soudure ou maintient une température fixe.",
-      "context": "Projet d'étudiant, 2024",
-      "role": "Modélisation, régulation et électronique",
-      "problem": "Les petits composants montés en surface exigent une courbe de température précise pour être bien soudés, et les fours de refusion du commerce coûtent cher pour un étudiant.",
-      "work": [
-        "J'ai modélisé sous MATLAB la chauffe et le refroidissement de la plaque",
-        "J'ai conçu le régulateur de température à partir de ce modèle",
-        "J'ai porté le régulateur sur un Arduino"
-      ],
-      "result": "La plaque suit une courbe de refusion ou maintient une température fixe."
+      "description": "Une plaque chauffante pour le brasage CMS qui suit un profil de refusion ou maintient une température fixe.",
+      "context": "Universidad Católica Boliviana, 2022",
+      "role": "Modélisation, régulation et électronique, avec Bruno Ramiro Rejas",
+      "coverAlt": "Plaque chauffante électrique blanche avec un petit écran bleu, des boutons et une molette à l'avant",
+      "brief": "J'ai fabriqué cette plaque chauffante parce que j'en voulais une. Quand on est étudiant, on a toujours besoin de matériel de labo, et il doit être bon marché. Le cours d'électronique de puissance était l'occasion de la construire.",
+      "story": [
+        {
+          "title": "Un réchaud et un relais",
+          "text": "L'élément chauffant est un réchaud électrique ordinaire d'environ 900 watts. Un relais statique (SSR) le commute, et un Arduino commande le relais. L'interface utilisateur se compose d'un bouton rotatif, de deux boutons-poussoirs et d'un écran LCD. Il y avait peu de composants, nous les avons donc soudés sur une plaque à trous.",
+          "images": [
+            {
+              "alt": "Petit circuit sur plaque à trous à l'intérieur du boîtier blanc",
+              "caption": "Premier circuit"
+            },
+            {
+              "alt": "Boîtier ouvert avec le relais, un ventilateur et le circuit final",
+              "caption": "Circuit final"
+            }
+          ]
+        },
+        {
+          "title": "La pâte à braser fixe la consigne",
+          "text": "La pâte à braser demande un profil de refusion : préchauffage, palier à environ 150 °C, refusion avec un pic d'environ 240 °C et refroidissement. Le fabricant spécifie ce profil, et c'est la consigne du régulateur."
+        },
+        {
+          "title": "La chaleur se comporte bien",
+          "text": "Nous avons d'abord enregistré la réponse indicielle de la plaque en boucle ouverte. Elle a un temps mort d'environ une demi-minute, puis la température monte lentement, sans osciller. Un modèle du premier ordre avec temps mort la décrit bien, et nous avons réglé le régulateur PID à partir de ce modèle avec la méthode de Dahlin."
+        },
+        {
+          "title": "Une demi-heure entre deux tests",
+          "text": "Le capteur interne indiquait moins que la température de surface, nous avons donc mesuré les deux et nous l'avons étalonné. Les premiers essais en boucle fermée dépassaient le profil. Après chacun, il fallait attendre une demi-heure avant de pouvoir toucher la plaque. Au dernier essai, la plaque suit le profil, avec une erreur de poursuite de plus de 30 °C sur la rampe la plus raide.",
+          "images": [
+            {
+              "alt": "Deux graphiques : la température de la plaque suit la courbe de consigne en pointillés, et l'erreur dépasse 30 degrés là où la pente est la plus forte",
+              "caption": "En haut : la consigne en rouge et la température de la plaque en noir, en °C. En bas : l'erreur de poursuite."
+            }
+          ]
+        },
+        {
+          "title": "Ce que je changerais",
+          "text": "Il n'y a pas de refroidissement actif, la plaque ne peut donc pas suivre la rampe de refroidissement du profil. La prochaine version demande un vrai circuit imprimé, des boutons plus grands et un socle plus haut pour mieux dissiper la chaleur."
+        }
+      ]
     },
     "canCrusher": {
-      "title": "Système de broyage de canettes",
-      "description": "Broyeur automatique de canettes avec circuits de contrôle électropneumatiques conçus sous Fluidsim et mécanisme modélisé sous SolidWorks"
+      "title": "Presse à canettes",
+      "description": "Une presse à canettes automatique avec un moteur, des poulies et un système pneumatique. Nous avons construit le prototype en métal et en bois, avec des poulies usinées sur place, et ajouté une grille de sécurité autour des pièces mobiles."
     },
     "batteryTrolley": {
-      "title": "Chariot portable pour batteries",
-      "description": "Chariot testé sur le terrain pesant moins de 20 kg, transportant 200 à 250 kg de batteries, avec analyse des contraintes sous SolidWorks, construit pour un développement ultérieur par Swiss Contact"
+      "title": "Chariot pour batteries",
+      "description": "Un chariot de moins de 20 kg qui transporte 200 à 250 kg de batteries usagées, pour que personne n'ait à les porter sur le dos.",
+      "context": "Projet d'étudiant pour Swisscontact, Bolivie",
+      "role": "Conception mécanique",
+      "coverAlt": "Chariot en acier brun à roues bleues sur de l'herbe sèche, chargé de batteries de voiture",
+      "brief": "Dans les Andes, beaucoup de cholitas, des femmes autochtones en tenue traditionnelle, parcourent de longues distances à pied pour collecter de vieilles batteries au plomb. Elles les portent sur le dos jusqu'aux centres qui les achètent ou les échangent. Swisscontact est venu nous voir avec ce projet : construire quelque chose qui porte ce poids à leur place.",
+      "story": [
+        {
+          "title": "Pourquoi ces batteries comptent",
+          "text": "Environ 900 000 batteries sont jetées chaque année en Bolivie. Une batterie abandonnée quelque part peut laisser fuir du plomb et de l'acide dans le sol et dans l'eau. Les personnes qui les collectent font un travail important, et c'est un travail pénible."
+        },
+        {
+          "title": "Léger, mais solide",
+          "text": "Le chariot devait peser moins de 20 kg et porter 200 à 250 kg. Je l'ai conçu dans SolidWorks et j'ai fait l'analyse des contraintes du châssis. J'ai ensuite choisi le matériau selon quatre critères : résistance, coût, délai et disponibilité locale.",
+          "images": [
+            {
+              "alt": "Modèle CAO du chariot, vide, plié et chargé de blocs jaunes représentant les batteries"
+            }
+          ]
+        },
+        {
+          "title": "Hors de l'atelier",
+          "text": "Nous avons soudé le châssis, l'avons chargé de vraies batteries et testé sur le terrain. Le prototype a été revu et modifié en cours de route. Swisscontact l'a ensuite repris pour poursuivre son développement.",
+          "images": [
+            {
+              "alt": "Chariot chargé de batteries, poussé sur de l'herbe sèche",
+              "caption": "Chargé"
+            },
+            {
+              "alt": "Le châssis du chariot avec deux batteries, vu de côté",
+              "caption": "Le châssis"
+            }
+          ]
+        }
+      ]
     },
     "temperatureAlarm": {
       "title": "Alarme de température analogique",
-      "description": "Circuit d'alarme à buzzer analogique simulé sous Proteus, validé sur breadboard et fabriqué sur un PCB fraisé par CNC"
+      "description": "Un buzzer qui sonne à une température réglée, avec uniquement des composants analogiques et sans microcontrôleur. D'abord simulé, puis testé sur breadboard, puis réalisé sur circuit imprimé."
     },
     "covidApp": {
-      "title": "Application de données Coronavirus",
-      "description": "Application GUI pour interroger, visualiser et comparer les données COVID-19 entre pays à l'aide d'API publiques et de bibliothèques Python standard"
+      "title": "Application de données sur le coronavirus",
+      "description": "Mon projet de premier semestre, en 2020 : chercher un pays, le comparer à un autre ou voir la carte du monde. L'application lisait ses chiffres sur des sites web publics, et elle a cessé de fonctionner quand l'un d'eux a modifié son tableau."
     },
     "metaTitle": "Projets",
     "metaDescription": "Portfolio d'ingénierie de Leonardo Acha Boiano - robotique, systèmes embarqués, conception de PCB et ingénierie mécanique",
@@ -306,56 +579,266 @@
       "title": "TALOS, un robot qui grimpe aux murs",
       "description": "Il roule dans toutes les directions, s'ouvre entre deux murs et grimpe. Vainqueur de l'ERH Physical AI Hackathon 2026.",
       "context": "ERH Physical AI Hackathon, Zurich, octobre 2026",
-      "role": "Logiciel et électronique, à deux, dans une équipe de quatre",
-      "problem": "La plupart des robots à roues s'arrêtent au premier mur. Nous en voulions un qui roule au sol puis grimpe, en 30 heures et avec des servos bon marché.",
-      "work": [
-        "Quatre roues mecanum permettent de rouler de côté et de tourner sur place",
-        "Une charnière à engrenages ouvre le corps jusqu'à ce que les roues appuient contre deux murs, et le robot grimpe entre eux",
-        "Le robot passe par des modes clairs : libre, alignement, serrage et montée",
-        "Il utilise ROS2 sur un Raspberry Pi 5 et se pilote depuis un téléphone avec caméra en direct"
-      ],
-      "result": "Vainqueur général et du track co:prod."
+      "role": "Logiciel et électronique, avec Anna Polova. Aarrav Anil et Heorhii Zolotarevskyi se sont chargés de la CAO et de l'impression 3D.",
+      "coverAlt": "TALOS tenu en hauteur entre deux murs en bois par ses roues jaunes",
+      "brief": "Un robot à roues s'arrête au premier mur. Nous en voulions un qui roule jusqu'au mur puis grimpe, et nous avions 30 heures. La première nuit, nous avions beaucoup de pièces qui fonctionnaient, et pas de robot.",
+      "story": [
+        {
+          "title": "Une seule charnière pour grimper",
+          "text": "Le corps est un V inversé avec une charnière à engrenages au sommet. Au sol, la charnière règle l'écartement du robot. Entre deux murs, elle s'ouvre jusqu'à ce que les roues appuient des deux côtés, et les quatre mêmes roues le font monter. La charnière et les roues doivent bouger ensemble : si les roues ne tournent pas pendant que la charnière s'ouvre, elles frottent.",
+          "images": [
+            {
+              "alt": "Rendu CAO de TALOS : deux jambes à roues jaunes, reliées par une charnière à engrenages qui porte un Raspberry Pi"
+            }
+          ]
+        },
+        {
+          "title": "Beaucoup de pièces, aucune direction",
+          "text": "Au début, chacun de nous construisait quelque chose. Beaucoup de pièces fonctionnaient, mais rien n'était intégré, et nous n'avions pas de direction claire. Pendant la nuit, nous nous sommes réunis et avons fait un seul plan pour tout le robot. Nous l'avons écrit sous forme d'issues GitHub, 36 en une heure environ, et nous les avons réparties au fur et à mesure. Ensuite, nous avons de nouveau travaillé en parallèle, cette fois sur le même robot.",
+          "images": [
+            {
+              "alt": "Deux jambes du robot avec des roues mecanum sur un bureau couvert de câbles, la première nuit"
+            }
+          ]
+        },
+        {
+          "title": "Rouler, s'aligner, serrer, grimper",
+          "text": "Pour grimper, le robot doit être bien droit entre les murs. Les roues mecanum le rendent omnidirectionnel, il s'aligne donc sans manœuvrer d'avant en arrière. Ensuite, une machine à états le fait passer par la séquence, un état à la fois, et nous le téléopérons depuis un téléphone avec caméra en direct. Les deux murs étaient notre installation de démonstration, construite sur place.",
+          "images": [
+            {
+              "alt": "TALOS calé entre deux murs pendant un essai de montée, avec une main prête à le rattraper"
+            }
+          ]
+        },
+        {
+          "title": "Il a grimpé, mais il ne se corrigeait pas",
+          "text": "Une fois tout intégré, il ne restait plus de temps pour régler la commande. Le robot aurait dû asservir son attitude et rester à niveau en grimpant, et nous n'y sommes pas arrivés. Nous avons montré une démo en boucle ouverte : il suit les commandes, mais ne corrige pas sa propre inclinaison. C'était une preuve de concept, et elle a gagné le hackathon et la catégorie co:prod. Le code et les fichiers CAO sont publics.",
+          "images": [
+            {
+              "alt": "L'équipe de quatre autour de TALOS : Leonardo, Aarrav, Heorhii et Anna"
+            }
+          ]
+        }
+      ]
     },
     "sortingCell": {
       "title": "Cellule de tri avec bras robotisé",
-      "description": "Un petit bras saisit des briques Lego, un modèle de caméra repère les défectueuses et le bras les trie. Tout fonctionne sur un seul ordinateur portable.",
+      "description": "Un bras robotique saisit des briques Lego avec une politique d'apprentissage par imitation, un modèle de détection d'anomalies repère les défectueuses et le bras les trie. Tout fonctionne sur un seul ordinateur portable.",
       "context": "Intel Physical AI Challenge, Zurich, décembre 2026",
       "role": "Logiciel, dans une équipe de quatre",
-      "problem": "Saisir, inspecter et trier des pièces avec des modèles entraînés, sur un seul ordinateur portable et sans serveur distant.",
-      "work": [
-        "Un bras SO-101 saisit les briques avec un modèle entraîné sur nos propres enregistrements",
-        "Un modèle de détection d'anomalies sur la caméra d'inspection distingue les briques parfaites des défectueuses",
-        "OpenVINO répartit le travail entre le processeur, l'unité graphique et l'unité d'IA de l'ordinateur",
-        "Au passage, nous avons corrigé deux problèmes dans Physical AI Studio"
-      ],
-      "result": "Construite en trois jours. Le code et la documentation sont publics."
+      "coverAlt": "Un bras robotisé blanc tient une brique Lego rose à côté d'un bac rouge et d'un bac vert",
+      "brief": "Prendre une brique Lego, la regarder et la mettre dans le bon bac. Pour une personne, c'est facile. Nous avions trois jours pour l'apprendre à un bras robotisé, avec tout sur un seul ordinateur portable.",
+      "story": [
+        {
+          "title": "D'abord l'appris, ensuite le calculé",
+          "text": "Le bras saisit les briques avec une politique d'apprentissage par imitation, entraînée sur 141 démonstrations enregistrées pendant le week-end. Une politique apprise s'adapte bien, mais elle échoue aussi de façons que personne n'a prévues. Nous avons donc gardé à côté une méthode classique, qui calcule la pose de saisie à partir de la position détectée de la brique. Quand la politique rate ou se bloque, la méthode classique prend le relais. Après trois échecs, la classique passe en premier.",
+          "images": [
+            {
+              "alt": "Le bras tient une brique verte au-dessus d'un carré noir sur la table",
+              "caption": "Inspecter"
+            },
+            {
+              "alt": "Le bras dépose la brique verte dans le bac rouge",
+              "caption": "Trier"
+            }
+          ]
+        },
+        {
+          "title": "Un bras qui tremble",
+          "text": "Notre première politique, un SmolVLA affiné, génère chaque mouvement à partir d'un bruit aléatoire, et une partie de ce bruit restait dans l'action, si bien que le bras tremblait. Nous avons ajouté un paramètre qui règle l'amplitude du bruit initial. À la fin, nous sommes passés à une politique plus petite, ACT, dont l'inférence était aussi 19 fois plus rapide sur l'ordinateur portable."
+        },
+        {
+          "title": "Ne regarder que la brique",
+          "text": "Le modèle de détection d'anomalies apprend uniquement à partir de bonnes briques et signale tout ce qui s'en écarte. Sur la vraie station, l'arrière-plan le perturbait. Nous avons donc segmenté la brique et masqué l'arrière-plan dans chaque image. L'AUROC, où 0,5 revient à deviner et 1 est parfait, est passée de 0,70 à 0,84.",
+          "images": [
+            {
+              "alt": "Vue de la caméra d'inspection : le bras tient une brique rose",
+              "caption": "Ce que voit la caméra d'inspection."
+            },
+            {
+              "alt": "Vue de la caméra d'inspection : le bras tient une brique violette entourée d'un cadre rouge",
+              "caption": "La caméra d'inspection signale une brique."
+            }
+          ]
+        },
+        {
+          "title": "Où nous en sommes restés",
+          "text": "Sur nos enregistrements, le détecteur avait un taux de faux positifs d'environ 3 %, mais un rappel d'environ un tiers seulement : les autres briques défectueuses lui échappaient. Le temps manquait pour de vraies expériences, nous n'avons donc jamais mesuré la précision de la cellule de bout en bout. Ce serait la prochaine étape. Nous n'avons pas gagné. Le code et la documentation sont publics."
+        }
+      ]
+    },
+    "crepeFlow": {
+      "title": "CrêpeFlow, vision pour un robot à crêpes",
+      "description": "Un petit modèle de segmentation qui indique à un robot à crêpes comment la pâte est étalée, où se trouve la crêpe et comment elle est pliée.",
+      "context": "BaselHack, Bâle, novembre 2026",
+      "role": "Logiciel, dans une équipe de quatre",
+      "coverAlt": "Vue de la caméra d'un robot à crêpes : la pâte a coulé en spirale sur la plaque chaude et laissé des trous, la crêpe est marquée en vert",
+      "brief": "Quelque chose s'est mal passé avec cette crêpe : la pâte a coulé en spirale et laissé des trous. Une personne le voit tout de suite. Un robot à crêpes doit le découvrir à partir d'une seule image, en moins de 0,3 seconde, sur un Raspberry Pi 5. C'était le défi que Maus Robotics a apporté à BaselHack, et nous avions un week-end.",
+      "story": [
+        {
+          "title": "Un petit modèle avec un grand professeur",
+          "text": "D'abord, le robot a besoin d'un masque de segmentation de la crêpe. SAM 3, un grand modèle de fondation, segmente très bien une crêpe, mais il met environ une seconde par image sur un GPU. Nous avons donc utilisé la distillation de connaissances : SAM 3 a annoté 957 images, et nous avons entraîné un modèle bien plus petit sur celles-ci. Le petit met environ 6 millisecondes sur le CPU d'un ordinateur de bureau et, sur de nouveaux cycles, atteint une IoU (recouvrement) d'environ 0,97 par rapport à SAM 3."
+        },
+        {
+          "title": "Voir d'en haut, même si la caméra ne le peut pas",
+          "text": "La caméra voit la plaque de biais, et la distorsion de perspective fait paraître ovale une crêpe ronde. Nous rectifions chaque image par une homographie en une vue de dessus de la plaque. À partir de là, le centre, l'orientation et la ligne de pli relèvent de la géométrie plane.",
+          "images": [
+            {
+              "alt": "Vue de la caméra : une crêpe sur une plaque chaude ronde, vue de biais, marquée en vert",
+              "caption": "L'image de la caméra. Le masque de segmentation est en vert."
+            },
+            {
+              "alt": "La même crêpe vue de dessus, avec un cercle autour de la plaque et un point au centre de la crêpe",
+              "caption": "La même image, rectifiée en vue de dessus, avec le centre marqué."
+            }
+          ]
+        },
+        {
+          "title": "Comparer chaque crêpe à elle-même",
+          "text": "Pour distinguer une crêpe à plat d'une crêpe pliée, l'idée évidente est de mesurer quelle part de la plaque elle couvre. Cela ne tenait pas : une crêpe à plat couvrait entre 48 % et 83 % de la plaque, selon le robot. Nous comparons donc chaque crêpe à sa propre taille quand elle était à plat. Pliée en deux, elle en couvre environ 39 %, et pliée en quatre environ 21 %, sur tous les robots. Cette règle concordait avec les contrôles du robot lui-même dans 99,5 % des 991 cas, contre 88,5 % pour notre méthode précédente. Nous avons fixé les seuils sur les mêmes images, donc le vrai chiffre est probablement un peu plus bas.",
+          "images": [
+            {
+              "alt": "Crêpe à plat vue de dessus, marquée en vert, avec son centre",
+              "caption": "À plat"
+            },
+            {
+              "alt": "Crêpe pliée en deux, avec la ligne de pli en jaune et une flèche pour sa direction",
+              "caption": "Pliée en deux"
+            },
+            {
+              "alt": "Crêpe pliée en quatre, avec son coin et sa direction marqués",
+              "caption": "Pliée en quatre"
+            }
+          ]
+        },
+        {
+          "title": "Ce que les données ne pouvaient pas nous dire",
+          "text": "Au début, un mauvais étalement semblait corrélé à un mauvais pliage. En comparant seulement les cycles d'un même robot, la corrélation a presque disparu : le robot était un facteur de confusion. Il y avait aussi un problème plus simple : sur 148 cycles échoués, 117 n'avaient pas de données de contrôle, leur cause racine est donc irrécupérable. La bonne prochaine étape est une expérience, pas un autre modèle."
+        },
+        {
+          "title": "19 cycles au lieu de 729",
+          "text": "Dans les anciens cycles, plusieurs facteurs avaient été modifiés en même temps, leurs effets sont donc confondus. Nous avons utilisé un plan d'expériences (DoE) pour prévoir des cycles qui les séparent. Un plan factoriel complet à six facteurs et trois niveaux demande 729 cycles. Un plan de criblage définitif en demande 19 : 16 où les effets principaux sont indépendants les uns des autres, et trois points centraux, qui estiment l'erreur expérimentale. L'ordre est randomisé, pour qu'un nouveau lot de pâte ne ressemble pas à un effet.",
+          "experiment": {
+            "caption": "Les 19 cycles prévus et leurs réglages",
+            "run": "Cycle",
+            "settings": {
+              "fanPower": "Puissance ventil.",
+              "fanTail": "Traîne ventil. ext.",
+              "flowRate": "Débit intérieur",
+              "fanInset": "Retrait ventil.",
+              "plateCentre": "Centre plaque (y)",
+              "scraperHeight": "Hauteur init. racleur"
+            },
+            "low": "Bas",
+            "middle": "Moyen",
+            "high": "Haut",
+            "note": "L'expérience est prête, mais elle n'a pas encore été réalisée. Les deux derniers réglages concernent la machine elle-même, donc Maus doit d'abord les confirmer. C'est un criblage : il montre quels réglages comptent, et quelques cycles de plus doivent ensuite le confirmer."
+          }
+        },
+        {
+          "title": "Où nous en sommes restés",
+          "text": "L'analyse complète prend environ 0,15 seconde par image sur un Raspberry Pi 5, la moitié de la limite. Il n'existe pas encore de note unique pour la qualité d'un étalement. Nous n'avons pas gagné, mais le code est public et nous l'avons remis à Maus."
+        }
+      ]
+    },
+    "cryoWriterOne": {
+      "title": "cryoWriter One",
+      "description": "Un robot pour la préparation d'échantillons de cryo-EM : il écrit des nanolitres de protéine sur une grille EM et la vitrifie. Je développe son logiciel et son architecture de commande, et je l'amène du prototype à la production.",
+      "context": "cryoWrite, Bâle, depuis 2025, en cours",
+      "role": "Ingénieur en robotique : développeur principal du logiciel, architecture de commande et intégration électrique",
+      "coverAlt": "Une grande machine sous un drap sombre ; le nom cryoWriter One apparaît au travers",
+      "brief": "La cryo-microscopie électronique (cryo-EM) résout la structure d'une protéine, mais seulement si l'échantillon est bien vitrifié. Le cryoWriter aspire quelques nanolitres avec un capillaire en verre, les écrit sur une grille EM de 3 mm et la congèle par immersion en moins de 200 millisecondes. La première version, le cryoWriter AP (prototype académique), le fait déjà dans des laboratoires de recherche. Le cryoWriter One l'amène du prototype à la production et sort en 2027.",
+      "story": [
+        {
+          "title": "Le plus difficile, c'est l'échantillon",
+          "text": "La méthode standard est le blotting : on dépose une goutte sur la grille, et un papier filtre en retire la plus grande partie. Le cryoWriter ne dispense que le volume dont la grille a besoin. Pour cela, la pointe du capillaire doit rester à environ 3 micromètres de la grille, avec la température, l'humidité, le débit de dispense et le délai avant l'immersion sous contrôle. Ensemble, ils déterminent l'épaisseur de la glace et, avec elle, la qualité des données.",
+          "images": [
+            {
+              "alt": "Gros plan d'un fin capillaire au-dessus d'une grille, tenue par une pince sur un petit bloc de métal",
+              "caption": "Le capillaire au-dessus de la grille EM, que la pince tient sur la platine refroidie. Photo : cryoWrite."
+            },
+            {
+              "alt": "Vue au microscope de la pointe en verre du capillaire juste au-dessus d'une fine grille ronde",
+              "caption": "La pointe et la grille, large de 3 mm. Image : KV et al., Nature Communications 2026, CC BY 4.0, recadrée."
+            }
+          ]
+        },
+        {
+          "title": "Du prototype au produit",
+          "text": "L'AP a prouvé la méthode, et les résultats sont publiés dans Nature Communications. Un produit doit aussi être sûr, maintenable et reproductible, et il doit fonctionner sans les personnes qui l'ont construit. Je suis le développeur principal de son logiciel ROS2 : commande de mouvement, pilotes de caméras, exécution des protocoles et interface opérateur en PyQt. Un exemple est la gestion du blocage d'axe. Quand un axe se bloque, l'exécution passe en maintien sur défaut et l'opérateur est averti. Elle ne reprend que si le verrouillage de la porte est fermé et si le niveau de sécurité autorise le mouvement. L'immersion est exclue de toute nouvelle tentative.",
+          "images": [
+            {
+              "alt": "Un écran avec deux vues de caméra, un joystick et l'intérieur éclairé d'un cryoWriter AP derrière des portes en verre",
+              "caption": "Poste opérateur d'un cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Temps réel sur l'automate, procédé sur ROS2",
+          "text": "Pour le cryoWriter One, je conçois l'architecture de commande. Un automate CODESYS exécute la partie déterministe et pilote les axes sur EtherCAT. ROS2 exécute la couche procédé au-dessus : exécution des protocoles, vision par ordinateur et interface opérateur. Cette séparation garde le mouvement en temps réel indépendant du logiciel de procédé. Je définis l'interface entre les deux couches et je la teste sur du vrai matériel."
+        },
+        {
+          "title": "Une spécification pour toutes les disciplines",
+          "text": "La machine combine mécanique, électronique, microfluidique, optique et biologie, et plusieurs équipes y travaillent. J'écris la spécification fonctionnelle : chaque fonction de la machine, avec son actionneur ou son capteur, ses signaux d'E/S et son interface de commande. Le schéma électrique, le programme de l'automate et le logiciel reposent sur elle. Avant qu'un nouveau composant en remplace un éprouvé, je compare les performances des deux sur le banc d'essai.",
+          "images": [
+            {
+              "alt": "L'intérieur ouvert d'un cryoWriter AP vu de dessus, avec des moteurs, une caméra, des cartes électroniques, des tubes et une boîte à grilles",
+              "caption": "Dans un cryoWriter AP."
+            }
+          ]
+        },
+        {
+          "title": "Dans les laboratoires",
+          "text": "Les cryoWriter AP travaillent déjà dans des laboratoires de recherche. J'assure leur mise en service et leur maintenance sur site, ainsi que l'analyse des causes racines quand une exécution échoue. J'ai aussi construit le pipeline CI/CD qui compile, teste et empaquette chaque version, et je la déploie sur les machines.",
+          "images": [
+            {
+              "alt": "Leonardo en costume gris à côté d'un cryoWriter AP fermé aux portes en verre foncé",
+              "caption": "Avec un cryoWriter AP, août 2025."
+            }
+          ]
+        },
+        {
+          "title": "Encore sous le drap",
+          "text": "Le cryoWriter One est un travail en cours et sort en 2027. La prochaine grande étape est l'intégration système : tous les modules dans une seule machine. Jusqu'au lancement, l'image tout en haut, tirée de l'annonce de cryoWrite, est tout ce que je peux montrer."
+        }
+      ]
     },
     "chipTestBoard": {
       "title": "Carte de test pour puces photoniques",
-      "description": "Une carte électronique qui rend répétables les tests de décharge électrostatique sur des contacts espacés de seulement 20 micromètres.",
+      "description": "Un circuit imprimé qui rend répétables les tests de décharge électrostatique (ESD) sur des pads de contact espacés de seulement 20 micromètres.",
       "context": "Lumiphase, de 2024 à 2025",
       "role": "Conception de la carte",
-      "problem": "Il fallait tester des puces photoniques face aux décharges électrostatiques. Les contacts étaient espacés de 20 micromètres, et la pointe du pistolet de test mesurait 4 millimètres.",
-      "work": [
-        "J'ai conçu une carte qui ramène les contacts minuscules à une taille que la pointe peut atteindre",
-        "J'ai utilisé des trous borgnes qui guident la pointe toujours au même endroit"
-      ],
-      "result": "Un contact stable et répétable. La carte a été intégrée aux tests standard."
+      "coverAlt": "Une main gantée pointe avec une pince une carte électronique verte portant de petites puces",
+      "brief": "Les puces photoniques devaient passer des tests de décharge électrostatique (ESD) avant l'encapsulation. Leurs pads de contact étaient espacés de 20 micromètres. La pointe du pistolet ESD faisait 4 millimètres de large, 200 fois plus.",
+      "story": [
+        {
+          "title": "Amener les contacts à la pointe",
+          "text": "On ne peut pas décharger dans un seul pad avec une pointe qui les couvre tous. J'ai donc conçu un circuit imprimé de fan-out qui amène les pads à pas fin vers des points de test accessibles à la pointe, et qui s'adapte à l'équipement de test que nous avions déjà."
+        },
+        {
+          "title": "Toujours au même endroit",
+          "text": "Un test n'est utile que s'il est répétable. La carte a des trous borgnes qui positionnent la pointe au même endroit à chaque fois. J'ai travaillé en étroite collaboration avec le fabricant du circuit imprimé pour bien les réaliser."
+        },
+        {
+          "title": "Le résultat",
+          "text": "Le contact est stable et répétable, et la carte a été intégrée aux tests standard."
+        }
+      ]
     },
     "labels": {
-      "main": "Projets principaux",
-      "more": "Projets d'étudiant",
+      "hackathon": "Hackathons",
+      "professional": "Industrie",
+      "student": "Université",
       "filter": "Filtrer les projets",
-      "problem": "Problème",
-      "work": "Ce que nous avons fait",
-      "workOwn": "Ce que j'ai fait",
-      "result": "Résultat",
-      "role": "Mon rôle",
+      "role": "Rôle",
       "technologies": "Technologies",
       "links": "Liens",
       "code": "Code source",
       "post": "Publication sur la victoire",
-      "back": "Tous les projets"
+      "back": "Tous les projets",
+      "brochure": "Swisscontact sur les batteries usagées (en espagnol)",
+      "company": "Site web de cryoWrite",
+      "paper": "Article dans Nature Communications"
     },
     "groups": {
       "all": "Tous",
@@ -384,7 +867,7 @@
         "bullets": [
           "Développement du logiciel de commande **ROS2** d'une machine de laboratoire automatisée, du mouvement et des caméras à l'interface opérateur **PyQt**",
           "Conception de l'architecture de commande de la machine : **automate (PLC)** temps réel, E/S **EtherCAT** et logiciel de procédé **ROS2**",
-          "Pipeline de release sur **GitHub Actions** et mise à jour hors ligne",
+          "Pipeline **CI/CD** sur **GitHub Actions** qui compile, teste et empaquette chaque version pour le déploiement",
           "Installation, maintenance et dépannage dans les laboratoires clients"
         ],
         "note": "GitHub professionnel: github.com/leonardoAB-cw"

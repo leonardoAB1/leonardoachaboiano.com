@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/Card";
 import type { Project } from "@/data/projects";
+import { cn } from "@/lib/utils";
 
 interface StudentProjectCardProps {
   project: Project;
@@ -22,12 +23,21 @@ export function StudentProjectCard({
   return (
     <Card className="flex h-full flex-col overflow-hidden shadow-none dark:shadow-none">
       {project.image ? (
-        <div className="relative aspect-video w-full overflow-hidden bg-surface-1">
+        <div
+          className={cn(
+            "relative isolate aspect-video w-full overflow-hidden",
+            project.isCutout ? "bg-surface-tile" : "bg-surface-1",
+          )}
+        >
           <Image
             src={project.image}
             alt={title}
             fill
-            className="object-cover"
+            className={
+              project.isCutout
+                ? "object-contain mix-blend-multiply"
+                : "object-cover"
+            }
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         </div>

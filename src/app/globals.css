@@ -21,6 +21,9 @@
   /* Teal-tinted cream so branded surfaces (home "Engineering Philosophy"
      section, badges) keep a quiet brand presence on the paper. */
   --surface-brand: #e2e6dc;
+  /* Tile behind cut-out pictures, blended with multiply: it has to stay light
+     enough at night for black parts to remain visible. */
+  --surface-tile: #e8e1d3;
 
   /* Border — warm neutrals; cool grays read dirty on cream. */
   --border: #d9d1c0;
@@ -39,6 +42,7 @@
   --surface-1: #142a2d;
   --surface-2: #1c3639;
   --surface-brand: #12282b;
+  --surface-tile: #d3dbd7;
 
   --border: #23393c;
   --border-subtle: #16292c;
@@ -68,6 +72,7 @@
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
   --color-surface-brand: var(--surface-brand);
+  --color-surface-tile: var(--surface-tile);
 
   /* Border */
   --color-border: var(--border);

@@ -28,7 +28,10 @@ export function FeaturedProjects(): ReactElement {
               {t("viewAll")}
             </Link>
           </div>
-          <ProjectList projects={mainProjects.slice(0, HOME_PROJECT_COUNT)} />
+          <ProjectList
+            hasLead
+            projects={mainProjects.slice(0, HOME_PROJECT_COUNT)}
+          />
         </AnimatedSection>
       </Container>
     </Section>

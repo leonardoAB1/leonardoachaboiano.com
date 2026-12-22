@@ -22,10 +22,16 @@ const pages = [
   { path: "/projects", priority: 0.8, changefreq: "monthly" },
   ...[
     "talos",
+    "cryowriter-one",
     "chip-test-board",
     "sorting-cell",
+    "crepeflow",
     "micro-quadruped",
     "smd-hot-plate",
+    "battery-trolley",
+    "propeller-arm",
+    "differential-robot",
+    "smoke-detector-camera",
   ].map((slug) => ({
     path: `/projects/${slug}`,
     priority: 0.6,
