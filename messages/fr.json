@@ -743,19 +743,19 @@
     },
     "cryoWriterOne": {
       "title": "cryoWriter One",
-      "description": "Un robot qui écrit des nanolitres de protéine sur une grille et la congèle pour le microscope électronique. Je développe son logiciel et son architecture de commande, et je l'amène du prototype à la production.",
+      "description": "Un robot pour la préparation d'échantillons de cryo-EM : il écrit des nanolitres de protéine sur une grille EM et la vitrifie. Je développe son logiciel et son architecture de commande, et je l'amène du prototype à la production.",
       "context": "cryoWrite, Bâle, depuis 2025, en cours",
       "role": "Ingénieur en robotique : développeur principal du logiciel, architecture de commande et intégration électrique",
       "coverAlt": "Une grande machine sous un drap sombre ; le nom cryoWriter One apparaît au travers",
-      "brief": "Un microscope électronique peut montrer la structure d'une protéine, mais seulement si l'échantillon est bon. Le cryoWriter prélève quelques nanolitres avec un capillaire en verre, les écrit sur une grille de 3 mm et la congèle en moins de 200 millisecondes. La première version, le cryoWriter AP (prototype académique), le fait déjà dans des laboratoires de recherche. Le cryoWriter One l'amène du prototype à la production et sort en 2027.",
+      "brief": "La cryo-microscopie électronique (cryo-EM) résout la structure d'une protéine, mais seulement si l'échantillon est bien vitrifié. Le cryoWriter aspire quelques nanolitres avec un capillaire en verre, les écrit sur une grille EM de 3 mm et la congèle par immersion en moins de 200 millisecondes. La première version, le cryoWriter AP (prototype académique), le fait déjà dans des laboratoires de recherche. Le cryoWriter One l'amène du prototype à la production et sort en 2027.",
       "story": [
         {
           "title": "Le plus difficile, c'est l'échantillon",
-          "text": "La façon courante de préparer une grille est d'y déposer une goutte et d'en absorber presque tout avec du papier. Le cryoWriter n'écrit que ce dont la grille a besoin. Pour cela, la pointe doit rester à environ 3 micromètres de la grille, et la température, l'humidité et le timing doivent être justes en même temps. Tout ce que je fais sert ce moment.",
+          "text": "La méthode standard est le blotting : on dépose une goutte sur la grille, et un papier filtre en retire la plus grande partie. Le cryoWriter ne dispense que le volume dont la grille a besoin. Pour cela, la pointe du capillaire doit rester à environ 3 micromètres de la grille, avec la température, l'humidité, le débit de dispense et le délai avant l'immersion sous contrôle. Ensemble, ils déterminent l'épaisseur de la glace et, avec elle, la qualité des données.",
           "images": [
             {
               "alt": "Gros plan d'un fin capillaire au-dessus d'une grille, tenue par une pince sur un petit bloc de métal",
-              "caption": "Le capillaire au-dessus de la grille, tenue par la pince. Photo : cryoWrite."
+              "caption": "Le capillaire au-dessus de la grille EM, que la pince tient sur la platine refroidie. Photo : cryoWrite."
             },
             {
               "alt": "Vue au microscope de la pointe en verre du capillaire juste au-dessus d'une fine grille ronde",
@@ -765,7 +765,7 @@
         },
         {
           "title": "Du prototype au produit",
-          "text": "L'AP a prouvé la méthode, et les résultats sont publiés dans Nature Communications. Un produit doit aussi être sûr, maintenable et reproductible, et il doit fonctionner sans les personnes qui l'ont construit. Je suis le développeur principal de son logiciel ROS2 : mouvement, caméras, protocoles et interface opérateur en PyQt. Un exemple est la gestion d'un axe bloqué. Le logiciel suspend l'essai et informe l'opérateur, et il ne continue qu'une fois la porte fermée et le mouvement autorisé. La plongée qui congèle la grille n'est jamais répétée.",
+          "text": "L'AP a prouvé la méthode, et les résultats sont publiés dans Nature Communications. Un produit doit aussi être sûr, maintenable et reproductible, et il doit fonctionner sans les personnes qui l'ont construit. Je suis le développeur principal de son logiciel ROS2 : commande de mouvement, pilotes de caméras, exécution des protocoles et interface opérateur en PyQt. Un exemple est la gestion du blocage d'axe. Quand un axe se bloque, l'exécution passe en maintien sur défaut et l'opérateur est averti. Elle ne reprend que si le verrouillage de la porte est fermé et si le niveau de sécurité autorise le mouvement. L'immersion est exclue de toute nouvelle tentative.",
           "images": [
             {
               "alt": "Un écran avec deux vues de caméra, un joystick et l'intérieur éclairé d'un cryoWriter AP derrière des portes en verre",
@@ -775,11 +775,11 @@
         },
         {
           "title": "Temps réel sur l'automate, procédé sur ROS2",
-          "text": "Pour le cryoWriter One, je conçois l'architecture de commande. Un automate (PLC) avec EtherCAT fait tout ce qui exige le temps réel, et ROS2 gère le procédé au-dessus : protocoles, vision et interface. Cela ne marche qu'avec un contrat clair entre les deux, j'ai donc écrit la proposition pour les commandes et leurs retours. Notre partenaire automate l'a mise en œuvre, et je la teste du côté ROS2 sur du vrai matériel."
+          "text": "Pour le cryoWriter One, je conçois l'architecture de commande. L'automate (PLC) exécute la partie déterministe, commande de mouvement et E/S sur EtherCAT, et ROS2 la couche procédé au-dessus : exécution des protocoles, vision par ordinateur et interface opérateur. Les deux couches se rejoignent dans une interface de commande avec acquittement et retour d'état. J'ai écrit la proposition de sa spécification, notre partenaire automate l'a mise en œuvre, et je réalise les tests d'intégration du côté ROS2 sur le banc d'essai."
         },
         {
-          "title": "Une liste pour toutes les disciplines",
-          "text": "La machine réunit mécanique, électronique, fluidique, optique et biologie, et plusieurs entreprises y travaillent. Je tiens à jour la liste des fonctions : chaque fonction de la machine, avec son appareil et son signal. Le schéma électrique, le programme de l'automate et le logiciel partent tous de cette liste. Quand un nouveau composant doit en remplacer un éprouvé, je teste les deux sur le banc et je compare les données avant de changer.",
+          "title": "Une spécification pour toutes les disciplines",
+          "text": "La machine combine mécanique, électronique, microfluidique, optique et biologie, et plusieurs entreprises y travaillent. J'écris la spécification fonctionnelle : chaque fonction de la machine, avec son actionneur ou son capteur, ses signaux d'E/S et son interface de commande. Le schéma électrique, le programme de l'automate et le logiciel reposent sur elle. Avant qu'un nouveau composant en remplace un éprouvé, je compare les performances des deux sur le banc d'essai.",
           "images": [
             {
               "alt": "L'intérieur ouvert d'un cryoWriter AP vu de dessus, avec des moteurs, une caméra, des cartes électroniques, des tubes et une boîte à grilles",
@@ -789,7 +789,7 @@
         },
         {
           "title": "Dans les laboratoires",
-          "text": "Les cryoWriter AP travaillent déjà dans des laboratoires de recherche. Je les installe, j'en assure la maintenance et je cherche pourquoi quelque chose s'est arrêté. J'ai aussi construit le pipeline CI/CD qui compile, teste et empaquette chaque version, et je la déploie sur les machines.",
+          "text": "Les cryoWriter AP travaillent déjà dans des laboratoires de recherche. J'assure leur mise en service et leur maintenance sur site, ainsi que l'analyse des causes racines quand une exécution échoue. J'ai aussi construit le pipeline CI/CD qui compile, teste et empaquette chaque version, et je la déploie sur les machines.",
           "images": [
             {
               "alt": "Leonardo en costume gris à côté d'un cryoWriter AP fermé aux portes en verre foncé",
@@ -799,7 +799,7 @@
         },
         {
           "title": "Encore sous le drap",
-          "text": "Le cryoWriter One est un travail en cours. L'automate et ROS2 fonctionnent déjà ensemble sur le banc d'essai, tandis que l'armoire électrique et les tests des composants sont en cours. La prochaine grande étape est l'intégration : tous les modules dans une seule machine. Jusqu'au lancement, l'image tout en haut, tirée de l'annonce de cryoWrite, est tout ce que je peux montrer."
+          "text": "Le cryoWriter One est un travail en cours. L'automate et ROS2 communiquent déjà sur le banc d'essai, tandis que la conception de l'armoire de commande et les tests des composants sont en cours. La prochaine grande étape est l'intégration système : tous les modules dans une seule machine. Jusqu'au lancement, l'image tout en haut, tirée de l'annonce de cryoWrite, est tout ce que je peux montrer."
         }
       ]
     },

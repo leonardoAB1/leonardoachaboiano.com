@@ -743,19 +743,19 @@
     },
     "cryoWriterOne": {
       "title": "cryoWriter One",
-      "description": "Ein Roboter, der Nanoliter Protein auf ein Gitter schreibt und es für das Elektronenmikroskop einfriert. Ich entwickle seine Software und seine Steuerungsarchitektur und bringe ihn vom Prototyp in die Produktion.",
+      "description": "Ein Roboter für die Probenvorbereitung in der Kryo-EM: Er schreibt Nanoliter Protein auf ein EM-Gitter und vitrifiziert es. Ich entwickle seine Software und seine Steuerungsarchitektur und bringe ihn vom Prototyp in die Produktion.",
       "context": "cryoWrite, Basel, seit 2025, in Arbeit",
       "role": "Robotikingenieur: Hauptentwickler der Software, Steuerungsarchitektur und elektrische Integration",
       "coverAlt": "Eine hohe Maschine unter einem dunklen Tuch; der Name cryoWriter One scheint durch",
-      "brief": "Ein Elektronenmikroskop kann die Struktur eines Proteins zeigen, aber nur, wenn die Probe gut ist. Der cryoWriter nimmt mit einer Glaskapillare wenige Nanoliter auf, schreibt sie auf ein 3 mm grosses Gitter und friert es innerhalb von 200 Millisekunden ein. Die erste Version, der cryoWriter AP (akademischer Prototyp), macht das bereits in Forschungslaboren. Der cryoWriter One bringt ihn vom Prototyp in die Produktion und kommt 2027 auf den Markt.",
+      "brief": "Die Kryo-Elektronenmikroskopie (Kryo-EM) löst die Struktur eines Proteins auf, aber nur, wenn die Probe gut vitrifiziert ist. Der cryoWriter aspiriert wenige Nanoliter mit einer Glaskapillare, schreibt sie auf ein 3 mm grosses EM-Gitter und friert es durch Eintauchen innerhalb von 200 Millisekunden ein. Die erste Version, der cryoWriter AP (akademischer Prototyp), macht das bereits in Forschungslaboren. Der cryoWriter One bringt ihn vom Prototyp in die Produktion und kommt 2027 auf den Markt.",
       "story": [
         {
           "title": "Das Schwierige ist die Probe",
-          "text": "Üblicherweise gibt man einen Tropfen auf das Gitter und saugt das meiste davon mit Papier wieder ab. Der cryoWriter schreibt nur so viel, wie das Gitter braucht. Dafür muss die Spitze etwa 3 Mikrometer über dem Gitter bleiben, und Temperatur, Feuchtigkeit und Timing müssen gleichzeitig stimmen. Alles, woran ich arbeite, dient diesem Moment.",
+          "text": "Das Standardverfahren ist das Blotting: Ein Tropfen kommt auf das Gitter, und Filterpapier entfernt das meiste davon. Der cryoWriter dispensiert nur das Volumen, das das Gitter braucht. Dafür muss die Kapillarspitze etwa 3 Mikrometer über dem Gitter bleiben, bei kontrollierter Temperatur, Luftfeuchtigkeit, Dispensierrate und Zeit bis zum Eintauchen. Zusammen bestimmen sie die Eisdicke und damit die Qualität der Daten.",
           "images": [
             {
               "alt": "Nahaufnahme einer dünnen Kapillare über einem Gitter, das eine Pinzette auf einem kleinen Metallblock hält",
-              "caption": "Die Kapillare über dem Gitter, gehalten von der Pinzette. Foto: cryoWrite."
+              "caption": "Die Kapillare über dem EM-Gitter, das die Pinzette auf dem gekühlten Tisch hält. Foto: cryoWrite."
             },
             {
               "alt": "Mikroskopbild der Glasspitze der Kapillare knapp über einem feinen runden Gitter",
@@ -765,7 +765,7 @@
         },
         {
           "title": "Vom Prototyp zum Produkt",
-          "text": "Der AP hat die Methode bewiesen, und die Ergebnisse sind in Nature Communications veröffentlicht. Ein Produkt muss ausserdem sicher, wartbar und reproduzierbar sein, und es muss ohne die Leute laufen, die es gebaut haben. Ich bin der Hauptentwickler seiner ROS2-Software: Bewegung, Kameras, Protokolle und die Bedienoberfläche in PyQt. Ein Beispiel ist der Umgang mit einer blockierten Achse. Die Software hält den Lauf an und informiert die Bedienperson, und sie macht erst weiter, wenn die Tür geschlossen und Bewegung erlaubt ist. Das Eintauchen, bei dem das Gitter gefriert, wird nie wiederholt.",
+          "text": "Der AP hat die Methode bewiesen, und die Ergebnisse sind in Nature Communications veröffentlicht. Ein Produkt muss ausserdem sicher, wartbar und reproduzierbar sein, und es muss ohne die Leute laufen, die es gebaut haben. Ich bin der Hauptentwickler seiner ROS2-Software: Bewegungssteuerung, Kameratreiber, Protokollausführung und die Bedienoberfläche in PyQt. Ein Beispiel ist die Behandlung von Achsblockaden. Blockiert eine Achse, geht der Lauf in einen Fehlerhalt, und die Bedienperson wird benachrichtigt. Er wird erst fortgesetzt, wenn die Türverriegelung geschlossen ist und die Sicherheitsstufe Bewegung zulässt. Das Eintauchen ist von jeder Wiederholung ausgeschlossen.",
           "images": [
             {
               "alt": "Ein Bildschirm mit zwei Kamerabildern, ein Joystick und das beleuchtete Innere eines cryoWriter AP hinter Glastüren",
@@ -775,11 +775,11 @@
         },
         {
           "title": "Echtzeit auf der SPS, Prozess auf ROS2",
-          "text": "Für den cryoWriter One entwerfe ich die Steuerungsarchitektur. Eine SPS mit EtherCAT macht alles, was Echtzeit braucht, und darüber führt ROS2 den Prozess: Protokolle, Bildverarbeitung und Bedienoberfläche. Das geht nur mit einer klaren Vereinbarung zwischen den beiden, deshalb habe ich den Vorschlag für die Befehle und ihre Rückmeldungen geschrieben. Unser SPS-Partner hat ihn umgesetzt, und ich teste ihn von der ROS2-Seite an echter Hardware."
+          "text": "Für den cryoWriter One entwerfe ich die Steuerungsarchitektur. Die SPS übernimmt den deterministischen Teil, Bewegungssteuerung und E/A über EtherCAT, und ROS2 die Prozessebene darüber: Protokollausführung, Bildverarbeitung und Bedienoberfläche. Beide Ebenen treffen sich in einer Befehlsschnittstelle mit Quittierung und Zustandsrückmeldung. Ich habe den Vorschlag für ihre Spezifikation geschrieben, unser SPS-Partner hat sie umgesetzt, und ich führe die Integrationstests von der ROS2-Seite auf dem Prüfstand durch."
         },
         {
-          "title": "Eine Liste für alle Fachgebiete",
-          "text": "Die Maschine verbindet Mechanik, Elektronik, Fluidik, Optik und Biologie, und mehrere Firmen arbeiten daran. Ich pflege die Funktionsliste: jede Funktion der Maschine mit ihrem Gerät und ihrem Signal. Der Elektroplan, das SPS-Programm und die Software gehen alle davon aus. Wenn eine neue Komponente eine bewährte ersetzen soll, teste ich beide auf dem Prüfstand und vergleiche die Daten, bevor wir wechseln.",
+          "title": "Eine Spezifikation für alle Fachgebiete",
+          "text": "Die Maschine verbindet Mechanik, Elektronik, Mikrofluidik, Optik und Biologie, und mehrere Firmen arbeiten daran. Ich schreibe die funktionale Spezifikation: jede Funktion der Maschine mit ihrem Aktor oder Sensor, ihren E/A-Signalen und ihrer Steuerschnittstelle. Der Elektroplan, das SPS-Programm und die Software bauen darauf auf. Bevor eine neue Komponente eine bewährte ersetzt, vergleiche ich die Leistung beider auf dem Prüfstand.",
           "images": [
             {
               "alt": "Das offene Innere eines cryoWriter AP von oben, mit Motoren, einer Kamera, Platinen, Schläuchen und einer Gitterbox",
@@ -789,7 +789,7 @@
         },
         {
           "title": "Draussen in den Laboren",
-          "text": "Die cryoWriter AP arbeiten bereits in Forschungslaboren. Ich installiere und warte sie und finde heraus, warum etwas stehen geblieben ist. Ich habe auch die CI/CD-Pipeline aufgebaut, die jedes Release baut, testet und paketiert, und bringe es auf die Maschinen.",
+          "text": "Die cryoWriter AP arbeiten bereits in Forschungslaboren. Ich nehme sie vor Ort in Betrieb, warte sie und mache die Ursachenanalyse, wenn ein Lauf fehlschlägt. Ich habe auch die CI/CD-Pipeline aufgebaut, die jedes Release baut, testet und paketiert, und bringe es auf die Maschinen.",
           "images": [
             {
               "alt": "Leonardo im grauen Anzug neben einem geschlossenen cryoWriter AP mit dunklen Glastüren",
@@ -799,7 +799,7 @@
         },
         {
           "title": "Noch unter dem Tuch",
-          "text": "Der cryoWriter One ist noch in Arbeit. Die SPS und ROS2 laufen auf dem Prüfstand bereits zusammen, der Schaltschrank und die Tests der Komponenten sind im Gang. Der nächste grosse Schritt ist die Integration: alle Module in einer Maschine. Bis zum Start ist das Bild ganz oben, aus der Ankündigung von cryoWrite, alles, was ich zeigen kann."
+          "text": "Der cryoWriter One ist noch in Arbeit. Die SPS und ROS2 kommunizieren auf dem Prüfstand bereits miteinander, die Auslegung des Schaltschranks und die Komponententests sind im Gang. Der nächste grosse Schritt ist die Systemintegration: alle Module in einer Maschine. Bis zum Start ist das Bild ganz oben, aus der Ankündigung von cryoWrite, alles, was ich zeigen kann."
         }
       ]
     },

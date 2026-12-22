@@ -743,19 +743,19 @@
     },
     "cryoWriterOne": {
       "title": "cryoWriter One",
-      "description": "Un robot che scrive nanolitri di proteina su una griglia e la congela per il microscopio elettronico. Sviluppo il suo software e la sua architettura di controllo, e lo porto dal prototipo alla produzione.",
+      "description": "Un robot per la preparazione di campioni crio-EM: scrive nanolitri di proteina su una griglia EM e la vetrifica. Sviluppo il suo software e la sua architettura di controllo, e lo porto dal prototipo alla produzione.",
       "context": "cryoWrite, Basilea, dal 2025, in corso",
       "role": "Ingegnere robotico: sviluppatore principale del software, architettura di controllo e integrazione elettrica",
       "coverAlt": "Una macchina alta sotto un telo scuro; si intravede il nome cryoWriter One",
-      "brief": "Un microscopio elettronico può mostrare la struttura di una proteina, ma solo se il campione è buono. Il cryoWriter preleva pochi nanolitri con un capillare di vetro, li scrive su una griglia di 3 mm e la congela entro 200 millisecondi. La prima versione, il cryoWriter AP (prototipo accademico), lo fa già in laboratori di ricerca. Il cryoWriter One lo porta dal prototipo alla produzione ed esce nel 2027.",
+      "brief": "La criomicroscopia elettronica (crio-EM) risolve la struttura di una proteina, ma solo se il campione è ben vetrificato. Il cryoWriter aspira pochi nanolitri con un capillare di vetro, li scrive su una griglia EM di 3 mm e la congela per immersione entro 200 millisecondi. La prima versione, il cryoWriter AP (prototipo accademico), lo fa già in laboratori di ricerca. Il cryoWriter One lo porta dal prototipo alla produzione ed esce nel 2027.",
       "story": [
         {
           "title": "Il difficile è il campione",
-          "text": "Il modo comune di preparare una griglia è metterci sopra una goccia e assorbirne quasi tutta con la carta. Il cryoWriter scrive solo quello che serve alla griglia. Per questo la punta deve restare a circa 3 micrometri dalla griglia, e temperatura, umidità e tempi devono essere giusti nello stesso momento. Tutto quello su cui lavoro serve a quel momento.",
+          "text": "Il metodo standard è il blotting: si mette una goccia sulla griglia e la carta da filtro ne rimuove la maggior parte. Il cryoWriter dispensa solo il volume che serve alla griglia. Per questo la punta del capillare deve restare a circa 3 micrometri dalla griglia, con temperatura, umidità, portata di dispensazione e tempo fino all'immersione sotto controllo. Insieme determinano lo spessore del ghiaccio e, con esso, la qualità dei dati.",
           "images": [
             {
               "alt": "Primo piano di un capillare sottile sopra una griglia, tenuta da una pinzetta su un piccolo blocco di metallo",
-              "caption": "Il capillare sopra la griglia, tenuta dalla pinzetta. Foto: cryoWrite."
+              "caption": "Il capillare sopra la griglia EM, che la pinzetta tiene sul piano raffreddato. Foto: cryoWrite."
             },
             {
               "alt": "Vista al microscopio della punta di vetro del capillare appena sopra una griglia rotonda e sottile",
@@ -765,7 +765,7 @@
         },
         {
           "title": "Dal prototipo al prodotto",
-          "text": "L'AP ha dimostrato il metodo, e i risultati sono pubblicati su Nature Communications. Un prodotto deve anche essere sicuro, manutenibile e riproducibile, e deve funzionare senza le persone che lo hanno costruito. Sono lo sviluppatore principale del suo software ROS2: movimento, telecamere, protocolli e l'interfaccia operatore in PyQt. Un esempio è come gestisce un asse che si blocca. Il software sospende la prova e informa l'operatore, e continua solo quando la porta è chiusa e il movimento è consentito. L'immersione che congela la griglia non viene mai ripetuta.",
+          "text": "L'AP ha dimostrato il metodo, e i risultati sono pubblicati su Nature Communications. Un prodotto deve anche essere sicuro, manutenibile e riproducibile, e deve funzionare senza le persone che lo hanno costruito. Sono lo sviluppatore principale del suo software ROS2: controllo del movimento, driver delle telecamere, esecuzione dei protocolli e interfaccia operatore in PyQt. Un esempio è la gestione dello stallo. Quando un asse va in stallo, l'esecuzione passa in sospensione per guasto e l'operatore viene avvisato. Riprende solo con l'interblocco della porta chiuso e un livello di sicurezza che consente il movimento. L'immersione è esclusa da qualsiasi nuovo tentativo.",
           "images": [
             {
               "alt": "Uno schermo con due immagini delle telecamere, un joystick e l'interno illuminato di un cryoWriter AP dietro porte di vetro",
@@ -775,11 +775,11 @@
         },
         {
           "title": "Tempo reale sul PLC, processo su ROS2",
-          "text": "Per il cryoWriter One progetto l'architettura di controllo. Un PLC con EtherCAT fa tutto ciò che richiede il tempo reale, e ROS2 gestisce il processo al di sopra: protocolli, visione e interfaccia. Funziona solo con un contratto chiaro tra i due, quindi ho scritto la proposta per i comandi e le loro risposte. Il nostro partner per il PLC l'ha implementata, e io la provo dal lato ROS2 su hardware reale."
+          "text": "Per il cryoWriter One progetto l'architettura di controllo. Il PLC esegue la parte deterministica, controllo del movimento e I/O su EtherCAT, e ROS2 il livello di processo al di sopra: esecuzione dei protocolli, visione artificiale e interfaccia operatore. I due livelli si incontrano in un'interfaccia di comando con conferma e feedback di stato. Ho scritto la proposta della sua specifica, il nostro partner per il PLC l'ha implementata, e io eseguo i test di integrazione dal lato ROS2 sul banco di prova."
         },
         {
-          "title": "Una lista per tutte le discipline",
-          "text": "La macchina unisce meccanica, elettronica, fluidica, ottica e biologia, e ci lavorano diverse aziende. Tengo aggiornata la lista delle funzioni: ogni funzione della macchina, con il suo dispositivo e il suo segnale. Lo schema elettrico, il programma del PLC e il software partono tutti da lì. Quando un componente nuovo deve sostituirne uno collaudato, li provo entrambi sul banco e confronto i dati prima di cambiare.",
+          "title": "Una specifica per tutte le discipline",
+          "text": "La macchina combina meccanica, elettronica, microfluidica, ottica e biologia, e ci lavorano diverse aziende. Scrivo la specifica funzionale: ogni funzione della macchina, con il suo attuatore o sensore, i suoi segnali di I/O e la sua interfaccia di controllo. Lo schema elettrico, il programma del PLC e il software si basano su di essa. Prima che un componente nuovo ne sostituisca uno collaudato, confronto le prestazioni di entrambi sul banco di prova.",
           "images": [
             {
               "alt": "L'interno aperto di un cryoWriter AP visto dall'alto, con motori, una telecamera, schede elettroniche, tubi e una scatola per griglie",
@@ -789,7 +789,7 @@
         },
         {
           "title": "Nei laboratori",
-          "text": "I cryoWriter AP lavorano già in laboratori di ricerca. Li installo, faccio assistenza e scopro perché qualcosa si è fermato. Ho anche costruito la pipeline CI/CD che compila, testa e pacchettizza ogni release, e la distribuisco sulle macchine.",
+          "text": "I cryoWriter AP lavorano già in laboratori di ricerca. Mi occupo della messa in servizio e della manutenzione sul posto, e dell'analisi della causa radice quando un'esecuzione fallisce. Ho anche costruito la pipeline CI/CD che compila, testa e pacchettizza ogni release, e la distribuisco sulle macchine.",
           "images": [
             {
               "alt": "Leonardo in abito grigio accanto a un cryoWriter AP chiuso con porte di vetro scuro",
@@ -799,7 +799,7 @@
         },
         {
           "title": "Ancora sotto il telo",
-          "text": "Il cryoWriter One è un lavoro in corso. Il PLC e ROS2 funzionano già insieme sul banco di prova, mentre il quadro elettrico e le prove dei componenti sono in corso. Il prossimo grande passo è l'integrazione: tutti i moduli in una sola macchina. Fino al lancio, l'immagine in alto, dall'annuncio di cryoWrite, è tutto ciò che posso mostrare."
+          "text": "Il cryoWriter One è un lavoro in corso. Il PLC e ROS2 comunicano già sul banco di prova, mentre la progettazione del quadro di controllo e i test dei componenti sono in corso. Il prossimo grande passo è l'integrazione di sistema: tutti i moduli in una sola macchina. Fino al lancio, l'immagine in alto, dall'annuncio di cryoWrite, è tutto ciò che posso mostrare."
         }
       ]
     },

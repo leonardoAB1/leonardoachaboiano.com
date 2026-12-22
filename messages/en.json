@@ -743,19 +743,19 @@
     },
     "cryoWriterOne": {
       "title": "cryoWriter One",
-      "description": "A robot that writes nanolitres of protein onto a grid and freezes it for the electron microscope. I develop its software and its control architecture, and take it from prototype to production.",
+      "description": "A robot for cryo-EM sample preparation: it writes nanolitres of protein onto an EM grid and vitrifies it. I develop its software and its control architecture, and take it from prototype to production.",
       "context": "cryoWrite, Basel, since 2025, in progress",
       "role": "Robotics Engineer: main developer of the software, control architecture, and electrical integration",
       "coverAlt": "A tall machine under a dark cloth; the name cryoWriter One shows through",
-      "brief": "An electron microscope can show the structure of a protein, but only if the sample is good. The cryoWriter picks up a few nanolitres with a glass capillary, writes them onto a 3 mm grid, and freezes the grid within 200 milliseconds. The first version, the cryoWriter AP (academic prototype), already does this in research labs. The cryoWriter One takes it from prototype to production, and it launches in 2027.",
+      "brief": "Cryo-electron microscopy (cryo-EM) resolves the structure of a protein, but only if the sample is vitrified well. The cryoWriter aspirates a few nanolitres with a glass capillary, writes them onto a 3 mm EM grid, and plunge-freezes the grid within 200 milliseconds. The first version, the cryoWriter AP (academic prototype), already does this in research labs. The cryoWriter One takes it from prototype to production, and it launches in 2027.",
       "story": [
         {
           "title": "The sample is the hard part",
-          "text": "The common way to prepare a grid is to put a drop on it and blot most of it away. The cryoWriter writes only what the grid needs. For that, the tip has to stay about 3 micrometres above the grid, and the temperature, the humidity, and the timing have to be right at the same time. Everything I work on serves that moment.",
+          "text": "The standard method is blotting: a drop goes onto the grid, and filter paper removes most of it. The cryoWriter dispenses only the volume the grid needs. For that, the capillary tip has to stay about 3 micrometres above the grid, with the temperature, the humidity, the dispense rate, and the spot-to-plunge time under control. Together they set the thickness of the ice, and with it the quality of the data.",
           "images": [
             {
               "alt": "Close-up of a thin capillary touching down on a grid, which tweezers hold on a small metal block",
-              "caption": "The capillary above the grid, held by the tweezers. Photo: cryoWrite."
+              "caption": "The capillary above the EM grid, which the tweezers hold on the cooled stage. Photo: cryoWrite."
             },
             {
               "alt": "Microscope view of the glass tip of the capillary just above a fine round grid",
@@ -765,7 +765,7 @@
         },
         {
           "title": "From prototype to product",
-          "text": "The AP proved the method, and the results are published in Nature Communications. A product also has to be safe, maintainable, and reproducible, and it has to run without the people who built it. I am the main developer of its ROS2 software: motion, cameras, protocols, and the PyQt operator interface. One example is how it handles a stalled axis. The software holds the run and informs the operator, and it continues only once the door is closed and motion is allowed. The plunge that freezes the grid is never repeated.",
+          "text": "The AP proved the method, and the results are published in Nature Communications. A product also has to be safe, maintainable, and reproducible, and it has to run without the people who built it. I am the main developer of its ROS2 software: motion control, camera drivers, protocol execution, and the PyQt operator interface. One example is stall handling. When an axis stalls, the run goes into a fault hold and the operator is notified. It resumes only when the door interlock is closed and the safety level permits motion. The plunge is excluded from any retry.",
           "images": [
             {
               "alt": "A screen with two camera views, a joystick, and the lit inside of a cryoWriter AP behind glass doors",
@@ -775,11 +775,11 @@
         },
         {
           "title": "Real time on the PLC, process on ROS2",
-          "text": "For the cryoWriter One, I design the control architecture. A PLC with EtherCAT does everything that needs real time, and ROS2 runs the process on top: protocols, vision, and the interface. This only works with a clear contract between the two, so I wrote the proposal for the commands and their feedback. Our PLC partner implemented it, and I test it from the ROS2 side on real hardware."
+          "text": "For the cryoWriter One, I design the control architecture. The PLC runs the deterministic part, motion control and I/O over EtherCAT, and ROS2 runs the process layer above it: protocol execution, computer vision, and the operator interface. The two layers meet in one command interface with acknowledgement and state feedback. I wrote its specification proposal, our PLC partner implemented it, and I run the integration tests from the ROS2 side on the test bench."
         },
         {
-          "title": "One list for all disciplines",
-          "text": "The machine joins mechanics, electronics, fluidics, optics, and biology, and several companies work on it. I maintain the function list: every function of the machine, with its device and its signal. The electrical schematic, the PLC program, and the software all start from it. When a new component should replace a proven one, I test both on the bench and compare the data before we switch.",
+          "title": "One specification for all disciplines",
+          "text": "The machine combines mechanics, electronics, microfluidics, optics, and biology, and several companies work on it. I write the functional specification: every function of the machine, with its actuator or sensor, its I/O signals, and its control interface. The electrical schematic, the PLC program, and the software are built on it. Before a new component replaces a proven one, I benchmark both on the test bench.",
           "images": [
             {
               "alt": "The open inside of a cryoWriter AP from above, with motors, a camera, circuit boards, tubes, and a grid box",
@@ -789,7 +789,7 @@
         },
         {
           "title": "Out in the labs",
-          "text": "The cryoWriter APs already work in research labs. I install them, service them, and find out why something stopped. I also built the CI/CD pipeline that builds, tests, and packages each release, and I deploy it to the machines.",
+          "text": "The cryoWriter APs already work in research labs. I commission and service them on site, and I do the root cause analysis when a run fails. I also built the CI/CD pipeline that builds, tests, and packages each release, and I deploy it to the machines.",
           "images": [
             {
               "alt": "Leonardo in a grey suit beside a closed cryoWriter AP with dark glass doors",
@@ -799,7 +799,7 @@
         },
         {
           "title": "Still under the cloth",
-          "text": "The cryoWriter One is work in progress. The PLC and ROS2 already run together on the test bench, while the electrical cabinet and the component tests are ongoing. The next big step is the integration: all modules in one machine. Until the launch, the picture at the top, from the announcement by cryoWrite, is all I can show."
+          "text": "The cryoWriter One is work in progress. The PLC and ROS2 already communicate on the test bench, while the control cabinet design and the component tests are ongoing. The next big step is system integration: all modules in one machine. Until the launch, the picture at the top, from the announcement by cryoWrite, is all I can show."
         }
       ]
     },
