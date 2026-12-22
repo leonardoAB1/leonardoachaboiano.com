@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.19.1...v1.20.0) (2026-12-22)
+
+
+### Features
+
+* show the places i have been on the globe and the cv ([#348](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/348)) ([22dad9d](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/22dad9d9a58ad117d3d9e61057bd7784d6a19aa6))
+
 ## [1.19.1](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.19.0...v1.19.1) (2026-12-22)
 
 
