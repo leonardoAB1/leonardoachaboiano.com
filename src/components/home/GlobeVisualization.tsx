@@ -125,6 +125,25 @@ const PLACE_DEEP = "#b8860b";
 // rescales the tubes with zoom so they keep this width on screen.
 const ARC_STROKE = 0.4;
 
+// three-globe's default globe radius, and the camera's starting distance from
+// the centre (sqrt(40^2 + 320^2)).
+const GLOBE_RADIUS = 100;
+const DEFAULT_CAM_DIST = Math.hypot(40, 320);
+
+// Zoom limits, as camera distance from the centre. The closest stays 30 above
+// the surface: closer in, the tallest arcs (up to 40 above) pass right next
+// to the camera and cross the view as thick bars.
+const MIN_CAM_DIST = GLOBE_RADIUS + 30;
+const MAX_CAM_DIST = 520;
+
+// Size factor for the markers and arcs, 1 at the starting zoom. What the eye
+// sees follows the distance to the globe's surface, not to its centre: fully
+// zoomed in, the camera is 130 from the centre but only 30 from the surface.
+// Scaling by this keeps dots and lines the same size on screen at every zoom.
+function zoomScale(camDist: number): number {
+  return (camDist - GLOBE_RADIUS) / (DEFAULT_CAM_DIST - GLOBE_RADIUS);
+}
+
 const ALL_ARCS: GlobeArc[] = [
   ...CAREER_ARCS.map((arc) => ({ ...arc, kind: "career" as const })),
   ...flightRoutes.map(([from, to]) => ({
@@ -250,13 +269,12 @@ function scheduleReveal(callback: () => void): void {
 // sphere occludes sprites on the back face (correct visibility without extra logic).
 function buildSprites(
   activeIdx: number,
-  camZ: number,
+  scale: number,
   THREE: ThreeNamespace,
   globe: Object3D,
   activeTex: CanvasTexture,
   inactiveTex: CanvasTexture,
 ): MarkerSprite[] {
-  const scale = camZ / 320;
   return timelineEntries.map((entry, i) => {
     const isActive = i === activeIdx;
     const alt = isActive ? 0.025 : 0.01;
@@ -282,12 +300,11 @@ function buildSprites(
 // these can never select a timeline entry. userData.index is the place's index
 // in visitedPlaces, used by the hover hit-test to pick its label.
 function buildPlaceSprites(
-  camZ: number,
+  scale: number,
   THREE: ThreeNamespace,
   globe: Object3D,
   tex: CanvasTexture,
 ): MarkerSprite[] {
-  const scale = camZ / 320;
   return visitedPlaces.map((place, i) => {
     const pos = latLngToLocal(place.coordinates[0], place.coordinates[1], 0.01);
     const mat = new THREE.SpriteMaterial({
@@ -374,6 +391,8 @@ export function GlobeVisualization({
   // Target orientation in SO(3). Null until the init effect loads THREE.
   const targetQuatRef = useRef<Quaternion | null>(null);
   const camPosRef = useRef({ x: 0, y: 40, z: 320 });
+  // Current zoomScale, so markers rebuilt while zoomed in get the right size.
+  const zoomScaleRef = useRef(1);
   // Populated by the init effect; called by Effect 1 to clear drag momentum
   // before setting a new programmatic target so the two don't fight each other.
   const stopMomentumRef = useRef<() => void>(() => {});
@@ -476,7 +495,7 @@ export function GlobeVisualization({
     // Rebuild sprites reusing the pre-built shared textures.
     spritesRef.current = buildSprites(
       activeIndex,
-      camPosRef.current.z,
+      zoomScaleRef.current,
       threeRef.current,
       globeRef.current,
       activeMarkerTexRef.current,
@@ -557,6 +576,7 @@ export function GlobeVisualization({
       camera.lookAt(0, 0, 0);
       cameraRef.current = camera;
       camPosRef.current = { x: 0, y: 40, z: 320 };
+      zoomScaleRef.current = 1;
 
       // ── Lighting ──────────────────────────────────────────────────────────
       // Soft neutral sky so the Blue Marble texture reads in its natural colours.
@@ -711,7 +731,7 @@ export function GlobeVisualization({
           );
           spritesRef.current = buildSprites(
             initialActiveIndex,
-            camPosRef.current.z,
+            zoomScaleRef.current,
             THREE,
             globe,
             activeMarkerTexRef.current,
@@ -722,7 +742,7 @@ export function GlobeVisualization({
           // texture, built once here since places never change.
           placeMarkerTexRef.current = makeGlowTexture(THREE, PLACE_GLOW, 0.55);
           placeSpritesRef.current = buildPlaceSprites(
-            camPosRef.current.z,
+            zoomScaleRef.current,
             THREE,
             globe,
             placeMarkerTexRef.current,
@@ -830,18 +850,16 @@ export function GlobeVisualization({
           camPosRef.current.y,
           camPosRef.current.z,
         );
-        // Wheel handler clamps the camera distance from origin to [115, 520];
+        // Wheel handler clamps the camera distance from origin to
+        // [MIN_CAM_DIST, MAX_CAM_DIST];
         // mirror that here so reset never escapes the allowed zoom band.
-        const clampedR = Math.max(115, Math.min(520, r));
+        const clampedR = Math.max(MIN_CAM_DIST, Math.min(MAX_CAM_DIST, r));
         const k = clampedR / Math.hypot(40, 320);
         userCamVec = { x: 0, y: 40 * k, z: 320 * k };
       };
 
-      // Tracks camera distance used for the last sprite scale rebuild.
-      // 322.5 = sqrt(40^2 + 320^2) = default camera distance from origin.
-      let lastMarkerCamDist = camera.position.length();
-      // Arcs are built for the default camera distance from the surface.
-      let lastArcSurfaceDist = 322.5 - globe.getGlobeRadius();
+      // zoomScale of the last marker and arc resize. Both start at 1.
+      let lastZoomScale = 1;
 
       const onPointerDown = (e: PointerEvent) => {
         isDragging = true;
@@ -981,8 +999,8 @@ export function GlobeVisualization({
           // step < 0 (scroll up)   = zoom in  = move toward (addScaledVector with -step > 0)
           const newPos = camVec.addScaledVector(dir, -step);
           const dist = newPos.length();
-          if (dist < 115) newPos.multiplyScalar(115 / dist);
-          if (dist > 520) newPos.multiplyScalar(520 / dist);
+          if (dist < MIN_CAM_DIST) newPos.multiplyScalar(MIN_CAM_DIST / dist);
+          if (dist > MAX_CAM_DIST) newPos.multiplyScalar(MAX_CAM_DIST / dist);
           userCamVec = { x: newPos.x, y: newPos.y, z: newPos.z };
         } else {
           // Active location is not on the camera-facing hemisphere (not in
@@ -992,7 +1010,10 @@ export function GlobeVisualization({
           // stays fixed - unlike a world-Z nudge, which drifts the view when
           // the camera is off-axis from a prior zoom-toward-location.
           const curDist = camVec.length();
-          const newDist = Math.max(115, Math.min(520, curDist + step));
+          const newDist = Math.max(
+            MIN_CAM_DIST,
+            Math.min(MAX_CAM_DIST, curDist + step),
+          );
           camVec.multiplyScalar(newDist / curDist);
           userCamVec = { x: camVec.x, y: camVec.y, z: camVec.z };
         }
@@ -1078,34 +1099,25 @@ export function GlobeVisualization({
         // be updated so the globe stays centered on screen.
         camera.lookAt(0, 0, 0);
 
-        // Update sprite scales when camera distance changes enough so their
-        // apparent angular size stays constant regardless of zoom level.
+        // Keep markers and arcs the same size on screen at every zoom level,
+        // resizing them when the zoom has changed by more than 4%.
         const camDist = camera.position.length();
-        if (Math.abs(camDist - lastMarkerCamDist) > 3) {
-          lastMarkerCamDist = camDist;
-          // 322.5 = sqrt(40^2 + 320^2) = default camera distance from origin
-          const s = camDist / 322.5;
+        const zoom = zoomScale(camDist);
+        if (Math.abs(zoom / lastZoomScale - 1) > 0.04) {
+          lastZoomScale = zoom;
+          zoomScaleRef.current = zoom;
           spritesRef.current.forEach((sprite) => {
-            sprite.scale.setScalar(sprite.userData.baseSize * s);
+            sprite.scale.setScalar(sprite.userData.baseSize * zoom);
           });
           placeSpritesRef.current.forEach((sprite) => {
-            sprite.scale.setScalar(sprite.userData.baseSize * s);
+            sprite.scale.setScalar(sprite.userData.baseSize * zoom);
           });
-        }
 
-        // Keep the arcs the same width on screen at every zoom level: their
-        // tubes are sized in globe units, so they would look thicker as the
-        // camera moves in. Rebuilding only the tube shape keeps each arc's
-        // material, so the dash animation carries on without a jump. Going
-        // through three-globe's arcStroke would reset the dashes instead.
-        const surfaceDist = camDist - globeRadius;
-        if (Math.abs(surfaceDist / lastArcSurfaceDist - 1) > 0.04) {
-          lastArcSurfaceDist = surfaceDist;
-          // Apparent width follows the distance to the surface, not to the
-          // centre: fully zoomed in, the camera is 115 from the centre but
-          // only 15 from the surface.
-          const radius =
-            (ARC_STROKE / 2) * (surfaceDist / (322.5 - globeRadius));
+          // Arc tubes are sized in globe units. Rebuilding only the tube
+          // shape keeps each arc's material, so the dash animation carries on
+          // without a jump. Going through three-globe's arcStroke would reset
+          // the dashes instead.
+          const radius = (ARC_STROKE / 2) * zoom;
           globe.traverse((obj) => {
             const mesh = obj as Mesh;
             if (mesh.geometry?.type !== "TubeGeometry") return;
