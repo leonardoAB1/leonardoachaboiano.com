@@ -130,9 +130,15 @@ const ARC_STROKE = 0.4;
 const GLOBE_RADIUS = 100;
 const DEFAULT_CAM_DIST = Math.hypot(40, 320);
 
+// Zoom limits, as camera distance from the centre. The closest stays 30 above
+// the surface: closer in, the tallest arcs (up to 40 above) pass right next
+// to the camera and cross the view as thick bars.
+const MIN_CAM_DIST = GLOBE_RADIUS + 30;
+const MAX_CAM_DIST = 520;
+
 // Size factor for the markers and arcs, 1 at the starting zoom. What the eye
 // sees follows the distance to the globe's surface, not to its centre: fully
-// zoomed in, the camera is 115 from the centre but only 15 from the surface.
+// zoomed in, the camera is 130 from the centre but only 30 from the surface.
 // Scaling by this keeps dots and lines the same size on screen at every zoom.
 function zoomScale(camDist: number): number {
   return (camDist - GLOBE_RADIUS) / (DEFAULT_CAM_DIST - GLOBE_RADIUS);
@@ -844,9 +850,10 @@ export function GlobeVisualization({
           camPosRef.current.y,
           camPosRef.current.z,
         );
-        // Wheel handler clamps the camera distance from origin to [115, 520];
+        // Wheel handler clamps the camera distance from origin to
+        // [MIN_CAM_DIST, MAX_CAM_DIST];
         // mirror that here so reset never escapes the allowed zoom band.
-        const clampedR = Math.max(115, Math.min(520, r));
+        const clampedR = Math.max(MIN_CAM_DIST, Math.min(MAX_CAM_DIST, r));
         const k = clampedR / Math.hypot(40, 320);
         userCamVec = { x: 0, y: 40 * k, z: 320 * k };
       };
@@ -992,8 +999,8 @@ export function GlobeVisualization({
           // step < 0 (scroll up)   = zoom in  = move toward (addScaledVector with -step > 0)
           const newPos = camVec.addScaledVector(dir, -step);
           const dist = newPos.length();
-          if (dist < 115) newPos.multiplyScalar(115 / dist);
-          if (dist > 520) newPos.multiplyScalar(520 / dist);
+          if (dist < MIN_CAM_DIST) newPos.multiplyScalar(MIN_CAM_DIST / dist);
+          if (dist > MAX_CAM_DIST) newPos.multiplyScalar(MAX_CAM_DIST / dist);
           userCamVec = { x: newPos.x, y: newPos.y, z: newPos.z };
         } else {
           // Active location is not on the camera-facing hemisphere (not in
@@ -1003,7 +1010,10 @@ export function GlobeVisualization({
           // stays fixed - unlike a world-Z nudge, which drifts the view when
           // the camera is off-axis from a prior zoom-toward-location.
           const curDist = camVec.length();
-          const newDist = Math.max(115, Math.min(520, curDist + step));
+          const newDist = Math.max(
+            MIN_CAM_DIST,
+            Math.min(MAX_CAM_DIST, curDist + step),
+          );
           camVec.multiplyScalar(newDist / curDist);
           userCamVec = { x: camVec.x, y: camVec.y, z: camVec.z };
         }
