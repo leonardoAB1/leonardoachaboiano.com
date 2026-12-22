@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import type { ReactElement } from "react";
 import { EngineeringPhilosophy } from "@/components/home/EngineeringPhilosophy";
+import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { Hero } from "@/components/home/Hero";
 import type { Locale } from "@/i18n/routing";
 
@@ -17,6 +18,7 @@ export default async function HomePage({
   return (
     <div className="-mt-14 relative overflow-hidden">
       <Hero />
+      <FeaturedProjects />
       <EngineeringPhilosophy />
     </div>
   );

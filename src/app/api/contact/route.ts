@@ -1,20 +1,26 @@
 import { NextResponse } from "next/server";
-import { z } from "zod/v4";
-
-const schema = z.object({
-  email: z.string().email(),
-  subject: z.string().min(5),
-  message: z.string().min(20),
-});
+import {
+  contactMessageSchema,
+  deliverContactMessage,
+} from "@/lib/contact-message";
 
 export async function POST(request: Request): Promise<NextResponse> {
-  try {
-    const body = await request.json();
-    const data = schema.parse(body);
-    // TODO: integrate email service (Resend, Nodemailer) when ready
-    console.log("Contact form submission:", data);
-    return NextResponse.json({ success: true });
-  } catch {
+  const body: unknown = await request.json().catch(() => null);
+  const parsed = contactMessageSchema.safeParse(body);
+  if (!parsed.success) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return NextResponse.json(
+      { error: "Delivery unavailable" },
+      { status: 503 },
+    );
+  }
+
+  const delivered = await deliverContactMessage(parsed.data, apiKey);
+  return delivered
+    ? NextResponse.json({ success: true })
+    : NextResponse.json({ error: "Delivery failed" }, { status: 502 });
 }

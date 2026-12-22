@@ -13,7 +13,7 @@ import { Separator } from "@/components/ui/Separator";
 import { Eyebrow } from "@/components/ui/Typography";
 import { achievementKeys } from "@/data/achievements";
 import { languages } from "@/data/languages";
-import { skillGroups } from "@/data/skills";
+import { allSkills, translatedSkillKeys } from "@/data/skills";
 import { timelineEntries } from "@/data/timeline";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import {
@@ -69,18 +69,10 @@ export function CVContent(): ReactElement {
   // means mobile never downloads or executes the three.js bundle at all.
   const isDesktop = useMediaQuery("(min-width: 1024px)");
 
-  // Build the flat skill list with locale-aware labels.
-  // Most skills are proper nouns that don't need translation;
-  // only "Industrial Instrumentation" has a locale-specific name.
-  const allLabeledSkills = skillGroups.flatMap(({ skills }) =>
-    skills.map((key) => ({
-      key,
-      label:
-        key === "Industrial Instrumentation"
-          ? t("skillLabels.industrialInstrumentation")
-          : key,
-    })),
-  );
+  const allLabeledSkills = allSkills.map((key) => {
+    const labelKey = translatedSkillKeys[key];
+    return { key, label: labelKey ? t(`skillLabels.${labelKey}`) : key };
+  });
 
   // All entries resolved once - same set as the hero, no cvVisible filtering.
   // Each carries its original array index so clicks map to the correct globe
@@ -157,7 +149,7 @@ export function CVContent(): ReactElement {
                     onClick={() => handleSelect(entry.originalIndex)}
                     className={cn(
                       "w-full text-start transition-opacity duration-200",
-                      !isActive && "opacity-50 hover:opacity-80",
+                      !isActive && "lg:opacity-80 lg:hover:opacity-100",
                     )}
                     aria-pressed={isActive}
                   >
@@ -214,9 +206,6 @@ export function CVContent(): ReactElement {
               <div className="grid grid-cols-2 gap-x-4 gap-y-5">
                 {languages.map(({ nameKey, levelKey, countries }) => (
                   <div key={nameKey} className="flex flex-col gap-1.5">
-                    <span className="sr-only">
-                      {t(`languageNames.${nameKey}`)}
-                    </span>
                     <div className="flex gap-1">
                       {countries.map((code) => (
                         <Image
@@ -229,7 +218,10 @@ export function CVContent(): ReactElement {
                         />
                       ))}
                     </div>
-                    <span className="text-xs text-ink-4">
+                    <span className="text-sm text-ink-2">
+                      {t(`languageNames.${nameKey}`)}
+                    </span>
+                    <span className="text-xs text-ink-3">
                       {t(`languageLevels.${levelKey}`)}
                     </span>
                   </div>

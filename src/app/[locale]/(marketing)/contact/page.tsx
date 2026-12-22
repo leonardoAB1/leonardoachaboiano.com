@@ -2,7 +2,9 @@ import { ArrowDownRight } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactElement, SVGProps } from "react";
+import { ContactEmailLink } from "@/components/contact/ContactEmailLink";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { ContactLinkHub } from "@/components/contact/ContactLinkHub";
 import { ProfileQrToggle } from "@/components/contact/ProfileQrToggle";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import {
@@ -43,6 +45,9 @@ export default async function ContactPage({
 
   const t = await getTranslations("Contact");
   const tCommon = await getTranslations("Common");
+
+  // Read at build time: after adding the key, the site must be deployed again.
+  const canDeliver = Boolean(process.env.RESEND_API_KEY);
 
   // QR generated server-side so the `qrcode` lib never reaches the client bundle;
   // only the finished path string crosses into the client toggle component.
@@ -105,14 +110,34 @@ export default async function ContactPage({
     // navbar and lg:h-svh pins the whole page to exactly one screen (the
     // global footer is hidden on this route). Below lg the stacked layout
     // scrolls naturally.
-    <section className="-mt-14 flex min-h-svh flex-col px-4 pb-4 pt-20 sm:px-6 lg:h-svh">
+    <section className="-mt-14 flex h-svh flex-col overflow-hidden px-3 pb-2 pt-16 sm:px-6 lg:pb-4 lg:pt-20">
+      <ContactLinkHub
+        heading={t("heading")}
+        intro={t("links.intro")}
+        role={tCommon("role")}
+        outlineLine={t("outlineLine")}
+        githubDescription={t("links.githubDescription")}
+        linkedinDescription={t("links.linkedinDescription")}
+        instagramDescription={t("links.instagramDescription")}
+        facebookDescription={t("links.facebookDescription")}
+        emailTitle={t("links.emailTitle")}
+        emailDescription={t("links.emailDescription")}
+        photoAlt={siteConfig.name}
+        qrAlt={t("qrAlt")}
+        qrPath={qr.path}
+        qrViewBox={qr.viewBox}
+        tapHint={t("tapHint")}
+        qrCaption={t("qrCaption")}
+        showQrLabel={t("showQr")}
+        showPhotoLabel={t("showPhoto")}
+      />
       {/* Single connected box: straight corners so the teal border reads as
           a ruled grid line rather than a card. overflow-hidden clips the
           decorative outline lettering at the border, like the reference.
           Transparent on purpose - the section's paper texture runs through
           continuously (a second .grain here would tile from a different
           origin and seam at the border). */}
-      <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div className="relative hidden min-h-0 flex-1 flex-col overflow-hidden lg:flex">
         {/* Box edges as drawable rules (reference style): borders cannot be
             scale-animated, so each structural line is its own 1px element
             that draws in, staggered so the grid appears to sketch itself. */}
@@ -255,7 +280,7 @@ export default async function ContactPage({
             </div>
           </AnimatedSection>
 
-          {/* Right: form. On mobile it stacks under the identity block with a
+          {/* Right: form, or an email link when no mail key is set. On mobile it stacks under the identity block with a
                 teal top rule (a drawable line, lg hides it since the grid
                 divider takes over); the column scrolls internally if the
                 viewport is unusually short. */}
@@ -267,7 +292,14 @@ export default async function ContactPage({
               aria-hidden="true"
               className="rule-x draw-x absolute inset-x-0 top-0 lg:hidden [animation-delay:250ms]"
             />
-            <ContactForm />
+            {canDeliver ? (
+              <ContactForm />
+            ) : (
+              <ContactEmailLink
+                title={t("links.emailTitle")}
+                description={t("links.emailDescription")}
+              />
+            )}
           </AnimatedSection>
         </div>
 

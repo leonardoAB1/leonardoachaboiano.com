@@ -13,6 +13,7 @@ interface FormValues {
   email: string;
   subject: string;
   message: string;
+  company?: string;
 }
 
 const inputClasses = cn(
@@ -68,6 +69,7 @@ export function ContactForm(): ReactElement {
         email: z.string().email(t("validation.emailInvalid")),
         subject: z.string().min(5, t("validation.subjectMin")),
         message: z.string().min(20, t("validation.messageMin")),
+        company: z.string().optional(),
       }),
     [t],
   );
@@ -115,6 +117,7 @@ export function ContactForm(): ReactElement {
           id="email"
           type="email"
           autoComplete="email"
+          maxLength={254}
           placeholder={t("emailPlaceholder")}
           className={inputClasses}
           {...register("email")}
@@ -128,6 +131,7 @@ export function ContactForm(): ReactElement {
       >
         <input
           id="subject"
+          maxLength={150}
           type="text"
           placeholder={t("subjectPlaceholder")}
           className={inputClasses}
@@ -143,11 +147,22 @@ export function ContactForm(): ReactElement {
         <textarea
           id="message"
           rows={6}
+          maxLength={5000}
           placeholder={t("messagePlaceholder")}
           className={cn(inputClasses, "resize-y")}
           {...register("message")}
         />
       </FieldWrapper>
+
+      {/* Trap for bots: the server rejects messages that fill this in. */}
+      <div aria-hidden="true" className="hidden">
+        <input
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register("company")}
+        />
+      </div>
 
       <div className="flex flex-col gap-3">
         <Button
@@ -164,11 +179,15 @@ export function ContactForm(): ReactElement {
         </Button>
 
         {status === "success" && (
-          <p className="text-sm text-brand">{t("success")}</p>
+          <p role="status" className="text-sm text-brand">
+            {t("success")}
+          </p>
         )}
 
         {status === "error" && (
-          <p className="text-sm text-red-500">{t("error")}</p>
+          <p role="alert" className="text-sm text-red-500">
+            {t("error")}
+          </p>
         )}
       </div>
     </form>

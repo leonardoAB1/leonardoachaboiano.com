@@ -42,7 +42,7 @@
         "Geek della tecnologia",
         "Maker"
       ],
-      "intro": "Lavoro tra progettazione elettronica, firmware embedded, sistemi di controllo e ingegneria meccanica, dalle schede a circuiti stampati ai meccanismi funzionanti.",
+      "intro": "Sviluppo software di robotica in ROS2, progetto l'elettronica e costruisco la meccanica che l'accompagna.",
       "viewCv": "Vedi CV",
       "getInTouch": "Contattami"
     },
@@ -72,7 +72,8 @@
       }
     },
     "FeaturedProjects": {
-      "heading": "Progetti in evidenza"
+      "heading": "Progetti in evidenza",
+      "viewAll": "Tutti i progetti"
     },
     "ContactCTA": {
       "heading": "Costruiamo qualcosa di entusiasmante.",
@@ -119,15 +120,40 @@
       "a2": "A2"
     },
     "skillLabels": {
-      "industrialInstrumentation": "Strumentazione Industriale"
+      "pcbDesign": "Progettazione PCB",
+      "soldering": "Saldatura",
+      "printing3d": "Stampa 3D",
+      "cncLathe": "Tornio CNC",
+      "laserCutting": "Taglio laser",
+      "industrialInstrumentation": "Strumentazione industriale"
     },
-    "summary": "Ingegnere meccatronico con esperienza professionale in robotica, sistemi embedded e design di prodotto. Specializzato nello sviluppo di soluzioni innovative per sfide ingegneristiche complesse, con un solido track record nel problem-solving, nel lavoro di squadra e nel contributo a progetti tecnologici avanzati in ambienti internazionali."
+    "summary": "Generalista per scelta: lavoro tra meccanica, elettronica e software. Cerco la soluzione appropriata, quella che rispetta le specifiche e che altri possono costruire, mantenere e riparare. Metto tutto per iscritto, così chi viene dopo non riparte da zero.",
+    "pdf": {
+      "summary": "Profilo",
+      "workExperience": "Esperienza lavorativa",
+      "education": "Istruzione",
+      "achievements": "Riconoscimenti",
+      "languages": "Lingue",
+      "skills": "Competenze",
+      "hardSkills": "Tecniche",
+      "softSkills": "Personali",
+      "nationality": "Cittadinanza UE (permesso B)"
+    },
+    "softSkills": [
+      "Gestione del tempo",
+      "Apprendimento continuo",
+      "Adattabilità",
+      "Disciplina",
+      "Networking",
+      "Documentazione",
+      "Disegno"
+    ]
   },
   "Achievements": {
     "icpc": {
-      "label": "Campione - Concorso Regionale ICPC",
-      "date": "ago 2024",
-      "description": "Ha guidato un team di 3 persone al 1° posto nel Concorso di Programmazione"
+      "label": "1° posto, Santa Cruz - ICPC Bolivia",
+      "date": "giu 2024",
+      "description": "Guida di un team di 3 persone nella fase di Santa Cruz delle qualificazioni nazionali"
     },
     "diplomaHonour2": {
       "label": "Diploma d'Onore",
@@ -135,7 +161,7 @@
       "description": "2° posto in Ing. Meccatronica semestre 2-2023"
     },
     "cswa": {
-      "label": "Certified SOLIDWORKS Associate (CSWA)",
+      "label": "SOLIDWORKS Associate (CSWA)",
       "date": "nov 2023",
       "description": "Certifica la competenza nella modellazione 3D CAD"
     },
@@ -168,6 +194,11 @@
       "label": "Certificato di Merito - Rotary D.4690",
       "date": "2019",
       "description": "Ambasciatore Scambio Giovanile in Canada 2018-2019"
+    },
+    "erhHackathon": {
+      "label": "1° posto - ERH Physical AI Hackathon",
+      "date": "ott 2026",
+      "description": "Vincitore assoluto e del track co:prod, Zurigo: un robot che si arrampica sui muri, costruito in 30 ore da un team di 4"
     }
   },
   "Contact": {
@@ -178,7 +209,14 @@
     "heading": "Parliamone",
     "intro": "Che tu abbia un progetto in mente, una domanda o voglia solo salutare, mi farebbe piacere sentirti.",
     "links": {
-      "emailLabel": "Email"
+      "emailLabel": "Email",
+      "intro": "Trova qui i miei profili social e i contatti.",
+      "githubDescription": "Codice sorgente e progetti open source",
+      "linkedinDescription": "Profilo professionale e aggiornamenti",
+      "instagramDescription": "Ingegneria, viaggi e vita quotidiana",
+      "facebookDescription": "Profilo personale e aggiornamenti",
+      "emailTitle": "Inviami un'email",
+      "emailDescription": "Contattami direttamente"
     },
     "Form": {
       "email": "Email",
@@ -209,8 +247,17 @@
       "description": "Robot mobile con PCB personalizzata, parti DFMA stampate in 3D e controllo motore ad anello chiuso con margine di errore del 5%"
     },
     "microQuadruped": {
-      "title": "Micro Robot Quadrupede",
-      "description": "Quadrupede economico con analisi cinematica completa in MATLAB e SolidWorks, validato tramite simulazione e test fisici"
+      "title": "Micro robot quadrupede",
+      "description": "Un robot economico con dodici servo che rende tangibile per gli studenti la cinematica dei robot che camminano.",
+      "context": "Universidad Católica Boliviana, dal 2023 al 2024",
+      "role": "Meccanica, cinematica e stampa 3D, in un team di quattro studenti",
+      "problem": "I robot che camminano si insegnano di solito con libri e simulatori, perché quelli veri sono costosi.",
+      "work": [
+        "Abbiamo progettato la struttura in base al costo, con tre servo per zampa",
+        "Abbiamo ricavato la cinematica diretta e inversa in MATLAB e usato l'analisi delle forze per scegliere i servo",
+        "Abbiamo portato la cinematica in C su un ESP32, con controllo dei giunti via WiFi"
+      ],
+      "result": "Un prototipo funzionante che altri team di studenti possono costruire. Progetto, simulazioni e firmware sono pubblici."
     },
     "smokeDetectorCamera": {
       "title": "Telecamera Rilevatrice di Fumo",
@@ -221,8 +268,17 @@
       "description": "Sistema di levitazione a doppia elica con retroazione IMU e algoritmo di controllo validato in MATLAB; parti complesse realizzate con stampa 3D"
     },
     "hotPlate": {
-      "title": "Piastra Calda per Saldatura SMD",
-      "description": "Piastra calda di rifusione SMD con controllore di temperatura progettato in MATLAB, in grado di seguire una curva di rifusione o mantenere un setpoint"
+      "title": "Piastra calda per saldatura SMD",
+      "description": "Una piastra calda che segue una curva di temperatura per saldare o mantiene una temperatura fissa.",
+      "context": "Progetto da studente, 2024",
+      "role": "Modellazione, controllo ed elettronica",
+      "problem": "I piccoli componenti a montaggio superficiale richiedono una curva di temperatura precisa per essere saldati bene, e i forni di rifusione commerciali sono costosi per uno studente.",
+      "work": [
+        "Ho modellato in MATLAB come la piastra si scalda e si raffredda",
+        "Su quel modello ho progettato il controllore di temperatura",
+        "Ho portato il controllore su un Arduino"
+      ],
+      "result": "La piastra segue una curva di rifusione o mantiene una temperatura fissa."
     },
     "canCrusher": {
       "title": "Sistema Schiaccialattine",
@@ -230,7 +286,7 @@
     },
     "batteryTrolley": {
       "title": "Carrello Portabatterie Portatile",
-      "description": "Carrello testato sul campo, sotto i 20 kg, che trasporta 200-250 kg di batterie, simulato a sollecitazioni in SolidWorks e portato in produzione da Swiss Contact"
+      "description": "Carrello testato sul campo, sotto i 20 kg, che trasporta 200-250 kg di batterie, con analisi delle sollecitazioni in SolidWorks, costruito per l'ulteriore sviluppo da parte di Swiss Contact"
     },
     "temperatureAlarm": {
       "title": "Allarme di Temperatura Analogico",
@@ -244,7 +300,69 @@
     "metaDescription": "Portfolio ingegneristico di Leonardo Acha Boiano - robotica, sistemi embedded, progettazione PCB e ingegneria meccanica",
     "eyebrow": "Portfolio",
     "heading": "Progetti",
-    "description": "Una selezione di progetti ingegneristici che spaziano dalla robotica ai sistemi embedded, dall'elettronica al design meccanico"
+    "description": "Robot, elettronica e meccanismi che ho costruito al lavoro, agli hackathon e all'università",
+    "talos": {
+      "title": "TALOS, un robot che si arrampica sui muri",
+      "description": "Si muove in ogni direzione, si apre tra due muri e si arrampica. Vincitore dell'ERH Physical AI Hackathon 2026.",
+      "context": "ERH Physical AI Hackathon, Zurigo, ottobre 2026",
+      "role": "Software ed elettronica, in due, in un team di quattro",
+      "problem": "La maggior parte dei robot con ruote si ferma al primo muro. Ne volevamo uno che si muovesse sul pavimento e poi si arrampicasse, in 30 ore e con servo economici.",
+      "work": [
+        "Quattro ruote mecanum permettono di muoversi di lato e girare sul posto",
+        "Una cerniera a ingranaggi apre il corpo finché le ruote premono contro due muri, e il robot si arrampica tra di essi",
+        "Il robot passa per modalità chiare: libero, allineamento, bloccaggio e salita",
+        "Usa ROS2 su un Raspberry Pi 5 e si guida da un telefono con telecamera in diretta"
+      ],
+      "result": "Vincitore assoluto e del track co:prod."
+    },
+    "sortingCell": {
+      "title": "Cella di smistamento con braccio robotico",
+      "description": "Un piccolo braccio prende mattoncini Lego, un modello con telecamera trova quelli difettosi e il braccio li smista. Tutto funziona su un solo laptop.",
+      "context": "Intel Physical AI Challenge, Zurigo, dicembre 2026",
+      "role": "Software, in un team di quattro",
+      "problem": "Prendere, ispezionare e smistare pezzi con modelli addestrati, su un solo laptop e senza server remoto.",
+      "work": [
+        "Un braccio SO-101 prende i mattoncini con un modello addestrato sulle nostre registrazioni",
+        "Un modello di rilevamento delle anomalie sulla telecamera di ispezione distingue i mattoncini perfetti da quelli difettosi",
+        "OpenVINO divide il lavoro tra processore, unità grafica e unità di IA del laptop",
+        "Lungo il percorso abbiamo corretto due problemi in Physical AI Studio"
+      ],
+      "result": "Costruita in tre giorni. Il codice e la documentazione sono pubblici."
+    },
+    "chipTestBoard": {
+      "title": "Scheda di prova per chip fotonici",
+      "description": "Una scheda elettronica che rende ripetibili i test di scarica elettrostatica su contatti distanti solo 20 micrometri.",
+      "context": "Lumiphase, dal 2024 al 2025",
+      "role": "Progettazione della scheda",
+      "problem": "I chip fotonici dovevano essere testati contro le scariche elettrostatiche. I contatti distavano 20 micrometri, e la punta della pistola di prova era larga 4 millimetri.",
+      "work": [
+        "Ho progettato una scheda che porta i contatti minuscoli a una dimensione che la punta può raggiungere",
+        "Ho usato fori ciechi che guidano la punta sempre nello stesso punto"
+      ],
+      "result": "Contatto stabile e ripetibile. La scheda è entrata a far parte dei test standard."
+    },
+    "labels": {
+      "main": "Progetti principali",
+      "more": "Progetti da studente",
+      "filter": "Filtra i progetti",
+      "problem": "Problema",
+      "work": "Cosa abbiamo fatto",
+      "workOwn": "Cosa ho fatto",
+      "result": "Risultato",
+      "role": "La mia parte",
+      "technologies": "Tecnologie",
+      "links": "Link",
+      "code": "Codice sorgente",
+      "post": "Post sulla vittoria",
+      "back": "Tutti i progetti"
+    },
+    "groups": {
+      "all": "Tutti",
+      "robotics": "Robotica",
+      "electronics": "Elettronica",
+      "mechanics": "Meccanica",
+      "software": "Software"
+    }
   },
   "Posts": {
     "smdHotPlate": {
@@ -263,54 +381,52 @@
         "role": "Ingegnere Robotico",
         "location": "Basilea, Svizzera",
         "bullets": [
-          "Sviluppo e manutenzione di sistemi robotici ROS2 con azioni concorrenti e integrazione hardware",
-          "Installazione in loco, assistenza e manutenzione preventiva dei sistemi installati presso i clienti"
+          "Sviluppo del software di controllo **ROS2** di una macchina da laboratorio automatizzata, dal movimento e dalle telecamere all'interfaccia operatore **PyQt**",
+          "Progettazione dell'architettura di controllo della macchina: **PLC** in tempo reale e I/O **EtherCAT** integrati con il software di processo **ROS2**",
+          "Pipeline di release su **GitHub Actions** e aggiornamento offline",
+          "Installazione, assistenza e riparazione in loco nei laboratori clienti"
         ],
-        "note": "Work GitHub: github.com/leonardoAB-cw"
+        "note": "GitHub di lavoro: github.com/leonardoAB-cw"
       },
       "cryowriteIntern": {
         "role": "Tirocinante in Robotica",
         "location": "Basilea, Svizzera",
         "bullets": [
-          "Ho guidato la strategia di documentazione aziendale in Confluence per la condivisione interna delle conoscenze"
+          "Progettazione dell'interfaccia operatore e prototipi di **visione artificiale** per il controllo di processo e il visual servoing",
+          "Proposta e guida del sistema di documentazione in **Confluence**, adottato da tutta l'azienda"
         ]
       },
       "lumiphase": {
         "role": "Tirocinante in Test di Affidabilità e Progettazione Hardware",
         "location": "Stäfa, Svizzera",
         "bullets": [
-          "Ho implementato nuovi metodi di test: selezione degli strumenti, integrazione e programmazione delle routine di misura",
-          "Ho progettato PCB per il fissaggio dei campioni e l'instradamento elettrico",
-          "Operazioni di laboratorio: configurazione strumenti, installazione hardware, sviluppo di routine di calibrazione"
+          "Realizzazione di banchi di prova elettro-ottici per dispositivi fotonici integrati, dalla scelta degli strumenti alle routine di misura in **Python**",
+          "Progettazione di **PCB** per il fissaggio dei campioni e i collegamenti elettrici, tra cui una per la scarica elettrostatica, entrata nei test standard",
+          "Configurazione di strumenti e hardware, sviluppo di routine di calibrazione"
         ]
       },
-      "mobiEngineer": {
+      "mobi": {
         "role": "Ingegnere Hardware",
         "location": "Santa Cruz, SC, Bolivia",
         "bullets": [
-          "Sviluppo prodotto e coordinamento logistico con partner commerciali cinesi"
-        ]
-      },
-      "mobiIntern": {
-        "role": "Tirocinante in Ingegneria Hardware",
-        "location": "Santa Cruz, SC, Bolivia",
-        "bullets": [
-          "Ho integrato batterie IoT basate su **MQTT** e **CAN** nel flusso di lavoro esistente tramite API",
-          "Ho progettato e prototipato attuatori a solenoide e la **PCB** di controllo per la sicurezza delle batterie di motociclette elettriche"
+          "Supporto all'integrazione di batterie **IoT** con **MQTT** e **CAN** nel sistema esistente tramite API",
+          "Progettazione e prototipazione di una serratura a solenoide e della sua **PCB** di controllo per proteggere le batterie di moto elettriche",
+          "Coordinamento di prodotto e logistica con produttori in Cina"
         ]
       },
       "realityHc": {
         "role": "Tirocinante in Progettazione Meccanica",
         "location": "Santa Cruz, Bolivia",
         "bullets": [
-          "Sviluppò prototipi rapidi per validare e iterare su design ingegneristici innovativi",
-          "Creò design dettagliati di componenti usando **SolidWorks** e software CAD per la produzione"
+          "Prototipi rapidi per testare e migliorare i progetti",
+          "Progettazione dettagliata di componenti in **SolidWorks** per la produzione"
         ]
       },
       "ucbMechatronics": {
         "role": "Laurea in Ingegneria Meccatronica",
         "location": "Santa Cruz, Bolivia",
-        "note": "Media 3.7/4\nLaureato con Lode\nPresidente della Società Scientifica (2023-2024)"
+        "note": "Media 3,7/4\nLaurea con menzione d'onore, miglior 5%\nPresidente della Società Scientifica, 2023-2024",
+        "org": "Università Cattolica Boliviana San Pablo"
       },
       "rotaryExchange": {
         "role": "Studente in Scambio",

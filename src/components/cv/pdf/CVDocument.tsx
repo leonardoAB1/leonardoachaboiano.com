@@ -43,7 +43,20 @@ export interface CVLanguage {
   level: string;
 }
 
+export interface CVLabels {
+  summary: string;
+  workExperience: string;
+  education: string;
+  achievements: string;
+  languages: string;
+  skills: string;
+  hardSkills: string;
+  softSkills: string;
+  nationality: string;
+}
+
 export interface CVDocumentProps {
+  labels: CVLabels;
   name: string;
   title: string;
   email: string;
@@ -350,7 +363,7 @@ const s = StyleSheet.create({
     flexDirection: "row",
   },
   leftCol: {
-    flex: 1.3,
+    flex: 1.4,
     paddingRight: 10,
     borderRightWidth: 0,
   },
@@ -402,7 +415,7 @@ const s = StyleSheet.create({
   },
   bulletRow: {
     flexDirection: "row",
-    marginBottom: 2,
+    marginBottom: 1.5,
     paddingLeft: 2,
   },
   bulletDash: {
@@ -413,14 +426,14 @@ const s = StyleSheet.create({
   bulletText: {
     flex: 1,
     fontSize: 9,
-    lineHeight: 1.3,
+    lineHeight: 1.22,
     color: DARK,
   },
   entryNote: {
     fontSize: 9,
     color: GRAY,
-    lineHeight: 1.3,
-    marginBottom: 2,
+    lineHeight: 1.22,
+    marginBottom: 1.5,
     marginTop: 1,
   },
   entrySep: {
@@ -456,22 +469,26 @@ const s = StyleSheet.create({
     color: DARK,
     flex: 1,
   },
-  eduGpa: {
-    fontFamily: "Helvetica-Bold",
-    fontSize: 9.5,
-    color: DARK,
-    flexShrink: 0,
-  },
 
   // --- Achievements ---
   achievementItem: {
     marginBottom: 3,
+  },
+  achievementHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "baseline",
   },
   achievementLabel: {
     fontFamily: "Helvetica-Bold",
     fontSize: 9,
     color: DARK,
     lineHeight: 1.35,
+  },
+  achievementDate: {
+    fontSize: 9,
+    color: GRAY,
+    marginLeft: 4,
   },
   achievementDesc: {
     fontSize: 9,
@@ -494,11 +511,11 @@ const s = StyleSheet.create({
 
   // --- Skills ---
   skillsSection: {
-    marginTop: 8,
+    marginTop: 5,
   },
   skillLine: {
     fontSize: 9,
-    lineHeight: 1.3,
+    lineHeight: 1.22,
     marginBottom: 2,
   },
 });
@@ -616,14 +633,6 @@ function WorkEntry({
 
 function EducationEntry({ entry }: { entry: CVEntry }) {
   const noteLines = entry.note ? entry.note.split("\n") : [];
-  // First line starting with "GPA" is shown right-aligned next to the org name,
-  // matching the layout of the original PDF.
-  const gpaLine =
-    noteLines.length > 0 && noteLines[0].startsWith("GPA")
-      ? noteLines[0]
-      : null;
-  const bodyNotes = gpaLine ? noteLines.slice(1) : noteLines;
-
   return (
     <View style={{ marginBottom: 6 }}>
       <View style={s.eduDegreeRow}>
@@ -632,12 +641,11 @@ function EducationEntry({ entry }: { entry: CVEntry }) {
       </View>
       <View style={s.eduOrgRow}>
         <Text style={s.eduOrg}>{entry.org}</Text>
-        {gpaLine ? <Text style={s.eduGpa}>{gpaLine}</Text> : null}
       </View>
       <Text style={{ fontSize: 8.5, color: GRAY, marginBottom: 2 }}>
         {entry.location}
       </Text>
-      {bodyNotes.map((line) => (
+      {noteLines.map((line) => (
         <Text key={line} style={s.entryNote}>
           {line}
         </Text>
@@ -651,6 +659,7 @@ function EducationEntry({ entry }: { entry: CVEntry }) {
 // ---------------------------------------------------------------------------
 
 export function CVDocument({
+  labels,
   name,
   title,
   email,
@@ -731,7 +740,7 @@ export function CVDocument({
                 {"•"}
               </Text>
               <EUIcon />
-              <Text style={s.contactBold}>{"EU Nationality (B permit)"}</Text>
+              <Text style={s.contactBold}>{labels.nationality}</Text>
             </View>
           </View>
 
@@ -750,7 +759,7 @@ export function CVDocument({
         <View style={s.summaryRow}>
           <Text style={s.summaryText}>
             <Text style={{ fontFamily: "Helvetica-Bold", color: TEAL }}>
-              {"Summary: "}
+              {`${labels.summary}: `}
             </Text>
             {summary}
           </Text>
@@ -764,7 +773,9 @@ export function CVDocument({
         <View style={s.body}>
           {/* Left column: Work Experience */}
           <View style={s.leftCol}>
-            <Text style={s.sectionHeader}>{"WORK EXPERIENCE"}</Text>
+            <Text style={s.sectionHeader}>
+              {labels.workExperience.toUpperCase()}
+            </Text>
             <View style={s.sectionRule} />
 
             {orgGroups.map((group, groupIdx) => (
@@ -789,18 +800,25 @@ export function CVDocument({
           {/* Right column: Education, Achievements, Languages */}
           <View style={s.rightCol}>
             {/* Education */}
-            <Text style={s.sectionHeader}>{"EDUCATION"}</Text>
+            <Text style={s.sectionHeader}>
+              {labels.education.toUpperCase()}
+            </Text>
             <View style={s.sectionRule} />
             {educationEntries.map((entry) => (
               <EducationEntry key={entry.id} entry={entry} />
             ))}
 
             {/* Achievements */}
-            <Text style={s.sectionHeader}>{"ACHIEVEMENTS"}</Text>
+            <Text style={s.sectionHeader}>
+              {labels.achievements.toUpperCase()}
+            </Text>
             <View style={s.sectionRule} />
             {achievements.map((a) => (
-              <View key={a.label} style={s.achievementItem}>
-                <Text style={s.achievementLabel}>{a.label}</Text>
+              <View key={`${a.label} ${a.date}`} style={s.achievementItem}>
+                <View style={s.achievementHeader}>
+                  <Text style={s.achievementLabel}>{a.label}</Text>
+                  <Text style={s.achievementDate}>{a.date}</Text>
+                </View>
                 {a.description ? (
                   <Text style={s.achievementDesc}>{a.description}</Text>
                 ) : null}
@@ -808,7 +826,9 @@ export function CVDocument({
             ))}
 
             {/* Languages */}
-            <Text style={s.sectionHeader}>{"LANGUAGES"}</Text>
+            <Text style={s.sectionHeader}>
+              {labels.languages.toUpperCase()}
+            </Text>
             <View style={s.sectionRule} />
             <View style={s.languagesGrid}>
               {languages.map((lang) => (
@@ -825,17 +845,17 @@ export function CVDocument({
         {/* Skills (full-width footer)                                       */}
         {/* ---------------------------------------------------------------- */}
         <View style={s.skillsSection}>
-          <Text style={s.sectionHeader}>{"SKILLS"}</Text>
+          <Text style={s.sectionHeader}>{labels.skills.toUpperCase()}</Text>
           <View style={s.sectionRule} />
           <Text style={s.skillLine}>
             <Text style={{ fontFamily: "Helvetica-Bold" }}>
-              {"Hard Skills: "}
+              {`${labels.hardSkills}: `}
             </Text>
             {hardSkills.join(", ")}
           </Text>
           <Text style={s.skillLine}>
             <Text style={{ fontFamily: "Helvetica-Bold" }}>
-              {"Soft Skills: "}
+              {`${labels.softSkills}: `}
             </Text>
             {softSkills.join(", ")}
           </Text>

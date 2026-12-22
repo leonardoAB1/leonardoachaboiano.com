@@ -20,9 +20,11 @@ import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { buttonClasses } from "@/components/ui/Button";
 import { Eyebrow, Heading, Text } from "@/components/ui/Typography";
+import { HERO_NAME_ID } from "@/hooks/useHeroNameVisible";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useTypewriter } from "@/hooks/useTypewriter";
 import { Link } from "@/i18n/navigation";
+import { siteConfig } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 const container: Variants = {
@@ -213,27 +215,27 @@ export function Hero(): ReactElement {
             <m.div variants={item}>
               <Eyebrow className="text-white/70">{tCommon("role")}</Eyebrow>
             </m.div>
-            <m.div variants={item}>
-              {/* The animated span is decorative (aria-hidden): it re-renders
-                  every few hundred ms as it types/deletes, which would spam
-                  assistive tech if it were the H1's accessible name. The
-                  sr-only span instead gives the H1 one stable, readable list
-                  of every identity - the accessible equivalent of what the
-                  animation shows visually over time. */}
+            <m.div variants={item} className="flex flex-col gap-3">
               <Heading
                 as="h1"
+                id={HERO_NAME_ID}
                 size="xl"
-                className="break-words text-white [hyphens:auto] text-[clamp(2rem,5vw,3rem)] leading-tight sm:text-[clamp(2rem,5vw,3rem)]"
+                className="break-normal text-white text-[clamp(1.625rem,6.5vw,3rem)] leading-tight sm:text-[clamp(1.625rem,6.5vw,3rem)]"
               >
+                {siteConfig.name}
+              </Heading>
+              {/* The typed text changes every few hundred ms, so assistive
+                  tech gets the full list once instead. */}
+              <p className="min-h-8 text-xl font-medium text-white/90 sm:text-2xl">
                 <span aria-hidden="true">
                   {typedText}
                   <span className="typewriter-cursor" />
                 </span>
                 <span className="sr-only">{identities.join(". ")}.</span>
-              </Heading>
+              </p>
             </m.div>
             <m.div variants={item}>
-              <Text className="text-white/80" size="lg">
+              <Text className="max-w-64 text-white/80 sm:max-w-none" size="lg">
                 {t("intro")}
               </Text>
             </m.div>
