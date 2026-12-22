@@ -13,6 +13,7 @@ import type {
   Sprite,
   SpriteMaterial,
   Texture,
+  TubeGeometry,
   WebGLRenderer,
 } from "three";
 import { GlobePlaceholder } from "@/components/home/GlobePlaceholder";
@@ -119,6 +120,10 @@ interface GlobeArc extends CareerArc {
 // (#02777C).
 const PLACE_GLOW = "#ffd84a";
 const PLACE_DEEP = "#b8860b";
+
+// Arc width in globe units at the default camera distance. The animation loop
+// rescales the tubes with zoom so they keep this width on screen.
+const ARC_STROKE = 0.4;
 
 const ALL_ARCS: GlobeArc[] = [
   ...CAREER_ARCS.map((arc) => ({ ...arc, kind: "career" as const })),
@@ -591,7 +596,7 @@ export function GlobeVisualization({
             : ["#02777C", "#02777C"],
         )
         .arcAltitude((d) => naturalArcAltitude(d as GlobeArc))
-        .arcStroke(0.4)
+        .arcStroke(ARC_STROKE)
         .arcDashLength(0.35)
         .arcDashGap(0.15)
         .arcDashAnimateTime(2400)
@@ -835,6 +840,8 @@ export function GlobeVisualization({
       // Tracks camera distance used for the last sprite scale rebuild.
       // 322.5 = sqrt(40^2 + 320^2) = default camera distance from origin.
       let lastMarkerCamDist = camera.position.length();
+      // Arcs are built for the default camera distance from the surface.
+      let lastArcSurfaceDist = 322.5 - globe.getGlobeRadius();
 
       const onPointerDown = (e: PointerEvent) => {
         isDragging = true;
@@ -1083,6 +1090,39 @@ export function GlobeVisualization({
           });
           placeSpritesRef.current.forEach((sprite) => {
             sprite.scale.setScalar(sprite.userData.baseSize * s);
+          });
+        }
+
+        // Keep the arcs the same width on screen at every zoom level: their
+        // tubes are sized in globe units, so they would look thicker as the
+        // camera moves in. Rebuilding only the tube shape keeps each arc's
+        // material, so the dash animation carries on without a jump. Going
+        // through three-globe's arcStroke would reset the dashes instead.
+        const surfaceDist = camDist - globeRadius;
+        if (Math.abs(surfaceDist / lastArcSurfaceDist - 1) > 0.04) {
+          lastArcSurfaceDist = surfaceDist;
+          // Apparent width follows the distance to the surface, not to the
+          // centre: fully zoomed in, the camera is 115 from the centre but
+          // only 15 from the surface.
+          const radius =
+            (ARC_STROKE / 2) * (surfaceDist / (322.5 - globeRadius));
+          globe.traverse((obj) => {
+            const mesh = obj as Mesh;
+            if (mesh.geometry?.type !== "TubeGeometry") return;
+            const old = mesh.geometry as TubeGeometry;
+            const { path, tubularSegments, radialSegments, closed } =
+              old.parameters;
+            const tube = new THREE.TubeGeometry(
+              path,
+              tubularSegments,
+              radius,
+              radialSegments,
+              closed,
+            );
+            tube.setAttribute("color", old.getAttribute("color"));
+            tube.setAttribute("relDistance", old.getAttribute("relDistance"));
+            old.dispose();
+            mesh.geometry = tube;
           });
         }
 
