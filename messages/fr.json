@@ -775,11 +775,11 @@
         },
         {
           "title": "Temps réel sur l'automate, procédé sur ROS2",
-          "text": "Pour le cryoWriter One, je conçois l'architecture de commande. L'automate (PLC) exécute la partie déterministe, commande de mouvement et E/S sur EtherCAT, et ROS2 la couche procédé au-dessus : exécution des protocoles, vision par ordinateur et interface opérateur. Les deux couches se rejoignent dans une interface de commande avec acquittement et retour d'état. J'ai écrit la proposition de sa spécification, notre partenaire automate l'a mise en œuvre, et je réalise les tests d'intégration du côté ROS2 sur le banc d'essai."
+          "text": "Pour le cryoWriter One, je conçois l'architecture de commande. Un automate CODESYS exécute la partie déterministe et pilote les axes sur EtherCAT. ROS2 exécute la couche procédé au-dessus : exécution des protocoles, vision par ordinateur et interface opérateur. Cette séparation garde le mouvement en temps réel indépendant du logiciel de procédé. Je définis l'interface entre les deux couches et je la teste sur du vrai matériel."
         },
         {
           "title": "Une spécification pour toutes les disciplines",
-          "text": "La machine combine mécanique, électronique, microfluidique, optique et biologie, et plusieurs entreprises y travaillent. J'écris la spécification fonctionnelle : chaque fonction de la machine, avec son actionneur ou son capteur, ses signaux d'E/S et son interface de commande. Le schéma électrique, le programme de l'automate et le logiciel reposent sur elle. Avant qu'un nouveau composant en remplace un éprouvé, je compare les performances des deux sur le banc d'essai.",
+          "text": "La machine combine mécanique, électronique, microfluidique, optique et biologie, et plusieurs équipes y travaillent. J'écris la spécification fonctionnelle : chaque fonction de la machine, avec son actionneur ou son capteur, ses signaux d'E/S et son interface de commande. Le schéma électrique, le programme de l'automate et le logiciel reposent sur elle. Avant qu'un nouveau composant en remplace un éprouvé, je compare les performances des deux sur le banc d'essai.",
           "images": [
             {
               "alt": "L'intérieur ouvert d'un cryoWriter AP vu de dessus, avec des moteurs, une caméra, des cartes électroniques, des tubes et une boîte à grilles",
@@ -799,7 +799,7 @@
         },
         {
           "title": "Encore sous le drap",
-          "text": "Le cryoWriter One est un travail en cours. L'automate et ROS2 communiquent déjà sur le banc d'essai, tandis que la conception de l'armoire de commande et les tests des composants sont en cours. La prochaine grande étape est l'intégration système : tous les modules dans une seule machine. Jusqu'au lancement, l'image tout en haut, tirée de l'annonce de cryoWrite, est tout ce que je peux montrer."
+          "text": "Le cryoWriter One est un travail en cours et sort en 2027. La prochaine grande étape est l'intégration système : tous les modules dans une seule machine. Jusqu'au lancement, l'image tout en haut, tirée de l'annonce de cryoWrite, est tout ce que je peux montrer."
         }
       ]
     },

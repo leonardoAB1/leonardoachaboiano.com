@@ -775,11 +775,11 @@
         },
         {
           "title": "Real time on the PLC, process on ROS2",
-          "text": "For the cryoWriter One, I design the control architecture. The PLC runs the deterministic part, motion control and I/O over EtherCAT, and ROS2 runs the process layer above it: protocol execution, computer vision, and the operator interface. The two layers meet in one command interface with acknowledgement and state feedback. I wrote its specification proposal, our PLC partner implemented it, and I run the integration tests from the ROS2 side on the test bench."
+          "text": "For the cryoWriter One, I design the control architecture. A CODESYS controller runs the deterministic part and drives the axes over EtherCAT. ROS2 runs the process layer above it: protocol execution, computer vision, and the operator interface. The split keeps real-time motion independent of the process software. I define the interface between the two layers and test it on real hardware."
         },
         {
           "title": "One specification for all disciplines",
-          "text": "The machine combines mechanics, electronics, microfluidics, optics, and biology, and several companies work on it. I write the functional specification: every function of the machine, with its actuator or sensor, its I/O signals, and its control interface. The electrical schematic, the PLC program, and the software are built on it. Before a new component replaces a proven one, I benchmark both on the test bench.",
+          "text": "The machine combines mechanics, electronics, microfluidics, optics, and biology, and several teams work on it. I write the functional specification: every function of the machine, with its actuator or sensor, its I/O signals, and its control interface. The electrical schematic, the PLC program, and the software are built on it. Before a new component replaces a proven one, I benchmark both on the test bench.",
           "images": [
             {
               "alt": "The open inside of a cryoWriter AP from above, with motors, a camera, circuit boards, tubes, and a grid box",
@@ -799,7 +799,7 @@
         },
         {
           "title": "Still under the cloth",
-          "text": "The cryoWriter One is work in progress. The PLC and ROS2 already communicate on the test bench, while the control cabinet design and the component tests are ongoing. The next big step is system integration: all modules in one machine. Until the launch, the picture at the top, from the announcement by cryoWrite, is all I can show."
+          "text": "The cryoWriter One is work in progress, and it launches in 2027. The next big step is system integration: all modules in one machine. Until the launch, the picture at the top, from the announcement by cryoWrite, is all I can show."
         }
       ]
     },

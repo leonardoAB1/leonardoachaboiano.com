@@ -775,11 +775,11 @@
         },
         {
           "title": "Tiempo real en el PLC, proceso en ROS2",
-          "text": "Para el cryoWriter One diseño la arquitectura de control. El PLC ejecuta la parte determinista, control de movimiento y E/S por EtherCAT, y ROS2 ejecuta la capa de proceso por encima: protocolos, visión por computadora e interfaz de operador. Las dos capas se unen en una interfaz de comandos con confirmación y realimentación de estado. Escribí la propuesta de su especificación, nuestro socio de PLC la implementó, y yo hago las pruebas de integración desde el lado de ROS2 en el banco de pruebas."
+          "text": "Para el cryoWriter One diseño la arquitectura de control. Un controlador CODESYS ejecuta la parte determinista y mueve los ejes por EtherCAT. ROS2 ejecuta la capa de proceso por encima: protocolos, visión por computadora e interfaz de operador. Esta separación mantiene el movimiento en tiempo real independiente del software de proceso. Yo defino la interfaz entre las dos capas y la pruebo en hardware real."
         },
         {
           "title": "Una especificación para todas las disciplinas",
-          "text": "La máquina combina mecánica, electrónica, microfluídica, óptica y biología, y varias empresas trabajan en ella. Escribo la especificación funcional: cada función de la máquina, con su actuador o sensor, sus señales de E/S y su interfaz de control. El esquema eléctrico, el programa del PLC y el software se construyen sobre ella. Antes de que un componente nuevo reemplace a uno probado, comparo el desempeño de los dos en el banco de pruebas.",
+          "text": "La máquina combina mecánica, electrónica, microfluídica, óptica y biología, y varios equipos trabajan en ella. Escribo la especificación funcional: cada función de la máquina, con su actuador o sensor, sus señales de E/S y su interfaz de control. El esquema eléctrico, el programa del PLC y el software se construyen sobre ella. Antes de que un componente nuevo reemplace a uno probado, comparo el desempeño de los dos en el banco de pruebas.",
           "images": [
             {
               "alt": "El interior abierto de un cryoWriter AP visto desde arriba, con motores, una cámara, placas electrónicas, tubos y una caja de rejillas",
@@ -799,7 +799,7 @@
         },
         {
           "title": "Todavía bajo la tela",
-          "text": "El cryoWriter One es un trabajo en curso. El PLC y ROS2 ya se comunican en el banco de pruebas, mientras siguen el diseño del tablero de control y las pruebas de componentes. El próximo gran paso es la integración del sistema: todos los módulos en una sola máquina. Hasta el lanzamiento, la imagen de arriba, del anuncio de cryoWrite, es todo lo que puedo mostrar."
+          "text": "El cryoWriter One es un trabajo en curso y sale en 2027. El próximo gran paso es la integración del sistema: todos los módulos en una sola máquina. Hasta el lanzamiento, la imagen de arriba, del anuncio de cryoWrite, es todo lo que puedo mostrar."
         }
       ]
     },

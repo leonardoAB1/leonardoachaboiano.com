@@ -775,11 +775,11 @@
         },
         {
           "title": "Echtzeit auf der SPS, Prozess auf ROS2",
-          "text": "Für den cryoWriter One entwerfe ich die Steuerungsarchitektur. Die SPS übernimmt den deterministischen Teil, Bewegungssteuerung und E/A über EtherCAT, und ROS2 die Prozessebene darüber: Protokollausführung, Bildverarbeitung und Bedienoberfläche. Beide Ebenen treffen sich in einer Befehlsschnittstelle mit Quittierung und Zustandsrückmeldung. Ich habe den Vorschlag für ihre Spezifikation geschrieben, unser SPS-Partner hat sie umgesetzt, und ich führe die Integrationstests von der ROS2-Seite auf dem Prüfstand durch."
+          "text": "Für den cryoWriter One entwerfe ich die Steuerungsarchitektur. Eine CODESYS-Steuerung übernimmt den deterministischen Teil und treibt die Achsen über EtherCAT an. ROS2 führt die Prozessebene darüber aus: Protokollausführung, Bildverarbeitung und Bedienoberfläche. Die Trennung hält die Echtzeitbewegung unabhängig von der Prozesssoftware. Ich definiere die Schnittstelle zwischen den beiden Ebenen und teste sie an echter Hardware."
         },
         {
           "title": "Eine Spezifikation für alle Fachgebiete",
-          "text": "Die Maschine verbindet Mechanik, Elektronik, Mikrofluidik, Optik und Biologie, und mehrere Firmen arbeiten daran. Ich schreibe die funktionale Spezifikation: jede Funktion der Maschine mit ihrem Aktor oder Sensor, ihren E/A-Signalen und ihrer Steuerschnittstelle. Der Elektroplan, das SPS-Programm und die Software bauen darauf auf. Bevor eine neue Komponente eine bewährte ersetzt, vergleiche ich die Leistung beider auf dem Prüfstand.",
+          "text": "Die Maschine verbindet Mechanik, Elektronik, Mikrofluidik, Optik und Biologie, und mehrere Teams arbeiten daran. Ich schreibe die funktionale Spezifikation: jede Funktion der Maschine mit ihrem Aktor oder Sensor, ihren E/A-Signalen und ihrer Steuerschnittstelle. Der Elektroplan, das SPS-Programm und die Software bauen darauf auf. Bevor eine neue Komponente eine bewährte ersetzt, vergleiche ich die Leistung beider auf dem Prüfstand.",
           "images": [
             {
               "alt": "Das offene Innere eines cryoWriter AP von oben, mit Motoren, einer Kamera, Platinen, Schläuchen und einer Gitterbox",
@@ -799,7 +799,7 @@
         },
         {
           "title": "Noch unter dem Tuch",
-          "text": "Der cryoWriter One ist noch in Arbeit. Die SPS und ROS2 kommunizieren auf dem Prüfstand bereits miteinander, die Auslegung des Schaltschranks und die Komponententests sind im Gang. Der nächste grosse Schritt ist die Systemintegration: alle Module in einer Maschine. Bis zum Start ist das Bild ganz oben, aus der Ankündigung von cryoWrite, alles, was ich zeigen kann."
+          "text": "Der cryoWriter One ist noch in Arbeit und kommt 2027 auf den Markt. Der nächste grosse Schritt ist die Systemintegration: alle Module in einer Maschine. Bis zum Start ist das Bild ganz oben, aus der Ankündigung von cryoWrite, alles, was ich zeigen kann."
         }
       ]
     },
