@@ -245,7 +245,7 @@
   "Projects": {
     "differentialDriveRobot": {
       "title": "Robot à deux roues",
-      "description": "Un petit robot mobile avec son propre circuit imprimé et des pièces imprimées en 3D, piloté par WiFi.",
+      "description": "Un robot à entraînement différentiel avec son propre circuit imprimé et des pièces imprimées en 3D, piloté par WiFi.",
       "context": "Universidad Católica Boliviana, 2023",
       "role": "Dans une équipe de quatre, avec Gonzalo Peralta, Bruno Ramiro Rejas et Andrés Ayala",
       "coverAlt": "Petit robot à deux roues avec une base blanche et un circuit imprimé orange portant un ESP32",
@@ -253,21 +253,21 @@
       "story": [
         {
           "title": "Mêmes moteurs, autre robot",
-          "text": "Les moteurs n'avaient aucun défaut. Mais un seul driver devait maintenant en alimenter deux, le courant venait d'une batterie et les roues portaient le poids du robot. Le régulateur était réglé pour un système qui n'existait plus. Nous l'avons donc réglé à nouveau, sur le robot lui-même.",
+          "text": "Les moteurs n'avaient rien, mais le système à commander avait changé. Un seul driver alimentait désormais deux moteurs, l'alimentation était une batterie et les roues portaient le poids du robot. Les gains du PID venaient d'une identification du système sur le banc, sans cette charge. Nous les avons donc réglés à nouveau, sur le robot lui-même.",
           "images": [
             {
               "alt": "Courbes des deux moteurs, qui ne suivent pas la ligne de consigne rouge",
-              "caption": "Avant : les moteurs manquent la consigne, en rouge."
+              "caption": "Avant : la vitesse de la roue manque la consigne, en rouge."
             },
             {
               "alt": "Courbes des deux moteurs, qui suivent de plus près la ligne de consigne rouge",
-              "caption": "Après : ils la suivent beaucoup mieux."
+              "caption": "Après : elle suit la consigne beaucoup mieux."
             }
           ]
         },
         {
           "title": "Fabriquer ce qui ne s'achète pas",
-          "text": "Aucune roue vendue en magasin n'allait sur l'axe de nos moteurs, alors nous avons conçu les nôtres. Les supports de moteur tiennent par serrage : faciles à monter, mais sans jeu. Un circuit imprimé a remplacé les câbles volants.",
+          "text": "Aucune roue du commerce n'allait sur l'arbre de nos moteurs, nous avons donc conçu la nôtre. Les supports de moteur sont à ajustement serré : faciles à monter, mais sans jeu. Un circuit imprimé a remplacé le câblage volant.",
           "images": [
             {
               "alt": "Modèle CAO d'une roue avec un trou à la forme de l'axe du moteur",
@@ -285,7 +285,7 @@
         },
         {
           "title": "Le piloter par WiFi",
-          "text": "On envoie au robot une vitesse d'avance et une vitesse de rotation. L'ESP32 calcule à quelle vitesse chaque roue doit tourner, et un régulateur par moteur maintient cette vitesse.",
+          "text": "Le robot reçoit une vitesse linéaire et une vitesse angulaire. L'ESP32 résout la cinématique différentielle inverse pour obtenir la vitesse de chaque roue, et une boucle PID par moteur, avec retour d'encodeur, maintient cette vitesse.",
           "images": [
             {
               "alt": "Le robot terminé sur un sol rouge, branché à son chargeur de batterie"
@@ -308,7 +308,7 @@
       "story": [
         {
           "title": "Partir du moteur disponible",
-          "text": "Le servo MG90S est petit, bon marché et se vendait dans les magasins du coin, alors nous avons dimensionné le robot autour de lui. Chaque patte en a trois, ce qui fait douze. Le couple du servo fixe les limites : tenir une patte tendue à l'horizontale demande 0,16 kg cm, et le servo fournit jusqu'à 2,2. Les quatre pattes ensemble peuvent soulever environ 2,4 kg.",
+          "text": "Le servo MG90S est petit, bon marché et se vendait dans les magasins locaux, nous avons donc dimensionné le robot autour de lui. Chaque patte a trois degrés de liberté, soit douze servos. Le couple de blocage fixe les limites : tenir une patte tendue demande 0,16 kg cm, et le servo donne jusqu'à 2,2. Les quatre pattes ensemble peuvent soulever environ 2,4 kg.",
           "images": [
             {
               "alt": "Dessins au trait du robot vu de dessus et de biais, avec son centre de masse indiqué"
@@ -326,7 +326,7 @@
         },
         {
           "title": "Jusqu'où va un pied ?",
-          "text": "Nous avons simulé la patte sous MATLAB avec 20 positions par servo, soit 8 000 combinaisons. Chaque point bleu est un endroit que le pied peut atteindre. Les lignes rouges et roses sont la patte.",
+          "text": "Nous avons simulé l'espace de travail de la patte dans MATLAB avec 20 positions par articulation, soit 8 000 configurations. Chaque point bleu est un point que le pied peut atteindre. Les lignes rouge et rose sont les segments de la patte.",
           "images": [
             {
               "alt": "Trois graphiques MATLAB de points bleus montrant la zone atteignable par un pied, de deux côtés et en 3D"
@@ -335,7 +335,7 @@
         },
         {
           "title": "Et les quatre ?",
-          "text": "Nous avons ensuite étendu les équations d'une patte au robot entier, avec le centre du corps comme origine. Les quatre pieds partagent maintenant le même repère.",
+          "text": "Ensuite, nous avons transformé les équations d'une patte dans le repère du corps, avec l'origine au centre du robot. Les quatre pieds partagent maintenant un même système de coordonnées.",
           "images": [
             {
               "alt": "Graphique MATLAB en 3D avec quatre nuages de points bleus, un pour la zone atteignable de chaque pied"
@@ -403,7 +403,7 @@
         },
         {
           "title": "Deux moteurs, deux directions",
-          "text": "Deux petits moteurs travaillent ensemble grâce à un engrenage différentiel, ce qui permet à la caméra de tourner et de s'incliner. Le centre est creux : l'air de refroidissement y descend jusqu'à l'électronique, et les câbles y passent aussi.",
+          "text": "Deux servos travaillent ensemble par un engrenage différentiel, la caméra peut donc pivoter et s'incliner (pan et tilt). L'arbre est creux : l'air de refroidissement y passe jusqu'à l'électronique, et le câblage aussi.",
           "images": [
             {
               "alt": "Modèle CAO des engrenages colorés sur un socle gris rond, vu de deux côtés",
@@ -417,7 +417,7 @@
         },
         {
           "title": "D'abord, trouver les personnes",
-          "text": "La caméra envoie ses images par WiFi à un serveur, et le serveur y cherche des personnes. Le but était de savoir si l'une d'elles fume, avec des capteurs de gaz pour le confirmer. Pour l'entraînement, nous avons pris plus de 2000 images avec l'appareil lui-même."
+          "text": "L'ESP32-CAM envoie ses images par WiFi à un serveur, et le serveur détecte les personnes avec des descripteurs HOG et une SVM linéaire. Le but était de classifier si l'une d'elles fume, avec des capteurs de gaz MQ pour le confirmer. Nous avons créé notre propre jeu de données : plus de 2000 images prises avec l'appareil lui-même."
         },
         {
           "title": "Où nous en sommes restés",
@@ -427,7 +427,7 @@
     },
     "propellerArm": {
       "title": "Bras à hélices",
-      "description": "Un bras soutenu par des hélices, construit pour comprendre comment un drone garde l'équilibre.",
+      "description": "Un bras à un seul axe soutenu par des hélices, construit pour comprendre la commande d'attitude des drones.",
       "context": "Universidad Católica Boliviana, 2022",
       "role": "Dans une équipe de trois, avec Darwin Ovando et Bruno Ramiro Rejas",
       "coverAlt": "Rendu CAO d'un support rouge qui porte un bras avec une hélice à chaque extrémité",
@@ -453,19 +453,19 @@
         },
         {
           "title": "D'abord écouter le bras",
-          "text": "Le capteur de mouvement est bruité, alors nous avons filtré son signal. Nous avons ensuite donné au moteur une commande fixe, enregistré la réponse du bras et tiré de ces données un modèle sous MATLAB."
+          "text": "Le signal d'angle de l'IMU est bruité, nous avons donc appliqué un filtre numérique. Ensuite, nous avons enregistré la réponse indicielle du bras en boucle ouverte, identifié à partir de celle-ci un modèle du second ordre dans MATLAB, puis simplifié ce modèle au premier ordre pour concevoir les régulateurs."
         },
         {
           "title": "Six régulateurs, un bras",
-          "text": "Nous avons conçu six régulateurs à partir de ce modèle, et en simulation ils fonctionnaient tous. Sur le vrai bras, le plus agressif le faisait osciller sans jamais se stabiliser. Ce bras a besoin d'un régulateur doux.",
+          "text": "Nous avons conçu six régulateurs sur ce modèle, et en simulation ils étaient tous stables. Sur le vrai bras, le régulateur à réponse pile (dead beat), le plus agressif, a provoqué une oscillation entretenue. Le bras demande un régulateur moins agressif.",
           "images": [
             {
               "alt": "Courbe de l'angle du bras, qui continue d'osciller autour de la consigne",
-              "caption": "Agressif (réponse pile, « dead beat ») : il continue d'osciller."
+              "caption": "Régulateur à réponse pile (dead beat) : oscillation entretenue."
             },
             {
               "alt": "Courbe de l'angle du bras, qui suit une consigne par paliers et se stabilise",
-              "caption": "Doux (PID) : il se stabilise."
+              "caption": "Régulateur PID : il se stabilise."
             }
           ]
         },
@@ -477,7 +477,7 @@
     },
     "hotPlate": {
       "title": "Plaque chauffante pour soudure SMD",
-      "description": "Une plaque chauffante qui suit une courbe de température de soudure ou maintient une température fixe.",
+      "description": "Une plaque chauffante pour le brasage CMS qui suit un profil de refusion ou maintient une température fixe.",
       "context": "Universidad Católica Boliviana, 2022",
       "role": "Modélisation, régulation et électronique, avec Bruno Ramiro Rejas",
       "coverAlt": "Plaque chauffante électrique blanche avec un petit écran bleu, des boutons et une molette à l'avant",
@@ -485,7 +485,7 @@
       "story": [
         {
           "title": "Un réchaud et un relais",
-          "text": "L'élément chauffant est un réchaud électrique ordinaire d'environ 900 watts. Un relais statique le commute, et un Arduino décide quand. On l'utilise avec une molette, deux boutons et un écran LCD. Il y avait peu de composants, alors nous les avons soudés sur une plaque à trous.",
+          "text": "L'élément chauffant est un réchaud électrique ordinaire d'environ 900 watts. Un relais statique (SSR) le commute, et un Arduino commande le relais. L'interface utilisateur se compose d'un bouton rotatif, de deux boutons-poussoirs et d'un écran LCD. Il y avait peu de composants, nous les avons donc soudés sur une plaque à trous.",
           "images": [
             {
               "alt": "Petit circuit sur plaque à trous à l'intérieur du boîtier blanc",
@@ -499,25 +499,25 @@
         },
         {
           "title": "La pâte à braser fixe la consigne",
-          "text": "La pâte à braser demande une certaine courbe de température : préchauffer, maintenir à environ 150 °C, monter à environ 240 °C pendant un court instant, puis refroidir. Le fabricant donne la courbe, et la plaque doit la suivre."
+          "text": "La pâte à braser demande un profil de refusion : préchauffage, palier à environ 150 °C, refusion avec un pic d'environ 240 °C et refroidissement. Le fabricant spécifie ce profil, et c'est la consigne du régulateur."
         },
         {
           "title": "La chaleur se comporte bien",
-          "text": "Nous avons d'abord allumé la plaque et enregistré ce qui se passait. Elle met environ une demi-minute à réagir, puis la température monte lentement et régulièrement. Un modèle simple décrit bien ce comportement, et nous en avons tiré les réglages du régulateur PID."
+          "text": "Nous avons d'abord enregistré la réponse indicielle de la plaque en boucle ouverte. Elle a un temps mort d'environ une demi-minute, puis la température monte lentement, sans osciller. Un modèle du premier ordre avec temps mort la décrit bien, et nous avons réglé le régulateur PID à partir de ce modèle avec la méthode de Dahlin."
         },
         {
           "title": "Une demi-heure entre deux tests",
-          "text": "Le capteur à l'intérieur indiquait moins que la température réelle à l'extérieur, alors nous avons mesuré les deux et corrigé l'écart. Les premiers tests dépassaient la courbe. Après chacun, il fallait attendre une demi-heure que la plaque soit assez froide pour être touchée. Lors du dernier test, la plaque suit la courbe, avec plus de 30 °C de retard là où la pente est la plus forte.",
+          "text": "Le capteur interne indiquait moins que la température de surface, nous avons donc mesuré les deux et nous l'avons étalonné. Les premiers essais en boucle fermée dépassaient le profil. Après chacun, il fallait attendre une demi-heure avant de pouvoir toucher la plaque. Au dernier essai, la plaque suit le profil, avec une erreur de poursuite de plus de 30 °C sur la rampe la plus raide.",
           "images": [
             {
               "alt": "Deux graphiques : la température de la plaque suit la courbe de consigne en pointillés, et l'erreur dépasse 30 degrés là où la pente est la plus forte",
-              "caption": "En haut : la consigne en rouge et la plaque en noir, en °C. En bas : l'écart entre les deux."
+              "caption": "En haut : la consigne en rouge et la température de la plaque en noir, en °C. En bas : l'erreur de poursuite."
             }
           ]
         },
         {
           "title": "Ce que je changerais",
-          "text": "La plaque ne peut que chauffer, donc elle ne peut pas suivre la phase de refroidissement de la courbe. La prochaine version a besoin d'un vrai circuit imprimé, de boutons plus grands et d'une base plus haute, pour que la chaleur puisse s'évacuer."
+          "text": "Il n'y a pas de refroidissement actif, la plaque ne peut donc pas suivre la rampe de refroidissement du profil. La prochaine version demande un vrai circuit imprimé, des boutons plus grands et un socle plus haut pour mieux dissiper la chaleur."
         }
       ]
     },
@@ -539,7 +539,7 @@
         },
         {
           "title": "Léger, mais solide",
-          "text": "Le chariot devait rester sous les 20 kg et porter 200 à 250 kg. Je l'ai conçu sous SolidWorks et j'ai calculé les contraintes. Le matériau devait ensuite passer quatre questions : est-ce qu'il tient, est-ce qu'on peut se le permettre, est-ce qu'on a le temps, et est-ce qu'on le trouve ici ?",
+          "text": "Le chariot devait peser moins de 20 kg et porter 200 à 250 kg. Je l'ai conçu dans SolidWorks et j'ai fait l'analyse des contraintes du châssis. J'ai ensuite choisi le matériau selon quatre critères : résistance, coût, délai et disponibilité locale.",
           "images": [
             {
               "alt": "Modèle CAO du chariot, vide, plié et chargé de blocs jaunes représentant les batteries"
@@ -603,7 +603,7 @@
         },
         {
           "title": "Rouler, s'aligner, serrer, grimper",
-          "text": "Pour grimper, le robot doit être bien droit entre les murs. Les roues mecanum lui permettent de rouler dans toutes les directions et de tourner sur place, donc de s'aligner sans manœuvrer d'avant en arrière. Il passe ensuite par des modes clairs, un à la fois, et nous le pilotons depuis un téléphone avec caméra en direct. Les deux murs étaient notre installation de démo, construite sur place.",
+          "text": "Pour grimper, le robot doit être bien droit entre les murs. Les roues mecanum le rendent omnidirectionnel, il s'aligne donc sans manœuvrer d'avant en arrière. Ensuite, une machine à états le fait passer par la séquence, un état à la fois, et nous le téléopérons depuis un téléphone avec caméra en direct. Les deux murs étaient notre installation de démonstration, construite sur place.",
           "images": [
             {
               "alt": "TALOS calé entre deux murs pendant un essai de montée, avec une main prête à le rattraper"
@@ -612,7 +612,7 @@
         },
         {
           "title": "Il a grimpé, mais il ne se corrigeait pas",
-          "text": "Une fois tout intégré, il ne restait plus de temps pour régler l'asservissement. Le robot aurait dû rester de niveau et droit pendant la montée, et nous n'y sommes pas arrivés. Ce que nous avons montré était une démo en boucle ouverte : il suit les commandes, mais ne corrige pas sa propre inclinaison. C'était une preuve de concept, et elle a gagné le hackathon et le track co:prod. Le code et les fichiers CAO sont publics.",
+          "text": "Une fois tout intégré, il ne restait plus de temps pour régler la commande. Le robot aurait dû asservir son attitude et rester à niveau en grimpant, et nous n'y sommes pas arrivés. Nous avons montré une démo en boucle ouverte : il suit les commandes, mais ne corrige pas sa propre inclinaison. C'était une preuve de concept, et elle a gagné le hackathon et la catégorie co:prod. Le code et les fichiers CAO sont publics.",
           "images": [
             {
               "alt": "L'équipe de quatre autour de TALOS : Leonardo, Aarrav, Heorhii et Anna"
@@ -623,7 +623,7 @@
     },
     "sortingCell": {
       "title": "Cellule de tri avec bras robotisé",
-      "description": "Un petit bras saisit des briques Lego, un modèle de caméra repère les défectueuses et le bras les trie. Tout fonctionne sur un seul ordinateur portable.",
+      "description": "Un bras robotique saisit des briques Lego avec une politique d'apprentissage par imitation, un modèle de détection d'anomalies repère les défectueuses et le bras les trie. Tout fonctionne sur un seul ordinateur portable.",
       "context": "Intel Physical AI Challenge, Zurich, décembre 2026",
       "role": "Logiciel, dans une équipe de quatre",
       "coverAlt": "Un bras robotisé blanc tient une brique Lego rose à côté d'un bac rouge et d'un bac vert",
@@ -631,7 +631,7 @@
       "story": [
         {
           "title": "D'abord l'appris, ensuite le calculé",
-          "text": "Le bras apprend à saisir à partir de démonstrations, et nous en avons enregistré 141 pendant le week-end. Un geste appris s'adapte bien, mais il échoue aussi d'une manière que personne n'a prévue. Nous avons donc gardé à côté une méthode classique, qui calcule la prise à partir de la position de la brique. Quand le geste appris rate ou se bloque, la méthode classique prend le relais. Après trois échecs, c'est elle qui passe en premier.",
+          "text": "Le bras saisit les briques avec une politique d'apprentissage par imitation, entraînée sur 141 démonstrations enregistrées pendant le week-end. Une politique apprise s'adapte bien, mais elle échoue aussi de façons que personne n'a prévues. Nous avons donc gardé à côté une méthode classique, qui calcule la pose de saisie à partir de la position détectée de la brique. Quand la politique rate ou se bloque, la méthode classique prend le relais. Après trois échecs, la classique passe en premier.",
           "images": [
             {
               "alt": "Le bras tient une brique verte au-dessus d'un carré noir sur la table",
@@ -645,11 +645,11 @@
         },
         {
           "title": "Un bras qui tremble",
-          "text": "Notre premier modèle commençait chaque mouvement à partir d'un bruit aléatoire, et une partie de ce bruit restait dans le résultat, donc le bras tremblait. Nous avons ajouté un réglage pour la quantité de bruit de départ. Finalement, nous sommes passés à un modèle plus petit, qui était aussi 19 fois plus rapide sur l'ordinateur."
+          "text": "Notre première politique, un SmolVLA affiné, génère chaque mouvement à partir d'un bruit aléatoire, et une partie de ce bruit restait dans l'action, si bien que le bras tremblait. Nous avons ajouté un paramètre qui règle l'amplitude du bruit initial. À la fin, nous sommes passés à une politique plus petite, ACT, dont l'inférence était aussi 19 fois plus rapide sur l'ordinateur portable."
         },
         {
           "title": "Ne regarder que la brique",
-          "text": "Le détecteur apprend à quoi ressemble une bonne brique et signale tout ce qui est différent. Sur le vrai poste, l'arrière-plan le perturbait. Nous avons donc supprimé l'arrière-plan de chaque image. Sur une échelle où 0,5 correspond au hasard et 1 à la perfection, le score est passé de 0,70 à 0,84.",
+          "text": "Le modèle de détection d'anomalies apprend uniquement à partir de bonnes briques et signale tout ce qui s'en écarte. Sur la vraie station, l'arrière-plan le perturbait. Nous avons donc segmenté la brique et masqué l'arrière-plan dans chaque image. L'AUROC, où 0,5 revient à deviner et 1 est parfait, est passée de 0,70 à 0,84.",
           "images": [
             {
               "alt": "Vue de la caméra d'inspection : le bras tient une brique rose",
@@ -663,13 +663,13 @@
         },
         {
           "title": "Où nous en sommes restés",
-          "text": "Sur nos enregistrements, le détecteur signalait rarement une bonne brique, dans environ 3 % des cas, mais il ne trouvait qu'environ un tiers des défectueuses. Le temps a manqué pour de vraies expériences, donc nous n'avons jamais mesuré à quelle fréquence la cellule complète trie correctement. Ce serait la prochaine étape. Nous n'avons pas gagné. Le code et la documentation sont publics."
+          "text": "Sur nos enregistrements, le détecteur avait un taux de faux positifs d'environ 3 %, mais un rappel d'environ un tiers seulement : les autres briques défectueuses lui échappaient. Le temps manquait pour de vraies expériences, nous n'avons donc jamais mesuré la précision de la cellule de bout en bout. Ce serait la prochaine étape. Nous n'avons pas gagné. Le code et la documentation sont publics."
         }
       ]
     },
     "crepeFlow": {
       "title": "CrêpeFlow, vision pour un robot à crêpes",
-      "description": "Un petit modèle de caméra qui indique à un robot à crêpes comment la pâte est étalée, où se trouve la crêpe et comment elle est pliée.",
+      "description": "Un petit modèle de segmentation qui indique à un robot à crêpes comment la pâte est étalée, où se trouve la crêpe et comment elle est pliée.",
       "context": "BaselHack, Bâle, novembre 2026",
       "role": "Logiciel, dans une équipe de quatre",
       "coverAlt": "Vue de la caméra d'un robot à crêpes : la pâte a coulé en spirale sur la plaque chaude et laissé des trous, la crêpe est marquée en vert",
@@ -677,19 +677,19 @@
       "story": [
         {
           "title": "Un petit modèle avec un grand professeur",
-          "text": "Le robot doit d'abord savoir quels pixels sont de la crêpe. SAM 3, un grand modèle de vision, délimite très bien une crêpe, mais il lui faut environ une seconde par image sur une carte graphique. Nous lui avons donc fait délimiter 957 images, puis nous avons entraîné un modèle beaucoup plus petit sur le résultat. Le petit met environ 6 millisecondes sur un processeur de PC, et sur de nouveaux cycles ses contours recouvrent ceux du professeur à environ 97 %."
+          "text": "D'abord, le robot a besoin d'un masque de segmentation de la crêpe. SAM 3, un grand modèle de fondation, segmente très bien une crêpe, mais il met environ une seconde par image sur un GPU. Nous avons donc utilisé la distillation de connaissances : SAM 3 a annoté 957 images, et nous avons entraîné un modèle bien plus petit sur celles-ci. Le petit met environ 6 millisecondes sur le CPU d'un ordinateur de bureau et, sur de nouveaux cycles, atteint une IoU (recouvrement) d'environ 0,97 par rapport à SAM 3."
         },
         {
           "title": "Voir d'en haut, même si la caméra ne le peut pas",
-          "text": "La caméra voit la plaque de biais, donc une crêpe ronde paraît ovale et les distances sont fausses. Nous redressons chaque image en une vue de dessus. À partir de là, le centre, l'angle et la ligne de pli sont de la géométrie simple.",
+          "text": "La caméra voit la plaque de biais, et la distorsion de perspective fait paraître ovale une crêpe ronde. Nous rectifions chaque image par une homographie en une vue de dessus de la plaque. À partir de là, le centre, l'orientation et la ligne de pli relèvent de la géométrie plane.",
           "images": [
             {
               "alt": "Vue de la caméra : une crêpe sur une plaque chaude ronde, vue de biais, marquée en vert",
-              "caption": "Ce que voit la caméra. Le modèle marque la crêpe en vert."
+              "caption": "L'image de la caméra. Le masque de segmentation est en vert."
             },
             {
               "alt": "La même crêpe vue de dessus, avec un cercle autour de la plaque et un point au centre de la crêpe",
-              "caption": "La même image, vue de dessus, avec le centre marqué."
+              "caption": "La même image, rectifiée en vue de dessus, avec le centre marqué."
             }
           ]
         },
@@ -713,11 +713,11 @@
         },
         {
           "title": "Ce que les données ne pouvaient pas nous dire",
-          "text": "Au début, un mauvais étalement semblait annoncer un mauvais pli. Quand nous n'avons comparé que des cycles du même robot, ce lien a en grande partie disparu. Il y avait aussi un problème plus simple : sur 148 cycles ratés, 117 n'avaient aucune donnée de contrôle, donc leur cause ne peut pas être retrouvée. La bonne suite est une expérience, pas un autre modèle."
+          "text": "Au début, un mauvais étalement semblait corrélé à un mauvais pliage. En comparant seulement les cycles d'un même robot, la corrélation a presque disparu : le robot était un facteur de confusion. Il y avait aussi un problème plus simple : sur 148 cycles échoués, 117 n'avaient pas de données de contrôle, leur cause racine est donc irrécupérable. La bonne prochaine étape est une expérience, pas un autre modèle."
         },
         {
           "title": "19 cycles au lieu de 729",
-          "text": "Dans les anciens cycles, plusieurs réglages changeaient en même temps, donc personne ne peut dire lequel a aidé. Nous avons utilisé la méthode des plans d'expériences pour prévoir des cycles qui le permettent. Six réglages, chacun à une valeur basse, moyenne et haute, donnent 729 combinaisons. Un plan de criblage définitif en demande 19 : 16 cycles choisis pour que l'effet de chaque réglage soit visible séparément, et trois avec tout au milieu, qui montrent à quel point le résultat varie de lui-même. Les cycles se font dans un ordre aléatoire, pour qu'une nouvelle préparation de pâte ne passe pas pour un effet.",
+          "text": "Dans les anciens cycles, plusieurs facteurs avaient été modifiés en même temps, leurs effets sont donc confondus. Nous avons utilisé un plan d'expériences (DoE) pour prévoir des cycles qui les séparent. Un plan factoriel complet à six facteurs et trois niveaux demande 729 cycles. Un plan de criblage définitif en demande 19 : 16 où les effets principaux sont indépendants les uns des autres, et trois points centraux, qui estiment l'erreur expérimentale. L'ordre est randomisé, pour qu'un nouveau lot de pâte ne ressemble pas à un effet.",
           "experiment": {
             "caption": "Les 19 cycles prévus et leurs réglages",
             "run": "Cycle",
@@ -805,19 +805,19 @@
     },
     "chipTestBoard": {
       "title": "Carte de test pour puces photoniques",
-      "description": "Une carte électronique qui rend répétables les tests de décharge électrostatique sur des contacts espacés de seulement 20 micromètres.",
+      "description": "Un circuit imprimé qui rend répétables les tests de décharge électrostatique (ESD) sur des pads de contact espacés de seulement 20 micromètres.",
       "context": "Lumiphase, de 2024 à 2025",
       "role": "Conception de la carte",
       "coverAlt": "Une main gantée pointe avec une pince une carte électronique verte portant de petites puces",
-      "brief": "Il fallait tester des puces photoniques face aux décharges électrostatiques avant leur mise en boîtier. Leurs contacts étaient espacés de 20 micromètres. La pointe du pistolet de test mesurait 4 millimètres de large, 200 fois plus.",
+      "brief": "Les puces photoniques devaient passer des tests de décharge électrostatique (ESD) avant l'encapsulation. Leurs pads de contact étaient espacés de 20 micromètres. La pointe du pistolet ESD faisait 4 millimètres de large, 200 fois plus.",
       "story": [
         {
           "title": "Amener les contacts à la pointe",
-          "text": "On ne peut pas toucher un seul contact avec une pointe qui les couvre tous. J'ai donc conçu une carte qui étale les contacts minuscules jusqu'à une taille que la pointe peut atteindre, et qui s'adapte à l'équipement de test que nous avions déjà."
+          "text": "On ne peut pas décharger dans un seul pad avec une pointe qui les couvre tous. J'ai donc conçu un circuit imprimé de fan-out qui amène les pads à pas fin vers des points de test accessibles à la pointe, et qui s'adapte à l'équipement de test que nous avions déjà."
         },
         {
           "title": "Toujours au même endroit",
-          "text": "Un test n'est utile que si on peut le répéter. La carte a des trous borgnes, qui ne la traversent pas entièrement. Ils guident la pointe toujours au même endroit. J'ai travaillé étroitement avec le fabricant de la carte pour bien les réussir."
+          "text": "Un test n'est utile que s'il est répétable. La carte a des trous borgnes qui positionnent la pointe au même endroit à chaque fois. J'ai travaillé en étroite collaboration avec le fabricant du circuit imprimé pour bien les réaliser."
         },
         {
           "title": "Le résultat",

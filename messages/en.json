@@ -245,7 +245,7 @@
   "Projects": {
     "differentialDriveRobot": {
       "title": "Two-wheeled robot",
-      "description": "A small mobile robot with its own circuit board and printed parts, driven over WiFi.",
+      "description": "A differential drive robot with its own PCB and 3D printed parts, driven over WiFi.",
       "context": "Universidad Católica Boliviana, 2023",
       "role": "In a team of four, with Gonzalo Peralta, Bruno Ramiro Rejas, and Andrés Ayala",
       "coverAlt": "Small robot with two wheels, a white base plate, and an orange circuit board with an ESP32",
@@ -253,21 +253,21 @@
       "story": [
         {
           "title": "Same motors, different robot",
-          "text": "Nothing was wrong with the motors. But one driver now had to feed two of them, the power came from a battery, and the wheels carried the weight of the robot. The controller was tuned for a system that no longer existed. So we tuned it again, on the robot itself.",
+          "text": "Nothing was wrong with the motors, but the plant had changed. One motor driver now fed two motors, the supply was a battery, and the wheels carried the weight of the robot. The PID gains came from a system identification on the bench, without that load. So we tuned them again, on the robot itself.",
           "images": [
             {
               "alt": "Plots of both motors, which do not follow the red target line",
-              "caption": "Before: the motors miss the target, in red."
+              "caption": "Before: the wheel speed misses the setpoint, in red."
             },
             {
               "alt": "Plots of both motors, which follow the red target line more closely",
-              "caption": "After: they follow it much better."
+              "caption": "After: it tracks the setpoint much better."
             }
           ]
         },
         {
           "title": "Make what you cannot buy",
-          "text": "No wheel in the shops fitted the shaft of our motors, so we designed our own. The motor mounts hold by pressure: easy to put in, but without play. A circuit board replaced the loose cables.",
+          "text": "No wheel in the shops fitted the shaft of our motors, so we designed our own. The motor mounts are a press fit: easy to assemble, but without play. A PCB replaced the loose wiring.",
           "images": [
             {
               "alt": "CAD model of a wheel with a shaped hole for the motor shaft",
@@ -285,7 +285,7 @@
         },
         {
           "title": "Drive it over WiFi",
-          "text": "You send the robot a speed and a turning rate. The ESP32 calculates how fast each wheel has to turn, and one controller per motor holds that speed.",
+          "text": "The robot receives a linear and an angular velocity. The ESP32 solves the inverse differential kinematics to get the speed of each wheel, and one PID loop per motor, with encoder feedback, holds that speed.",
           "images": [
             {
               "alt": "The finished robot on a red floor, connected to its battery charger"
@@ -308,7 +308,7 @@
       "story": [
         {
           "title": "Start from the motor you can get",
-          "text": "The MG90S servo is small, cheap, and was sold in local shops, so we sized the robot around it. Each leg has three, which makes twelve. The torque of the servo sets the limits: holding a leg straight out needs 0.16 kg cm, and the servo gives up to 2.2. The four legs together can lift about 2.4 kg.",
+          "text": "The MG90S servo is small, cheap, and was sold in local shops, so we sized the robot around it. Each leg has three degrees of freedom, which makes twelve servos. The stall torque sets the limits: holding a leg straight out needs 0.16 kg cm, and the servo gives up to 2.2. The four legs together can lift about 2.4 kg.",
           "images": [
             {
               "alt": "Line drawings of the robot from above and at an angle, with its centre of mass marked"
@@ -326,7 +326,7 @@
         },
         {
           "title": "Where can one foot go?",
-          "text": "We simulated the leg in MATLAB with 20 positions for each servo, which gives 8,000 combinations. Every blue dot is a point the foot can reach. The red and pink lines are the leg.",
+          "text": "We simulated the workspace of the leg in MATLAB with 20 positions per joint, which gives 8,000 configurations. Every blue dot is a point the foot can reach. The red and pink lines are the links of the leg.",
           "images": [
             {
               "alt": "Three MATLAB plots of blue dots that show the reach of one foot from two sides and in 3D"
@@ -335,7 +335,7 @@
         },
         {
           "title": "And all four?",
-          "text": "Then we moved the equations from one leg to the whole robot, with the centre of the body as the origin. Now all four feet share one map.",
+          "text": "Then we transformed the equations of one leg into the body frame, with its origin at the centre of the robot. Now all four feet share one coordinate system.",
           "images": [
             {
               "alt": "MATLAB 3D plot with four clouds of blue dots, one for the reach of each foot"
@@ -403,7 +403,7 @@
         },
         {
           "title": "Two motors, two directions",
-          "text": "Two small motors work together through a differential gear, so the camera can turn and tilt. The centre is hollow: the cooling air goes through it, down to the electronics, and so do the cables.",
+          "text": "Two servos work together through a differential gear, so the camera can pan and tilt. The shaft is hollow: the cooling air goes through it, down to the electronics, and so does the wiring.",
           "images": [
             {
               "alt": "CAD model of the coloured gears on a round grey base, from two sides",
@@ -417,7 +417,7 @@
         },
         {
           "title": "Look for people first",
-          "text": "The camera sends its pictures over WiFi to a server, and the server looks for people in them. The goal was to tell whether one of them is smoking, with gas sensors to confirm it. We took more than 2,000 pictures with the device itself to train it."
+          "text": "The ESP32-CAM streams its frames over WiFi to a server, and the server detects people with HOG features and a linear SVM. The goal was to classify whether one of them is smoking, with MQ gas sensors to confirm it. We built our own dataset for it: more than 2,000 frames taken with the device itself."
         },
         {
           "title": "Where it ended",
@@ -427,7 +427,7 @@
     },
     "propellerArm": {
       "title": "Propeller arm",
-      "description": "An arm held up by propellers, built to understand how a drone keeps its balance.",
+      "description": "A single-axis arm held up by propellers, built to understand attitude control in drones.",
       "context": "Universidad Católica Boliviana, 2022",
       "role": "In a team of three, with Darwin Ovando and Bruno Ramiro Rejas",
       "coverAlt": "CAD render of a red stand that carries an arm with a propeller at each end",
@@ -453,19 +453,19 @@
         },
         {
           "title": "Listen to the arm first",
-          "text": "The motion sensor is noisy, so we filtered its signal. Then we gave the motor a fixed command, recorded how the arm answered, and turned that into a model in MATLAB."
+          "text": "The angle signal of the IMU is noisy, so we applied a digital filter. Then we recorded the open-loop step response of the arm, identified a second-order model from it in MATLAB, and simplified it to first order for the controller design."
         },
         {
           "title": "Six controllers, one arm",
-          "text": "We designed six controllers on that model, and in the simulation they all worked. On the real arm, the most aggressive one made it swing back and forth without settling. The arm needs a gentle controller.",
+          "text": "We designed six controllers on that model, and in simulation they were all stable. On the real arm, the dead-beat controller, the most aggressive one, caused a sustained oscillation. The arm needs a less aggressive controller.",
           "images": [
             {
               "alt": "Plot of the arm angle that keeps swinging around the target",
-              "caption": "Aggressive (dead beat): it keeps swinging."
+              "caption": "Dead-beat controller: sustained oscillation."
             },
             {
               "alt": "Plot of the arm angle that follows a target in steps and settles",
-              "caption": "Gentle (PID): it settles."
+              "caption": "PID controller: it settles."
             }
           ]
         },
@@ -477,7 +477,7 @@
     },
     "hotPlate": {
       "title": "Hot plate for SMD soldering",
-      "description": "A hot plate that follows a soldering temperature curve or holds a fixed temperature.",
+      "description": "A hot plate for SMD soldering that follows a reflow profile or holds a fixed temperature.",
       "context": "Universidad Católica Boliviana, 2022",
       "role": "Modelling, control, and electronics, with Bruno Ramiro Rejas",
       "coverAlt": "White electric hot plate with a small blue display, buttons, and a knob on the front",
@@ -485,7 +485,7 @@
       "story": [
         {
           "title": "A cooker and a relay",
-          "text": "The heater is an ordinary electric cooker of about 900 watts. A solid-state relay switches it, and an Arduino decides when. You use it with a knob, two buttons, and an LCD display. There were few parts, so we soldered them on prototyping board.",
+          "text": "The heater is an ordinary electric cooker of about 900 watts. A solid-state relay (SSR) switches it, and an Arduino controls the relay. The user interface is a knob, two buttons, and an LCD display. There were few components, so we soldered them on perfboard.",
           "images": [
             {
               "alt": "Small circuit on prototyping board inside the white housing",
@@ -499,25 +499,25 @@
         },
         {
           "title": "The solder paste sets the target",
-          "text": "Solder paste needs a certain temperature curve: warm up, hold at about 150 °C, go up to about 240 °C for a short time, and cool down. The manufacturer gives the curve, and the plate has to follow it."
+          "text": "Solder paste needs a reflow profile: preheat, soak at about 150 °C, reflow at a peak of about 240 °C, and cooling. The manufacturer specifies the profile, and it is the setpoint of the controller."
         },
         {
           "title": "Heat is well behaved",
-          "text": "First we switched the plate on and recorded what happened. It takes about half a minute to react, and then the temperature rises slowly and evenly. A simple model describes that well, and we calculated the PID controller from it."
+          "text": "First we recorded the open-loop step response of the plate. It has a dead time of about half a minute, and then the temperature rises slowly without oscillating. A first-order model with dead time describes that well, and we tuned the PID controller from it with the Dahlin method."
         },
         {
           "title": "Half an hour between tests",
-          "text": "The sensor inside showed less than the real temperature outside, so we measured both and corrected it. The first tests went over the curve. After each one, we had to wait half an hour until the plate was cool enough to touch. In the last test, the plate follows the curve and is more than 30 °C behind at the steepest part.",
+          "text": "The internal sensor read lower than the surface temperature, so we measured both and calibrated it. The first closed-loop tests overshot the profile. After each one, we had to wait half an hour until the plate was cool enough to touch. In the last test, the plate follows the profile, with a tracking error of more than 30 °C on the steepest ramp.",
           "images": [
             {
               "alt": "Two plots: the plate temperature follows the dashed target curve, and the error grows past 30 degrees on the steepest part",
-              "caption": "Top: the target in red and the plate in black, in °C. Bottom: the difference between them."
+              "caption": "Top: the setpoint in red and the plate temperature in black, in °C. Bottom: the tracking error."
             }
           ]
         },
         {
           "title": "What I would change",
-          "text": "The plate can only heat, so it cannot follow the cooling part of the curve. The next version needs a proper circuit board, bigger buttons, and a taller base, so the heat can get out."
+          "text": "There is no active cooling, so the plate cannot follow the cooling ramp of the profile. The next version needs a proper PCB, bigger buttons, and a taller base for better heat dissipation."
         }
       ]
     },
@@ -539,7 +539,7 @@
         },
         {
           "title": "Light, but strong",
-          "text": "The trolley had to stay under 20 kg and carry 200 to 250 kg. I designed it in SolidWorks and calculated the stress. The material then had to pass four questions: does it hold, can we afford it, is there time, and can we buy it here?",
+          "text": "The trolley had to stay under 20 kg and carry 200 to 250 kg. I designed it in SolidWorks and ran a stress analysis on the frame. I then selected the material by four criteria: strength, cost, lead time, and local availability.",
           "images": [
             {
               "alt": "CAD model of the trolley, empty, folded, and loaded with yellow battery blocks"
@@ -603,7 +603,7 @@
         },
         {
           "title": "Drive, line up, clamp, climb",
-          "text": "To climb, the robot has to stand straight between the walls. Mecanum wheels let it drive in any direction and turn on the spot, so it can line up without manoeuvring back and forth. Then it moves through clear modes, one at a time, and we drive it from a phone with a live camera. The two walls were our demo setup, built on the spot.",
+          "text": "To climb, the robot has to stand square between the walls. The mecanum wheels make it omnidirectional, so it can align itself without manoeuvring back and forth. A state machine then takes it through the sequence, one state at a time, and we teleoperate it from a phone with a live camera. The two walls were our demo setup, built on the spot.",
           "images": [
             {
               "alt": "TALOS wedged between two walls during a climbing test, with a hand ready to catch it"
@@ -612,7 +612,7 @@
         },
         {
           "title": "It climbed, but it did not correct itself",
-          "text": "Once everything was integrated, there was no time left to tune the control. The robot should have kept itself level and straight while climbing, and we did not get that working. What we showed was an open-loop demo: it follows the commands, but it does not correct its own tilt. It was a proof of concept, and it won the hackathon and the co:prod track. The code and the CAD files are public.",
+          "text": "Once everything was integrated, there was no time left to tune the control. The robot should have closed the loop on its attitude and stayed level while climbing, and we did not get that working. What we showed was an open-loop demo: it follows the commands, but it does not correct its own tilt. It was a proof of concept, and it won the hackathon and the co:prod track. The code and the CAD files are public.",
           "images": [
             {
               "alt": "The team of four around TALOS: Leonardo, Aarrav, Heorhii, and Anna"
@@ -623,7 +623,7 @@
     },
     "sortingCell": {
       "title": "Sorting cell with a robot arm",
-      "description": "A small arm picks Lego blocks, a camera model finds the defective ones, and the arm sorts them. Everything runs on one laptop.",
+      "description": "A robot arm picks Lego bricks with an imitation learning policy, an anomaly detection model finds the defective ones, and the arm sorts them. Everything runs on one laptop.",
       "context": "Intel Physical AI Challenge, Zurich, December 2026",
       "role": "Software, in a team of four",
       "coverAlt": "A white robot arm holds a pink Lego brick next to a red and a green tray",
@@ -631,7 +631,7 @@
       "story": [
         {
           "title": "Learned first, calculated second",
-          "text": "The arm learns to pick from demonstrations, and we recorded 141 over the weekend. A learned skill adapts well, but it also fails in ways nobody planned. So we kept a classical method next to it, which calculates the grasp from the position of the brick. When the learned skill misses or gets stuck, the classical one takes over. After three failures, the classical one goes first.",
+          "text": "The arm picks with an imitation learning policy, trained on 141 demonstrations that we recorded over the weekend. A learned policy adapts well, but it also fails in ways nobody planned. So we kept a classical pipeline next to it, which computes the grasp pose from the detected position of the brick. When the policy misses or gets stuck, the classical pipeline takes over. After three failures, the classical one goes first.",
           "images": [
             {
               "alt": "The arm holds a green brick over a black square on the table",
@@ -645,11 +645,11 @@
         },
         {
           "title": "An arm that shakes",
-          "text": "Our first model started every movement from random noise, and some of that noise stayed in the result, so the arm shook. We added a setting for how much noise it starts with. In the end we switched to a smaller model, which was also 19 times faster on the laptop."
+          "text": "Our first policy, a fine-tuned SmolVLA, generates every movement from random noise, and some of that noise stayed in the action, so the arm jittered. We added a parameter that scales the starting noise. In the end we switched to a smaller policy, ACT, which also ran inference 19 times faster on the laptop."
         },
         {
           "title": "Look only at the brick",
-          "text": "The detector learns what a good brick looks like and flags anything that looks different. On the real station, the background confused it. So we cut the background out of every picture. On a scale where 0.5 is guessing and 1 is perfect, that took the score from 0.70 to 0.84.",
+          "text": "The anomaly detection model learns only from good bricks and flags anything that deviates from them. On the real station, the background confused it. So we segmented the brick and masked the background in every image. The AUROC, where 0.5 is guessing and 1 is perfect, went from 0.70 to 0.84.",
           "images": [
             {
               "alt": "Inspection camera view of the arm holding a pink brick",
@@ -663,13 +663,13 @@
         },
         {
           "title": "Where it ended",
-          "text": "On our recordings, the detector rarely flagged a good brick, about 3% of the time, but it found only about a third of the defective ones. Time was too short for proper experiments, so we never measured how often the whole cell sorts correctly. That would be the next step. We did not win. The code and the documentation are public."
+          "text": "On our recordings, the detector had a false positive rate of about 3%, but a recall of only about one third: it missed the other defective bricks. Time was too short for proper experiments, so we never measured the end-to-end accuracy of the cell. That would be the next step. We did not win. The code and the documentation are public."
         }
       ]
     },
     "crepeFlow": {
       "title": "CrêpeFlow, vision for a crêpe robot",
-      "description": "A small camera model that tells a crêpe robot how the batter spread, where the crêpe is, and how it is folded.",
+      "description": "A small segmentation model that tells a crêpe robot how the batter spread, where the crêpe is, and how it is folded.",
       "context": "BaselHack, Basel, November 2026",
       "role": "Software, in a team of four",
       "coverAlt": "Camera view of a crêpe robot: the batter ran in a spiral on the hot plate and left holes, with the crêpe marked in green",
@@ -677,19 +677,19 @@
       "story": [
         {
           "title": "A small model with a large teacher",
-          "text": "First, the robot needs to know which pixels are crêpe. SAM 3, a large vision model, outlines a crêpe very well, but it takes about a second per frame on a graphics card. So we let it outline 957 frames and trained a much smaller model on the result. The small one takes about 6 milliseconds on a desktop processor, and on new runs its outlines overlap with the teacher's by about 97%."
+          "text": "First, the robot needs a segmentation mask of the crêpe. SAM 3, a large foundation model, segments a crêpe very well, but it takes about a second per frame on a GPU. So we used knowledge distillation: SAM 3 labelled 957 frames, and we trained a much smaller model on them. The small one takes about 6 milliseconds on a desktop CPU, and on new runs it reaches an IoU (overlap) of about 0.97 against SAM 3."
         },
         {
           "title": "Look from above, even if the camera can't",
-          "text": "The camera sees the plate at an angle, so a round crêpe looks oval and distances are wrong. We correct every frame to a view from above. From there, the centre, the angle, and the fold line are simple geometry.",
+          "text": "The camera sees the plate at an angle, so perspective distortion makes a round crêpe look oval. We rectify every frame with a homography into a top-down view of the plate. From there, the centre, the orientation, and the fold line are plane geometry.",
           "images": [
             {
               "alt": "Camera view of a crêpe on a round hot plate, seen at an angle, with the crêpe marked in green",
-              "caption": "What the camera sees. The model marks the crêpe in green."
+              "caption": "The camera frame. The segmentation mask is in green."
             },
             {
               "alt": "The same crêpe seen from above, with a circle around the plate and a dot on the crêpe's centre",
-              "caption": "The same frame, seen from above, with the centre marked."
+              "caption": "The same frame, rectified to a top-down view, with the centre marked."
             }
           ]
         },
@@ -713,11 +713,11 @@
         },
         {
           "title": "What the data could not tell us",
-          "text": "At first, a bad spread seemed to predict a bad fold. When we compared only runs of the same robot, that link mostly disappeared. There was also a simpler problem: of 148 failed runs, 117 had no check data, so their cause can't be recovered. The proper next step is an experiment, not another model."
+          "text": "At first, a bad spread seemed to correlate with a bad fold. When we compared only runs of the same robot, the correlation mostly disappeared: the robot was a confounder. There was also a simpler problem: of 148 failed runs, 117 had no check data, so their root cause can't be recovered. The proper next step is an experiment, not another model."
         },
         {
           "title": "19 runs instead of 729",
-          "text": "In the old runs, several settings were changed at the same time, so nobody can tell which one helped. We used the design of experiments method to plan runs that can. Six settings, each at a low, a middle, and a high value, give 729 combinations. A definitive screening design needs 19: 16 runs chosen so that the effect of each setting can be seen on its own, and three with everything in the middle, which show how much the result varies by itself. The runs are done in random order, so a new batch of batter does not look like an effect.",
+          "text": "In the old runs, several factors were changed at the same time, so their effects are confounded. We used design of experiments (DoE) to plan runs that separate them. A full factorial with six factors at three levels needs 729 runs. A definitive screening design needs 19: 16 runs in which the main effects are independent of each other, and three centre points, which estimate the experimental error. The run order is randomised, so a new batch of batter does not look like an effect.",
           "experiment": {
             "caption": "The 19 planned runs and their settings",
             "run": "Run",
@@ -805,19 +805,19 @@
     },
     "chipTestBoard": {
       "title": "Test board for photonic chips",
-      "description": "A circuit board that makes static discharge tests repeatable on contacts only 20 micrometres apart.",
+      "description": "A PCB that makes electrostatic discharge (ESD) tests repeatable on contact pads with a pitch of only 20 micrometres.",
       "context": "Lumiphase, 2024 to 2025",
       "role": "Design of the board",
       "coverAlt": "A gloved hand points with tweezers at a green circuit board with small chips on it",
-      "brief": "Photonic chips had to be tested for static discharge before they were packaged. Their contacts were 20 micrometres apart. The tip of the test gun was 4 millimetres wide, 200 times more.",
+      "brief": "Photonic chips had to pass electrostatic discharge (ESD) tests before packaging. Their contact pads were 20 micrometres apart. The tip of the ESD gun was 4 millimetres wide, 200 times more.",
       "story": [
         {
           "title": "Bring the contacts to the tip",
-          "text": "You cannot touch one contact with a tip that covers all of them. So I designed a circuit board that spreads the tiny contacts out to a size the tip can reach, and that fits the test equipment we already had."
+          "text": "You cannot discharge into one pad with a tip that covers all of them. So I designed a fan-out PCB that routes the fine-pitch pads to test points the tip can reach, and that fits the test equipment we already had."
         },
         {
           "title": "The same place every time",
-          "text": "A test is only useful if you can repeat it. The board has holes that do not go all the way through. They guide the tip to the same place every time. I worked closely with the manufacturer of the board to get them right."
+          "text": "A test is only useful if it is repeatable. The board has blind holes that locate the tip in the same position every time. I worked closely with the PCB manufacturer to get them right."
         },
         {
           "title": "Where it ended",

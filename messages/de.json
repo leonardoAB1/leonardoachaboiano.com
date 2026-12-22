@@ -245,7 +245,7 @@
   "Projects": {
     "differentialDriveRobot": {
       "title": "Zweirädriger Roboter",
-      "description": "Ein kleiner mobiler Roboter mit eigener Leiterplatte und gedruckten Teilen, über WLAN gesteuert.",
+      "description": "Ein Roboter mit Differentialantrieb, eigener Leiterplatte und 3D-gedruckten Teilen, über WLAN gesteuert.",
       "context": "Universidad Católica Boliviana, 2023",
       "role": "In einem Viererteam, mit Gonzalo Peralta, Bruno Ramiro Rejas und Andrés Ayala",
       "coverAlt": "Kleiner Roboter mit zwei Rädern, weisser Grundplatte und oranger Leiterplatte mit einem ESP32",
@@ -253,21 +253,21 @@
       "story": [
         {
           "title": "Gleiche Motoren, anderer Roboter",
-          "text": "Mit den Motoren war alles in Ordnung. Aber jetzt musste ein Treiber zwei davon versorgen, der Strom kam aus einem Akku, und die Räder trugen das Gewicht des Roboters. Der Regler war auf ein System eingestellt, das es nicht mehr gab. Also stellten wir ihn neu ein, direkt am Roboter.",
+          "text": "Mit den Motoren war alles in Ordnung, aber die Regelstrecke hatte sich geändert. Ein Motortreiber versorgte jetzt zwei Motoren, die Energie kam aus einer Batterie, und die Räder trugen das Gewicht des Roboters. Die PID-Parameter stammten aus einer Systemidentifikation auf dem Prüfstand, ohne diese Last. Also haben wir sie neu eingestellt, direkt am Roboter.",
           "images": [
             {
               "alt": "Diagramme beider Motoren, die der roten Sollwertlinie nicht folgen",
-              "caption": "Vorher: Die Motoren verfehlen den Sollwert (rot)."
+              "caption": "Vorher: Die Raddrehzahl verfehlt den Sollwert (rot)."
             },
             {
               "alt": "Diagramme beider Motoren, die der roten Sollwertlinie genauer folgen",
-              "caption": "Nachher: Sie folgen ihm viel besser."
+              "caption": "Nachher: Sie folgt dem Sollwert viel besser."
             }
           ]
         },
         {
           "title": "Selber machen, was es nicht zu kaufen gibt",
-          "text": "Kein Rad in den Läden passte auf die Welle unserer Motoren, also entwarfen wir ein eigenes. Die Motorhalterungen halten durch Klemmung: leicht einzusetzen, aber ohne Spiel. Eine Leiterplatte ersetzte die losen Kabel.",
+          "text": "Kein Rad aus dem Laden passte auf die Welle unserer Motoren, also haben wir ein eigenes konstruiert. Die Motorhalterungen haben eine Presspassung: einfach zu montieren, aber ohne Spiel. Eine Leiterplatte ersetzte die lose Verdrahtung.",
           "images": [
             {
               "alt": "CAD-Modell eines Rads mit einer passend geformten Öffnung für die Motorwelle",
@@ -285,7 +285,7 @@
         },
         {
           "title": "Fahren über WLAN",
-          "text": "Man schickt dem Roboter eine Geschwindigkeit und eine Drehrate. Der ESP32 berechnet, wie schnell sich jedes Rad drehen muss, und ein Regler pro Motor hält diese Drehzahl.",
+          "text": "Der Roboter bekommt eine lineare Geschwindigkeit und eine Winkelgeschwindigkeit. Der ESP32 löst die inverse differentielle Kinematik und erhält so die Drehzahl jedes Rades, und ein PID-Regelkreis pro Motor mit Encoder-Rückführung hält diese Drehzahl.",
           "images": [
             {
               "alt": "Der fertige Roboter auf einem roten Boden, am Akkuladegerät angeschlossen"
@@ -308,7 +308,7 @@
       "story": [
         {
           "title": "Beim Motor anfangen, den man bekommt",
-          "text": "Das Servo MG90S ist klein, günstig und war in den Läden vor Ort erhältlich, also legten wir den Roboter darauf aus. Jedes Bein hat drei davon, das macht zwölf. Das Drehmoment des Servos setzt die Grenzen: Ein Bein gerade ausgestreckt zu halten braucht 0,16 kg cm, und das Servo liefert bis zu 2,2. Alle vier Beine zusammen können etwa 2,4 kg heben.",
+          "text": "Der Servo MG90S ist klein, günstig und war in lokalen Läden erhältlich, also haben wir den Roboter um ihn herum ausgelegt. Jedes Bein hat drei Freiheitsgrade, das macht zwölf Servos. Das Blockiermoment setzt die Grenzen: Ein ausgestrecktes Bein zu halten braucht 0,16 kg cm, und der Servo schafft bis zu 2,2. Alle vier Beine zusammen können etwa 2,4 kg heben.",
           "images": [
             {
               "alt": "Strichzeichnungen des Roboters von oben und in Schrägansicht, mit eingezeichnetem Schwerpunkt"
@@ -326,7 +326,7 @@
         },
         {
           "title": "Wohin kommt ein Fuss?",
-          "text": "Wir simulierten das Bein in MATLAB mit 20 Positionen pro Servo, das ergibt 8000 Kombinationen. Jeder blaue Punkt ist eine Stelle, die der Fuss erreichen kann. Die roten und rosa Linien sind das Bein.",
+          "text": "Wir haben den Arbeitsraum des Beins in MATLAB mit 20 Positionen pro Gelenk simuliert, das ergibt 8000 Konfigurationen. Jeder blaue Punkt ist eine Stelle, die der Fuss erreicht. Die rote und die rosa Linie sind die Glieder des Beins.",
           "images": [
             {
               "alt": "Drei MATLAB-Diagramme mit blauen Punkten, die die Reichweite eines Fusses von zwei Seiten und in 3D zeigen"
@@ -335,7 +335,7 @@
         },
         {
           "title": "Und alle vier?",
-          "text": "Danach übertrugen wir die Gleichungen von einem Bein auf den ganzen Roboter, mit der Körpermitte als Ursprung. Jetzt liegen alle vier Füsse im selben Koordinatensystem.",
+          "text": "Dann haben wir die Gleichungen eines Beins in das Körperkoordinatensystem transformiert, mit dem Ursprung in der Mitte des Roboters. Jetzt teilen sich alle vier Füsse ein Koordinatensystem.",
           "images": [
             {
               "alt": "3D-Diagramm aus MATLAB mit vier Wolken aus blauen Punkten, eine für die Reichweite jedes Fusses"
@@ -403,7 +403,7 @@
         },
         {
           "title": "Zwei Motoren, zwei Richtungen",
-          "text": "Zwei kleine Motoren arbeiten über ein Differentialgetriebe zusammen, damit sich die Kamera drehen und neigen kann. Die Mitte ist hohl: Dort strömt die Kühlluft hinunter zur Elektronik, und auch die Kabel laufen hindurch.",
+          "text": "Zwei Servos arbeiten über ein Differentialgetriebe zusammen, so kann die Kamera schwenken und neigen. Die Welle ist hohl: Durch sie strömt die Kühlluft hinunter zur Elektronik, und auch die Verkabelung läuft hindurch.",
           "images": [
             {
               "alt": "CAD-Modell der farbigen Zahnräder auf einem runden grauen Sockel, von zwei Seiten",
@@ -417,7 +417,7 @@
         },
         {
           "title": "Zuerst Personen finden",
-          "text": "Die Kamera schickt ihre Bilder über WLAN an einen Server, und der Server sucht darin nach Personen. Das Ziel war zu erkennen, ob eine davon raucht, mit Gassensoren zur Bestätigung. Für das Training haben wir mehr als 2000 Bilder mit dem Gerät selbst aufgenommen."
+          "text": "Die ESP32-CAM sendet ihre Bilder über WLAN an einen Server, und der Server erkennt Personen mit HOG-Merkmalen und einer linearen SVM. Das Ziel war zu klassifizieren, ob eine davon raucht, mit MQ-Gassensoren zur Bestätigung. Dafür haben wir einen eigenen Datensatz erstellt: mehr als 2000 Bilder, mit dem Gerät selbst aufgenommen."
         },
         {
           "title": "Wo es endete",
@@ -427,7 +427,7 @@
     },
     "propellerArm": {
       "title": "Propellerarm",
-      "description": "Ein Arm, der von Propellern in der Luft gehalten wird, gebaut, um zu verstehen, wie eine Drohne das Gleichgewicht hält.",
+      "description": "Ein einachsiger Arm, der von Propellern in der Luft gehalten wird, gebaut, um die Lageregelung von Drohnen zu verstehen.",
       "context": "Universidad Católica Boliviana, 2022",
       "role": "In einem Dreierteam, mit Darwin Ovando und Bruno Ramiro Rejas",
       "coverAlt": "CAD-Rendering eines roten Ständers mit einem Arm, der an jedem Ende einen Propeller trägt",
@@ -453,19 +453,19 @@
         },
         {
           "title": "Zuerst dem Arm zuhören",
-          "text": "Der Bewegungssensor rauscht, also filterten wir sein Signal. Dann gaben wir dem Motor einen festen Befehl, zeichneten die Antwort des Arms auf und machten daraus ein Modell in MATLAB."
+          "text": "Das Winkelsignal der IMU rauscht, also haben wir ein digitales Filter eingesetzt. Dann haben wir die Sprungantwort des Arms im offenen Regelkreis aufgezeichnet, daraus in MATLAB ein Modell zweiter Ordnung identifiziert und es für den Reglerentwurf auf erste Ordnung vereinfacht."
         },
         {
           "title": "Sechs Regler, ein Arm",
-          "text": "Auf Basis dieses Modells entwarfen wir sechs Regler, und in der Simulation funktionierten alle. Am echten Arm brachte ihn der aggressivste zum Schwingen, ohne dass er zur Ruhe kam. Der Arm braucht einen sanften Regler.",
+          "text": "Wir haben auf diesem Modell sechs Regler entworfen, und in der Simulation waren alle stabil. Am echten Arm verursachte der Deadbeat-Regler, der aggressivste, eine Dauerschwingung. Der Arm braucht einen weniger aggressiven Regler.",
           "images": [
             {
               "alt": "Diagramm des Armwinkels, der ständig um den Sollwert schwingt",
-              "caption": "Aggressiv (Deadbeat): Er schwingt weiter."
+              "caption": "Deadbeat-Regler: Dauerschwingung."
             },
             {
               "alt": "Diagramm des Armwinkels, der einem stufenförmigen Sollwert folgt und sich einpendelt",
-              "caption": "Sanft (PID): Er kommt zur Ruhe."
+              "caption": "PID-Regler: Er schwingt ein."
             }
           ]
         },
@@ -477,7 +477,7 @@
     },
     "hotPlate": {
       "title": "Heizplatte zum SMD-Löten",
-      "description": "Eine Heizplatte, die einer Temperaturkurve zum Löten folgt oder eine feste Temperatur hält.",
+      "description": "Eine Heizplatte zum SMD-Löten, die einem Reflow-Profil folgt oder eine feste Temperatur hält.",
       "context": "Universidad Católica Boliviana, 2022",
       "role": "Modellierung, Regelung und Elektronik, mit Bruno Ramiro Rejas",
       "coverAlt": "Weisse elektrische Heizplatte mit kleinem blauem Display, Tasten und einem Drehknopf an der Vorderseite",
@@ -485,7 +485,7 @@
       "story": [
         {
           "title": "Eine Kochplatte und ein Relais",
-          "text": "Geheizt wird mit einer gewöhnlichen elektrischen Kochplatte mit etwa 900 Watt. Ein Halbleiterrelais schaltet sie, und ein Arduino entscheidet, wann. Bedient wird sie mit einem Drehknopf, zwei Tasten und einem LCD-Display. Es waren wenige Bauteile, also löteten wir sie auf eine Lochrasterplatine.",
+          "text": "Das Heizelement ist eine gewöhnliche elektrische Kochplatte mit etwa 900 Watt. Ein Halbleiterrelais (SSR) schaltet sie, und ein Arduino steuert das Relais. Die Bedienung besteht aus einem Drehknopf, zwei Tasten und einem LCD-Display. Es waren wenige Bauteile, also haben wir sie auf eine Lochrasterplatine gelötet.",
           "images": [
             {
               "alt": "Kleine Schaltung auf Lochrasterplatine im weissen Gehäuse",
@@ -499,25 +499,25 @@
         },
         {
           "title": "Die Lötpaste gibt den Sollwert vor",
-          "text": "Lötpaste braucht eine bestimmte Temperaturkurve: aufwärmen, bei etwa 150 °C halten, kurz auf etwa 240 °C gehen und abkühlen. Der Hersteller gibt die Kurve vor, und die Platte muss ihr folgen."
+          "text": "Lötpaste braucht ein Reflow-Profil: Vorheizen, Haltephase bei etwa 150 °C, Reflow mit einer Spitze von etwa 240 °C und Abkühlen. Der Hersteller gibt das Profil vor, und es ist der Sollwert des Reglers."
         },
         {
           "title": "Wärme ist gutmütig",
-          "text": "Zuerst schalteten wir die Platte ein und zeichneten auf, was passierte. Es dauert etwa eine halbe Minute, bis sie reagiert, dann steigt die Temperatur langsam und gleichmässig. Ein einfaches Modell beschreibt das gut, und daraus berechneten wir den PID-Regler."
+          "text": "Zuerst haben wir die Sprungantwort der Platte im offenen Regelkreis aufgezeichnet. Sie hat eine Totzeit von etwa einer halben Minute, danach steigt die Temperatur langsam und ohne Schwingung. Ein Modell erster Ordnung mit Totzeit beschreibt das gut, und damit haben wir den PID-Regler nach der Dahlin-Methode eingestellt."
         },
         {
           "title": "Eine halbe Stunde zwischen den Tests",
-          "text": "Der Sensor im Inneren zeigte weniger an als die tatsächliche Temperatur aussen, also massen wir beide und korrigierten den Wert. Die ersten Tests schossen über die Kurve hinaus. Nach jedem mussten wir eine halbe Stunde warten, bis man die Platte wieder anfassen konnte. Im letzten Test folgt die Platte der Kurve und liegt an der steilsten Stelle mehr als 30 °C zurück.",
+          "text": "Der interne Sensor zeigte weniger an als die Oberflächentemperatur, also haben wir beide gemessen und ihn kalibriert. Die ersten Tests im geschlossenen Regelkreis schwangen über das Profil hinaus. Nach jedem mussten wir eine halbe Stunde warten, bis man die Platte anfassen konnte. Im letzten Test folgt die Platte dem Profil, mit einer Regelabweichung von mehr als 30 °C an der steilsten Rampe.",
           "images": [
             {
               "alt": "Zwei Diagramme: Die Temperatur der Platte folgt der gestrichelten Sollkurve, und die Abweichung steigt an der steilsten Stelle über 30 Grad",
-              "caption": "Oben: der Sollwert in Rot und die Platte in Schwarz, in °C. Unten: die Differenz zwischen beiden."
+              "caption": "Oben: der Sollwert in Rot und die Plattentemperatur in Schwarz, in °C. Unten: die Regelabweichung."
             }
           ]
         },
         {
           "title": "Was ich ändern würde",
-          "text": "Die Platte kann nur heizen, deshalb kann sie dem Abkühlteil der Kurve nicht folgen. Die nächste Version braucht eine richtige Leiterplatte, grössere Tasten und einen höheren Sockel, damit die Wärme entweichen kann."
+          "text": "Es gibt keine aktive Kühlung, deshalb kann die Platte der Abkühlrampe des Profils nicht folgen. Die nächste Version braucht eine richtige Leiterplatte, grössere Tasten und einen höheren Sockel für eine bessere Wärmeabfuhr."
         }
       ]
     },
@@ -539,7 +539,7 @@
         },
         {
           "title": "Leicht, aber stabil",
-          "text": "Der Wagen musste unter 20 kg bleiben und 200 bis 250 kg tragen. Ich konstruierte ihn in SolidWorks und berechnete die Spannungen. Das Material musste danach vier Fragen bestehen: Hält es, können wir es bezahlen, reicht die Zeit, und bekommen wir es hier?",
+          "text": "Der Wagen musste unter 20 kg bleiben und 200 bis 250 kg tragen. Ich habe ihn in SolidWorks konstruiert und eine Spannungsanalyse des Rahmens gemacht. Danach habe ich das Material nach vier Kriterien ausgewählt: Festigkeit, Kosten, Lieferzeit und Verfügbarkeit vor Ort.",
           "images": [
             {
               "alt": "CAD-Modell des Wagens, leer, zusammengeklappt und mit gelben Batterieblöcken beladen"
@@ -603,7 +603,7 @@
         },
         {
           "title": "Fahren, ausrichten, klemmen, klettern",
-          "text": "Zum Klettern muss der Roboter gerade zwischen den Wänden stehen. Mit Mecanum-Rädern fährt er in jede Richtung und dreht auf der Stelle, so kann er sich ausrichten, ohne hin und her zu rangieren. Dann durchläuft er klare Modi, einen nach dem anderen, und wir steuern ihn vom Handy mit Livekamera. Die zwei Wände waren unser Demo-Aufbau, vor Ort gebaut.",
+          "text": "Zum Klettern muss der Roboter gerade zwischen den Wänden stehen. Mit den Mecanum-Rädern fährt er omnidirektional und kann sich ausrichten, ohne hin und her zu rangieren. Dann führt ihn ein Zustandsautomat durch den Ablauf, ein Zustand nach dem anderen, und wir steuern ihn per Teleoperation vom Handy mit Livekamera. Die beiden Wände waren unser Demoaufbau, vor Ort gebaut.",
           "images": [
             {
               "alt": "TALOS bei einem Klettertest zwischen zwei Wänden verkeilt, eine Hand ist bereit, ihn aufzufangen"
@@ -612,7 +612,7 @@
         },
         {
           "title": "Er kletterte, aber er korrigierte sich nicht",
-          "text": "Als alles integriert war, blieb keine Zeit mehr, die Regelung einzustellen. Der Roboter hätte sich beim Klettern selbst waagrecht und gerade halten sollen, und das haben wir nicht hinbekommen. Gezeigt haben wir eine Demo ohne Rückkopplung (Open Loop): Er folgt den Befehlen, aber er korrigiert seine Neigung nicht. Es war ein Machbarkeitsnachweis, und er gewann den Hackathon und den co:prod-Track. Der Code und die CAD-Dateien sind öffentlich.",
+          "text": "Als alles integriert war, blieb keine Zeit mehr, die Regelung einzustellen. Der Roboter hätte seine Lage regeln und beim Klettern waagrecht bleiben sollen, und das haben wir nicht geschafft. Gezeigt haben wir eine Demo im offenen Regelkreis: Er folgt den Befehlen, korrigiert aber seine Neigung nicht selbst. Es war ein Machbarkeitsnachweis, und er gewann den Hackathon und den Track co:prod. Der Code und die CAD-Dateien sind öffentlich.",
           "images": [
             {
               "alt": "Das Viererteam um TALOS: Leonardo, Aarrav, Heorhii und Anna"
@@ -623,7 +623,7 @@
     },
     "sortingCell": {
       "title": "Sortierzelle mit Roboterarm",
-      "description": "Ein kleiner Arm greift Legosteine, ein Kameramodell findet die defekten, und der Arm sortiert sie. Alles läuft auf einem Laptop.",
+      "description": "Ein Roboterarm greift Legosteine mit einer durch Imitationslernen trainierten Policy, ein Modell zur Anomalieerkennung findet die defekten, und der Arm sortiert sie. Alles läuft auf einem Laptop.",
       "context": "Intel Physical AI Challenge, Zürich, Dezember 2026",
       "role": "Software, in einem Viererteam",
       "coverAlt": "Ein weisser Roboterarm hält einen rosa Legostein neben einer roten und einer grünen Schale",
@@ -631,7 +631,7 @@
       "story": [
         {
           "title": "Zuerst gelernt, dann berechnet",
-          "text": "Der Arm lernt das Greifen aus Vorführungen, und wir nahmen am Wochenende 141 davon auf. Eine gelernte Fähigkeit passt sich gut an, aber sie scheitert auch auf Arten, die niemand geplant hat. Deshalb behielten wir daneben eine klassische Methode, die den Griff aus der Position des Steins berechnet. Wenn die gelernte Fähigkeit danebengreift oder hängen bleibt, übernimmt die klassische. Nach drei Fehlversuchen kommt die klassische zuerst dran.",
+          "text": "Der Arm greift mit einer Policy aus Imitationslernen, trainiert mit 141 Demonstrationen, die wir am Wochenende aufgenommen haben. Eine gelernte Policy passt sich gut an, scheitert aber auch auf Arten, die niemand geplant hat. Deshalb haben wir daneben ein klassisches Verfahren behalten, das die Greifpose aus der erkannten Position des Steins berechnet. Wenn die Policy danebengreift oder hängen bleibt, übernimmt das klassische Verfahren. Nach drei Fehlschlägen kommt es zuerst.",
           "images": [
             {
               "alt": "Der Arm hält einen grünen Stein über einem schwarzen Quadrat auf dem Tisch",
@@ -645,11 +645,11 @@
         },
         {
           "title": "Ein Arm, der zittert",
-          "text": "Unser erstes Modell begann jede Bewegung mit zufälligem Rauschen, und ein Teil davon blieb im Ergebnis, also zitterte der Arm. Wir bauten eine Einstellung ein, mit wie viel Rauschen es startet. Am Ende wechselten wir zu einem kleineren Modell, das auf dem Laptop auch 19-mal schneller war."
+          "text": "Unsere erste Policy, ein feinabgestimmtes SmolVLA, erzeugt jede Bewegung aus Zufallsrauschen, und ein Teil davon blieb in der Aktion, also zitterte der Arm. Wir haben einen Parameter ergänzt, der das Startrauschen skaliert. Am Ende sind wir auf eine kleinere Policy, ACT, umgestiegen, deren Inferenz auf dem Laptop zudem 19-mal schneller war."
         },
         {
           "title": "Nur auf den Stein schauen",
-          "text": "Der Detektor lernt, wie ein guter Stein aussieht, und meldet alles, was anders aussieht. An der echten Station verwirrte ihn der Hintergrund. Also schnitten wir den Hintergrund aus jedem Bild heraus. Auf einer Skala, auf der 0,5 Raten ist und 1 perfekt, stieg der Wert damit von 0,70 auf 0,84.",
+          "text": "Das Modell zur Anomalieerkennung lernt nur aus guten Steinen und meldet alles, was davon abweicht. An der echten Station verwirrte es der Hintergrund. Also haben wir den Stein segmentiert und den Hintergrund in jedem Bild maskiert. Der AUROC-Wert, bei dem 0,5 Raten und 1 perfekt ist, stieg von 0,70 auf 0,84.",
           "images": [
             {
               "alt": "Bild der Prüfkamera: Der Arm hält einen rosa Stein",
@@ -663,13 +663,13 @@
         },
         {
           "title": "Wo es endete",
-          "text": "Auf unseren Aufnahmen meldete der Detektor selten einen guten Stein, in etwa 3% der Fälle, aber er fand nur etwa ein Drittel der defekten. Für richtige Experimente war die Zeit zu knapp, deshalb haben wir nie gemessen, wie oft die ganze Zelle richtig sortiert. Das wäre der nächste Schritt. Gewonnen haben wir nicht. Code und Dokumentation sind öffentlich."
+          "text": "Auf unseren Aufnahmen hatte der Detektor eine Falsch-Positiv-Rate von etwa 3 %, aber einen Recall von nur etwa einem Drittel: Die übrigen defekten Steine hat er übersehen. Für richtige Experimente war die Zeit zu kurz, deshalb haben wir die Genauigkeit der ganzen Zelle nie gemessen. Das wäre der nächste Schritt. Wir haben nicht gewonnen. Der Code und die Dokumentation sind öffentlich."
         }
       ]
     },
     "crepeFlow": {
       "title": "CrêpeFlow, Bildverarbeitung für einen Crêpe-Roboter",
-      "description": "Ein kleines Kameramodell, das einem Crêpe-Roboter sagt, wie der Teig verteilt ist, wo der Crêpe liegt und wie er gefaltet ist.",
+      "description": "Ein kleines Segmentierungsmodell, das einem Crêpe-Roboter sagt, wie der Teig verteilt ist, wo der Crêpe liegt und wie er gefaltet ist.",
       "context": "BaselHack, Basel, November 2026",
       "role": "Software, in einem Viererteam",
       "coverAlt": "Kamerabild eines Crêpe-Roboters: Der Teig lief spiralförmig über die Heizplatte und liess Löcher, der Crêpe ist grün markiert",
@@ -677,19 +677,19 @@
       "story": [
         {
           "title": "Ein kleines Modell mit einem grossen Lehrer",
-          "text": "Zuerst muss der Roboter wissen, welche Pixel zum Crêpe gehören. SAM 3, ein grosses Bildmodell, umrandet einen Crêpe sehr gut, braucht aber auf einer Grafikkarte etwa eine Sekunde pro Bild. Also liessen wir es 957 Bilder umranden und trainierten mit dem Ergebnis ein viel kleineres Modell. Das kleine braucht auf einem Desktop-Prozessor etwa 6 Millisekunden, und bei neuen Läufen stimmen seine Umrisse zu etwa 97% mit denen des Lehrers überein."
+          "text": "Zuerst braucht der Roboter eine Segmentierungsmaske des Crêpes. SAM 3, ein grosses Foundation-Modell, segmentiert einen Crêpe sehr gut, braucht dafür aber auf einer GPU etwa eine Sekunde pro Bild. Also haben wir Wissensdestillation eingesetzt: SAM 3 hat 957 Bilder annotiert, und wir haben damit ein viel kleineres Modell trainiert. Das kleine braucht auf einer Desktop-CPU etwa 6 Millisekunden, und bei neuen Läufen erreicht es gegenüber SAM 3 eine IoU (Überlappung) von etwa 0,97."
         },
         {
           "title": "Von oben schauen, auch wenn die Kamera das nicht kann",
-          "text": "Die Kamera sieht die Platte schräg, deshalb wirkt ein runder Crêpe oval, und die Abstände stimmen nicht. Wir rechnen jedes Bild in eine Ansicht von oben um. Von dort aus sind Mittelpunkt, Winkel und Faltlinie einfache Geometrie.",
+          "text": "Die Kamera sieht die Platte schräg, und durch die perspektivische Verzerrung wirkt ein runder Crêpe oval. Wir entzerren jedes Bild mit einer Homographie in eine Draufsicht der Platte. Von dort aus sind Mittelpunkt, Orientierung und Faltlinie ebene Geometrie.",
           "images": [
             {
               "alt": "Kamerabild eines Crêpes auf einer runden Heizplatte, schräg gesehen, der Crêpe ist grün markiert",
-              "caption": "Was die Kamera sieht. Das Modell markiert den Crêpe grün."
+              "caption": "Das Kamerabild. Die Segmentierungsmaske ist grün."
             },
             {
               "alt": "Derselbe Crêpe von oben, mit einem Kreis um die Platte und einem Punkt in der Mitte des Crêpes",
-              "caption": "Dasselbe Bild von oben, mit markiertem Mittelpunkt."
+              "caption": "Dasselbe Bild, entzerrt zur Draufsicht, mit markiertem Mittelpunkt."
             }
           ]
         },
@@ -713,11 +713,11 @@
         },
         {
           "title": "Was uns die Daten nicht sagen konnten",
-          "text": "Zuerst schien eine schlechte Teigverteilung eine schlechte Faltung vorherzusagen. Als wir nur Läufe desselben Roboters verglichen, verschwand dieser Zusammenhang grösstenteils. Es gab auch ein einfacheres Problem: Von 148 fehlgeschlagenen Läufen hatten 117 keine Prüfdaten, ihre Ursache lässt sich also nicht mehr feststellen. Der richtige nächste Schritt ist ein Experiment, kein weiteres Modell."
+          "text": "Zuerst schien schlecht verteilter Teig mit einer schlechten Faltung zu korrelieren. Als wir nur Läufe desselben Roboters verglichen, verschwand die Korrelation grösstenteils: Der Roboter war eine Störvariable. Es gab auch ein einfacheres Problem: Von 148 fehlgeschlagenen Läufen hatten 117 keine Prüfdaten, ihre Grundursache lässt sich also nicht mehr feststellen. Der richtige nächste Schritt ist ein Experiment, nicht noch ein Modell."
         },
         {
           "title": "19 Läufe statt 729",
-          "text": "In den alten Läufen wurden mehrere Einstellungen gleichzeitig geändert, deshalb kann niemand sagen, welche geholfen hat. Mit statistischer Versuchsplanung planten wir Läufe, die das zeigen können. Sechs Einstellungen mit je einem tiefen, einem mittleren und einem hohen Wert ergeben 729 Kombinationen. Ein Definitive Screening Design braucht 19: 16 Läufe, die so gewählt sind, dass man die Wirkung jeder Einstellung für sich sieht, und drei mit allem in der Mitte, die zeigen, wie stark das Ergebnis von allein schwankt. Die Läufe werden in zufälliger Reihenfolge gemacht, damit eine neue Portion Teig nicht wie ein Effekt aussieht.",
+          "text": "In den alten Läufen wurden mehrere Faktoren gleichzeitig geändert, ihre Effekte sind also vermengt. Mit statistischer Versuchsplanung (DoE) haben wir Läufe geplant, die sie trennen. Ein vollfaktorieller Plan mit sechs Faktoren auf drei Stufen braucht 729 Läufe. Ein Definitive Screening Design braucht 19: 16 Läufe, in denen die Haupteffekte voneinander unabhängig sind, und drei Zentralpunkte, mit denen sich der Versuchsfehler schätzen lässt. Die Reihenfolge ist randomisiert, damit eine neue Teigcharge nicht wie ein Effekt aussieht.",
           "experiment": {
             "caption": "Die 19 geplanten Läufe und ihre Einstellungen",
             "run": "Lauf",
@@ -805,19 +805,19 @@
     },
     "chipTestBoard": {
       "title": "Testplatine für photonische Chips",
-      "description": "Eine Leiterplatte, die Tests mit elektrostatischer Entladung wiederholbar macht, an Kontakten mit nur 20 Mikrometer Abstand.",
+      "description": "Eine Leiterplatte, die Tests mit elektrostatischer Entladung (ESD) wiederholbar macht, an Kontaktpads mit nur 20 Mikrometer Abstand.",
       "context": "Lumiphase, 2024 bis 2025",
       "role": "Entwurf der Platine",
       "coverAlt": "Eine Hand im Handschuh zeigt mit einer Pinzette auf eine grüne Leiterplatte mit kleinen Chips",
-      "brief": "Photonische Chips mussten vor dem Packaging auf elektrostatische Entladung getestet werden. Ihre Kontakte lagen 20 Mikrometer auseinander. Die Spitze der Prüfpistole war 4 Millimeter breit, 200-mal mehr.",
+      "brief": "Photonische Chips mussten vor dem Packaging auf elektrostatische Entladung (ESD) getestet werden. Ihre Kontaktpads lagen 20 Mikrometer auseinander. Die Spitze der ESD-Pistole war 4 Millimeter breit, 200-mal mehr.",
       "story": [
         {
           "title": "Die Kontakte zur Spitze bringen",
-          "text": "Mit einer Spitze, die alle Kontakte überdeckt, kann man keinen einzelnen berühren. Also entwarf ich eine Leiterplatte, die die winzigen Kontakte auf eine Grösse auffächert, die die Spitze erreicht, und die zu den Prüfgeräten passt, die wir schon hatten."
+          "text": "Man kann nicht in ein einzelnes Pad entladen, wenn die Spitze alle abdeckt. Also habe ich eine Fan-out-Leiterplatte entworfen, die die eng liegenden Pads auf Testpunkte führt, die die Spitze erreicht, und die in die vorhandene Testausrüstung passt."
         },
         {
           "title": "Jedes Mal dieselbe Stelle",
-          "text": "Ein Test nützt nur etwas, wenn man ihn wiederholen kann. Die Platine hat Löcher, die nicht ganz durchgehen. Sie führen die Spitze jedes Mal an dieselbe Stelle. Damit sie stimmen, arbeitete ich eng mit dem Hersteller der Platine zusammen."
+          "text": "Ein Test ist nur nützlich, wenn er wiederholbar ist. Die Leiterplatte hat Sacklöcher, die die Spitze jedes Mal an derselben Stelle positionieren. Ich habe eng mit dem Leiterplattenhersteller zusammengearbeitet, damit sie stimmen."
         },
         {
           "title": "Wo es endete",
