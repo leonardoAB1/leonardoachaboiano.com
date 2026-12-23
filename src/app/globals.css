@@ -238,6 +238,14 @@ html {
   }
 }
 
+/* Entrance for content above the fold. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
 /* Grid rules drawing themselves in, reference style: dedicated 1px line
    elements scaled from 0 to 1. Transform-only, so the draw runs entirely on
    the compositor. */
@@ -285,6 +293,29 @@ html {
   @media (prefers-reduced-motion: reduce) {
     .marquee-track {
       animation: none;
+    }
+  }
+
+  .rise-in {
+    animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rise-in {
+      animation: none;
+    }
+  }
+
+  /* Fades a section in as it scrolls into view, without JavaScript. Sections
+     already on screen are visible at once, and browsers without scroll-driven
+     animations show everything. An ancestor with overflow: hidden would become
+     the scroll container and stop the effect, so use overflow: clip there. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: rise-in linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry min(30%, 12rem);
+      }
     }
   }
 

@@ -8,11 +8,13 @@ import { cn } from "@/lib/utils";
 interface ProjectListProps {
   projects: MainProject[];
   hasLead?: boolean;
+  hasPriority?: boolean;
 }
 
 export function ProjectList({
   projects,
   hasLead = false,
+  hasPriority = false,
 }: ProjectListProps): ReactElement {
   const t = useTranslations("Projects");
   // A project left alone in the last row fills it.
@@ -41,7 +43,7 @@ export function ProjectList({
                     src={project.cover.src}
                     alt=""
                     fill
-                    priority={isLead}
+                    priority={hasPriority && isLead}
                     sizes={
                       isWide
                         ? "(max-width: 1024px) 100vw, 60rem"

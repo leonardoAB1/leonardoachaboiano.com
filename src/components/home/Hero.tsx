@@ -1,21 +1,9 @@
 "use client";
 
-import {
-  LayoutGroup,
-  m,
-  useScroll,
-  useTransform,
-  type Variants,
-} from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import {
-  type ReactElement,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ReactElement, useEffect, useRef } from "react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { buttonClasses } from "@/components/ui/Button";
@@ -26,29 +14,6 @@ import { useTypewriter } from "@/hooks/useTypewriter";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-
-const container: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const useIsomorphicLayoutEffect =
-  typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
-const layoutTransition = {
-  type: "spring",
-  bounce: 0.15,
-  duration: 0.5,
-} as const;
 
 // Parallax tuning - the background plate drifts less than the foreground
 // cutout, which reads as depth (the closer plane moves faster as the page
@@ -63,41 +28,9 @@ const PARALLAX_PERSON_PX_REDUCED = 18;
 const PARALLAX_BG_SCALE = 1.06;
 const PARALLAX_PERSON_SCALE = 1.12;
 
-// m.create() wraps any React component to accept Framer Motion props (layout,
-// animate, etc.). Next.js Link forwards its ref, so this works correctly.
-const MotionLink = m.create(Link);
-
-function useBreakpoint() {
-  const [breakpoint, setBreakpoint] = useState<"mobile" | "sm" | "lg">(
-    "mobile",
-  );
-
-  useIsomorphicLayoutEffect(() => {
-    const smMq = window.matchMedia("(min-width: 640px)");
-    const lgMq = window.matchMedia("(min-width: 1024px)");
-
-    const update = () => {
-      if (lgMq.matches) setBreakpoint("lg");
-      else if (smMq.matches) setBreakpoint("sm");
-      else setBreakpoint("mobile");
-    };
-
-    update();
-    smMq.addEventListener("change", update);
-    lgMq.addEventListener("change", update);
-    return () => {
-      smMq.removeEventListener("change", update);
-      lgMq.removeEventListener("change", update);
-    };
-  }, []);
-
-  return breakpoint;
-}
-
 export function Hero(): ReactElement {
   const t = useTranslations("Home.Hero");
   const tCommon = useTranslations("Common");
-  const breakpoint = useBreakpoint();
   const heroRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   // Raw array read (not t()) because this is a list of phrases, not a single
@@ -196,101 +129,58 @@ export function Hero(): ReactElement {
       </div>
 
       {/* Text content — in normal flow, stacks above absolute layers via DOM order */}
-      <LayoutGroup>
-        <Container
-          className={cn(
-            "relative max-w-7xl",
-            breakpoint === "lg" ? "block" : "flex flex-1 flex-col",
-          )}
-        >
-          <m.div
-            className={cn(
-              "flex flex-col gap-8 max-w-xl",
-              breakpoint !== "lg" && "flex-1",
-            )}
-            initial="hidden"
-            animate="show"
-            variants={container}
-          >
-            <m.div variants={item}>
-              <Eyebrow className="text-white/70">{tCommon("role")}</Eyebrow>
-            </m.div>
-            <m.div variants={item} className="flex flex-col gap-3">
-              <Heading
-                as="h1"
-                id={HERO_NAME_ID}
-                size="xl"
-                className="break-normal text-white text-[clamp(1.625rem,6.5vw,3rem)] leading-tight sm:text-[clamp(1.625rem,6.5vw,3rem)]"
-              >
-                {siteConfig.name}
-              </Heading>
-              {/* The typed text changes every few hundred ms, so assistive
-                  tech gets the full list once instead. */}
-              <p className="min-h-8 text-xl font-medium text-white/90 sm:text-2xl">
-                <span aria-hidden="true">
-                  {typedText}
-                  <span className="typewriter-cursor" />
-                </span>
-                <span className="sr-only">{identities.join(". ")}.</span>
-              </p>
-            </m.div>
-            <m.div variants={item}>
-              <Text className="max-w-64 text-white/80 sm:max-w-none" size="lg">
-                {t("intro")}
-              </Text>
-            </m.div>
-
-            {/* Layout mover: owns FLIP position animation only.
-                No variants/y so the animate system cannot fight FLIP's translateY. */}
-            <m.div
-              layout
-              layoutDependency={breakpoint}
-              transition={{ layout: layoutTransition }}
-              className={cn(breakpoint !== "lg" && "mt-auto")}
+      <Container className="relative flex max-w-7xl flex-1 flex-col lg:block lg:flex-none">
+        {/* The entrance is plain CSS, so the text shows before any JavaScript
+            has loaded. */}
+        <div className="flex max-w-xl flex-1 flex-col gap-8">
+          <Eyebrow className="rise-in text-white/70">{tCommon("role")}</Eyebrow>
+          <div className="rise-in flex flex-col gap-3 [animation-delay:80ms]">
+            <Heading
+              as="h1"
+              id={HERO_NAME_ID}
+              size="xl"
+              className="break-normal text-white text-[clamp(1.625rem,6.5vw,3rem)] leading-tight sm:text-[clamp(1.625rem,6.5vw,3rem)]"
             >
-              {/* Entrance animator: owns the stagger opacity+y mount animation.
-                  No layout prop so it never interferes with FLIP. */}
-              <m.div
-                variants={item}
-                className={cn(
-                  "flex",
-                  breakpoint === "mobile"
-                    ? "flex-col gap-3"
-                    : "flex-row items-center gap-4",
-                )}
-              >
-                {/* Each button keeps layout for the flex-col → flex-row reflow at 640px. */}
-                <MotionLink
-                  layout
-                  layoutDependency={breakpoint}
-                  transition={{ layout: layoutTransition }}
-                  className={cn(
-                    buttonClasses({ size: "lg", variant: "primary" }),
-                    "bg-white text-brand hover:bg-white/90",
-                    "text-center",
-                  )}
-                  href="/cv"
-                >
-                  {t("viewCv")}
-                </MotionLink>
-                <MotionLink
-                  layout
-                  layoutDependency={breakpoint}
-                  transition={{ layout: layoutTransition }}
-                  className={cn(
-                    buttonClasses({ size: "lg", variant: "secondary" }),
-                    "border-white/70 text-white hover:border-white hover:bg-white/10",
-                    "text-center",
-                  )}
-                  href="/contact"
-                >
-                  {t("getInTouch")}
-                </MotionLink>
-              </m.div>
-            </m.div>
-          </m.div>
-        </Container>
-      </LayoutGroup>
+              {siteConfig.name}
+            </Heading>
+            {/* The typed text changes every few hundred ms, so assistive
+                tech gets the full list once instead. */}
+            <p className="min-h-8 text-xl font-medium text-white/90 sm:text-2xl">
+              <span aria-hidden="true">
+                {typedText}
+                <span className="typewriter-cursor" />
+              </span>
+              <span className="sr-only">{identities.join(". ")}.</span>
+            </p>
+          </div>
+          <Text
+            className="rise-in max-w-64 text-white/80 [animation-delay:160ms] sm:max-w-none"
+            size="lg"
+          >
+            {t("intro")}
+          </Text>
+          <div className="rise-in mt-auto flex flex-col gap-3 [animation-delay:240ms] sm:flex-row sm:items-center sm:gap-4 lg:mt-0">
+            <Link
+              className={cn(
+                buttonClasses({ size: "lg", variant: "primary" }),
+                "bg-white text-center text-brand hover:bg-white/90",
+              )}
+              href="/cv"
+            >
+              {t("viewCv")}
+            </Link>
+            <Link
+              className={cn(
+                buttonClasses({ size: "lg", variant: "secondary" }),
+                "border-white/70 text-center text-white hover:border-white hover:bg-white/10",
+              )}
+              href="/contact"
+            >
+              {t("getInTouch")}
+            </Link>
+          </div>
+        </div>
+      </Container>
     </Section>
   );
 }

@@ -27,7 +27,8 @@ export function useTypewriter(
   prefersReducedMotion: boolean,
 ): UseTypewriterResult {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState(0);
+  // Starts with the first phrase complete, so the server HTML already shows it.
+  const [subIndex, setSubIndex] = useState(phrases[0]?.length ?? 0);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
