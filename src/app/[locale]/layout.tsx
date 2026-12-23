@@ -3,17 +3,14 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
-import {
-  getMessages,
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactElement, ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { HideOnRoutes } from "@/components/layout/HideOnRoutes";
 import { Navbar } from "@/components/layout/Navbar";
 import { Providers } from "@/components/layout/Providers";
+import { ClientMessages } from "@/components/shared/ClientMessages";
 import { PersonSchema } from "@/components/shared/PersonSchema";
 import { type Locale, routing } from "@/i18n/routing";
 import { siteConfig } from "@/lib/constants";
@@ -28,17 +25,19 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 // Serif display face for editorial accents (contact page lettering). Fraunces
 // is the closest open font to the reference serif (Quincy CF): the opsz axis
-// gives warm, soft display letterforms at heading sizes, and SOFT keeps the
-// terminals rounded rather than sharp. WONK is intentionally not loaded so the
-// quirky alternate glyphs stay off.
+// gives warm, soft display letterforms at heading sizes. WONK is intentionally
+// not loaded so the quirky alternate glyphs stay off.
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
-  axes: ["SOFT", "opsz"],
+  axes: ["opsz"],
+  // Only the contact page uses it so far.
+  preload: false,
 });
 
 // Pre-renders one static page per locale at build time instead of rendering on
@@ -111,7 +110,6 @@ export default async function LocaleLayout({
   // Opt this layout into static rendering for the resolved locale.
   setRequestLocale(locale);
 
-  const messages = await getMessages();
   const tCommon = await getTranslations({ locale, namespace: "Common" });
 
   return (
@@ -124,7 +122,7 @@ export default async function LocaleLayout({
           rule in globals.css, so no bg-* utility here. */}
       <body className="flex min-h-screen flex-col text-ink-1 antialiased">
         <PersonSchema jobTitle={tCommon("role")} />
-        <NextIntlClientProvider messages={messages}>
+        <ClientMessages paths={["Nav", "LanguageSwitcher", "ThemeToggle"]}>
           <Providers>
             <Navbar />
             <main className="flex-1 pt-14">{children}</main>
@@ -134,7 +132,7 @@ export default async function LocaleLayout({
               <Footer />
             </HideOnRoutes>
           </Providers>
-        </NextIntlClientProvider>
+        </ClientMessages>
         <Analytics />
         <SpeedInsights />
       </body>
