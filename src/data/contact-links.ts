@@ -9,8 +9,8 @@ export interface ContactLink {
   isInternal?: boolean;
 }
 
-// Shown in this order. Title and optional description live in messages under
-// Contact.links.<id>.
+// Shown from the longest title to the shortest; this order decides ties. Title
+// and optional description live in messages under Contact.links.<id>.
 export const contactLinks: ContactLink[] = [
   { id: "linkedin", href: socialLinks.linkedin },
   {

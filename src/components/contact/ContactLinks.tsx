@@ -9,11 +9,15 @@ const linkClassName =
 
 export function ContactLinks(): ReactElement {
   const t = useTranslations("Contact.links");
+  // Longest title first, so the list narrows downwards in every language.
+  const links = contactLinks.toSorted(
+    (a, b) => t(`${b.id}.title`).length - t(`${a.id}.title`).length,
+  );
 
   return (
     <>
       <ul className="mt-7 flex flex-col">
-        {contactLinks.map(({ id, href, isInternal }, index) => {
+        {links.map(({ id, href, isInternal }, index) => {
           const content = (
             <>
               <span className="text-[clamp(1.875rem,8.6vw,2.5rem)] font-semibold leading-tight tracking-tight">
