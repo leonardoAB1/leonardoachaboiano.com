@@ -1,13 +1,6 @@
 import { socialLinks } from "@/lib/constants";
 
-export type ContactLinkId =
-  | "linkedin"
-  | "github"
-  | "email"
-  | "cv"
-  | "projects"
-  | "instagram"
-  | "facebook";
+export type ContactLinkId = "linkedin" | "projects" | "cv" | "github" | "email";
 
 export interface ContactLink {
   id: ContactLinkId;
@@ -16,14 +9,25 @@ export interface ContactLink {
   isInternal?: boolean;
 }
 
-// Shown in this order. Title and description live in messages under
+// Shown in this order. Title and optional description live in messages under
 // Contact.links.<id>.
 export const contactLinks: ContactLink[] = [
   { id: "linkedin", href: socialLinks.linkedin },
+  {
+    id: "projects",
+    href: "/projects",
+    isInternal: true,
+  },
+  {
+    id: "cv",
+    href: "/cv",
+    isInternal: true,
+  },
   { id: "github", href: socialLinks.github },
   { id: "email", href: socialLinks.email },
-  { id: "cv", href: "/cv", isInternal: true },
-  { id: "projects", href: "/projects", isInternal: true },
-  { id: "instagram", href: socialLinks.instagram },
-  { id: "facebook", href: socialLinks.facebook },
 ];
+
+export const socialProfiles = [
+  { id: "instagram", name: "Instagram", href: socialLinks.instagram },
+  { id: "facebook", name: "Facebook", href: socialLinks.facebook },
+] as const;

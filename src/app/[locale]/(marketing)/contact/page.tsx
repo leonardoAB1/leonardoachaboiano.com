@@ -1,8 +1,12 @@
+import { UserPlus } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactElement } from "react";
-import { ContactFrame } from "@/components/contact/ContactFrame";
-import { ContactLinkHub } from "@/components/contact/ContactLinkHub";
+import { ContactLinks } from "@/components/contact/ContactLinks";
+import { ContactPortrait } from "@/components/contact/ContactPortrait";
+import { QrPopover } from "@/components/contact/QrPopover";
+import { buttonClasses } from "@/components/ui/Button";
+import { Text } from "@/components/ui/Typography";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -31,16 +35,30 @@ export default async function ContactPage({
   const t = await getTranslations("Contact");
 
   return (
-    // -mt-14 pulls the frame under the fixed navbar. The global footer is
-    // hidden here, so the frame fills at least one screen and grows if needed.
-    <section className="-mt-14 flex min-h-svh flex-col px-3 pb-2 pt-16 sm:px-6 lg:pb-4 lg:pt-20">
-      <ContactFrame
-        label={t("eyebrow")}
-        marqueeText={`${t("heading")} · ${t("eyebrow")}`}
-        outlineText={t("outlineLine")}
-      >
-        <ContactLinkHub />
-      </ContactFrame>
+    // -mt-14 pulls the portrait under the fixed navbar. The global footer is
+    // hidden here.
+    <section className="-mt-14 lg:grid lg:min-h-svh lg:grid-cols-[1.1fr_1fr]">
+      <ContactPortrait />
+      <div className="mx-auto w-full max-w-xl px-6 pb-10 pt-7 sm:px-8 lg:self-center lg:py-24">
+        <Text size="lg" className="max-w-[36ch]">
+          {t("intro")}
+        </Text>
+        <div className="mt-6 flex gap-3">
+          <a
+            href="/contact.vcf"
+            className={buttonClasses({
+              size: "lg",
+              className:
+                "h-13 flex-1 gap-2 whitespace-nowrap rounded-full px-4",
+            })}
+          >
+            <UserPlus aria-hidden="true" className="size-5" />
+            {t("saveContact")}
+          </a>
+          <QrPopover />
+        </div>
+        <ContactLinks />
+      </div>
     </section>
   );
 }

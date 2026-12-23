@@ -1,0 +1,38 @@
+// Photos that drift behind the portrait on the contact page. Files live in
+// public/images/wall and are used nowhere else on the site.
+export const wallPhotos = {
+  built: [
+    "arduino-display",
+    "board-and-layout",
+    "circuit-exposure",
+    "cut-parts",
+    "finished-boards",
+    "first-line-robot",
+    "gripper-gears",
+    "hackathon-desk",
+    "line-robot",
+    "orange-print",
+    "printed-samples",
+    "printing-gears",
+    "propeller-arm",
+    "propeller-hub",
+    "robot-arm-lab",
+    "robot-parts",
+    "servo-leg",
+    "smoke-camera",
+    "stirling-engine",
+    "workshop-printer",
+  ],
+  places: [
+    "basel-bridge",
+    "basel-minster",
+    "eth-anymal",
+    "rhine-bike",
+    "rhine-evening",
+    "rhine-morning",
+    "rhine-night",
+    "rhine-portrait",
+    "rhine-sunset",
+    "santa-cruz-cathedral",
+  ],
+};
