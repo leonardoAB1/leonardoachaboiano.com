@@ -17,6 +17,9 @@ export function Navbar(): ReactElement {
   const scrolled = useScrolled();
   const onHomePage = pathname === "/";
   const overHero = onHomePage && !scrolled;
+  // The contact portrait fills the screen on phones, but only the left side on
+  // desktop, so there the menu on the right sits on paper.
+  const overPortrait = pathname === "/contact" && !scrolled;
   const heroNameVisible = useHeroNameVisible(onHomePage);
 
   return (
@@ -42,7 +45,7 @@ export function Navbar(): ReactElement {
             "whitespace-nowrap text-sm font-semibold tracking-tight transition-all duration-300",
             // invisible, not only transparent: also skips keyboard focus.
             heroNameVisible && "invisible opacity-0",
-            overHero
+            overHero || overPortrait
               ? "text-white hover:text-white/80"
               : "text-ink-1 hover:text-brand",
           )}
@@ -61,6 +64,8 @@ export function Navbar(): ReactElement {
                     overHero
                       ? "text-white/70 hover:text-white"
                       : cn(
+                          overPortrait &&
+                            "max-lg:text-white/80 max-lg:hover:text-white",
                           "hover:text-ink-1",
                           pathname.startsWith(link.href)
                             ? "font-medium text-ink-1"
@@ -77,19 +82,23 @@ export function Navbar(): ReactElement {
             className={
               overHero
                 ? "text-white/70 hover:bg-white/10 hover:text-white"
-                : undefined
+                : overPortrait
+                  ? "max-lg:text-white/70 max-lg:hover:bg-white/10 max-lg:hover:text-white"
+                  : undefined
             }
           />
           <ThemeToggle
             className={
               overHero
                 ? "text-white/70 hover:bg-white/10 hover:text-white"
-                : undefined
+                : overPortrait
+                  ? "max-lg:text-white/70 max-lg:hover:bg-white/10 max-lg:hover:text-white"
+                  : undefined
             }
           />
         </div>
         <div className="sm:hidden">
-          <MobileMenu overHero={overHero} />
+          <MobileMenu overHero={overHero || overPortrait} />
         </div>
       </nav>
     </header>
