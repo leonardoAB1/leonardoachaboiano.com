@@ -8,7 +8,7 @@ const languages = [
   { locale: "fr", save: "Enregistrer le contact" },
 ];
 
-test("contact page lists every link and turns the photo to the qr code", async ({
+test("contact page lists every link and opens the qr code", async ({
   page,
 }, testInfo) => {
   await page.goto("/en/contact");
@@ -17,7 +17,7 @@ test("contact page lists every link and turns the photo to the qr code", async (
   await expect(main.getByRole("heading", { level: 1 })).toHaveText(
     "Leonardo Acha Boiano",
   );
-  await expect(main.getByRole("link")).toHaveCount(9);
+  await expect(main.getByRole("link")).toHaveCount(8);
   await expect(main.getByRole("textbox")).toHaveCount(0);
   await page.waitForTimeout(3000);
   await page.screenshot({
@@ -26,15 +26,16 @@ test("contact page lists every link and turns the photo to the qr code", async (
   });
 
   await main.getByRole("button", { name: "Show QR code" }).click();
-  await expect(main.getByRole("button", { name: "Show photo" })).toBeVisible();
   await expect(
     main.getByRole("img", { name: "QR code linking to this page" }),
   ).toBeVisible();
-  await page.waitForTimeout(600);
   await page.screenshot({
     path: testInfo.outputPath(`contact-${testInfo.project.name}-qr.png`),
-    fullPage: true,
   });
+  await main.getByRole("button", { name: "Close QR code" }).click();
+  await expect(
+    main.getByRole("img", { name: "QR code linking to this page" }),
+  ).toBeHidden();
 });
 
 test("every link can be reached on a small phone", async ({ page }) => {
@@ -53,16 +54,12 @@ test("every link can be reached on a small phone", async ({ page }) => {
   }
 });
 
-test("saving the contact needs no scrolling and the featured card opens the project", async ({
-  page,
-}) => {
+test("saving the contact needs no scrolling", async ({ page }) => {
   await page.goto("/en/contact");
   const main = page.getByRole("main");
   await expect(main.getByRole("link", { name: "Save contact" })).toBeInViewport(
     { ratio: 1 },
   );
-  await main.getByRole("link", { name: /robot that climbs walls/ }).click();
-  await expect(page).toHaveURL(/\/en\/projects\/talos$/);
 });
 
 test("the contact file has the right type and content", async ({ request }) => {
