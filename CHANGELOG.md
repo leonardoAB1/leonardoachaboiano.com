@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.23.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.22.1...v1.23.0) (2026-12-23)
+
+
+### Features
+
+* turn the contact page into a link hub ([#406](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/406)) ([dc3d794](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/dc3d7941726d837bb8b7b622fa13bfd14843644c))
+
 ## [1.22.1](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.22.0...v1.22.1) (2026-12-23)
 
 
