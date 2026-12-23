@@ -38,7 +38,7 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactElement {
       {project.cover ? (
         <div
           className={cn(
-            "isolate overflow-hidden rounded-lg",
+            "isolate overflow-hidden",
             project.isCutout && "bg-surface-tile",
           )}
         >

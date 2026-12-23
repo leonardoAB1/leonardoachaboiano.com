@@ -185,7 +185,7 @@ export function CVContent(): ReactElement {
         >
           {/* Globe: desktop only - hidden on mobile */}
           <m.div
-            className="hidden overflow-hidden rounded-2xl lg:block lg:aspect-square lg:w-full lg:flex-shrink-0"
+            className="hidden overflow-hidden lg:block lg:aspect-square lg:w-full lg:flex-shrink-0"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-80px" }}

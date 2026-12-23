@@ -50,7 +50,7 @@ export function StoryPictures({
               height={image.height}
               sizes="(max-width: 1024px) 100vw, 60rem"
               className={cn(
-                "w-full rounded-lg",
+                "w-full",
                 images.length === 1 &&
                   !image.isWhole &&
                   "aspect-[3/2] object-cover object-[50%_15%]",

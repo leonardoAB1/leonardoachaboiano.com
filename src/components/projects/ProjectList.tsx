@@ -34,7 +34,7 @@ export function ProjectList({
               {project.cover ? (
                 <span
                   className={cn(
-                    "relative isolate block overflow-hidden rounded-lg",
+                    "relative isolate block overflow-hidden",
                     project.isCutout ? "bg-surface-tile" : "bg-surface-1",
                     isWide ? "aspect-[3/2]" : "aspect-[4/3]",
                   )}
@@ -64,7 +64,7 @@ export function ProjectList({
                 </span>
                 <h3
                   className={cn(
-                    "font-semibold tracking-tight text-ink-1 transition-colors group-hover:text-brand",
+                    "font-serif font-semibold text-ink-1 transition-colors group-hover:text-brand",
                     isWide ? "text-2xl sm:text-3xl" : "text-xl",
                   )}
                 >

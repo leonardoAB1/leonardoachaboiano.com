@@ -28,7 +28,7 @@ const geistMono = Geist_Mono({
   preload: false,
 });
 
-// Serif display face for editorial accents (contact page lettering). Fraunces
+// Serif display face for headings and the contact page lettering. Fraunces
 // is the closest open font to the reference serif (Quincy CF): the opsz axis
 // gives warm, soft display letterforms at heading sizes. WONK is intentionally
 // not loaded so the quirky alternate glyphs stay off.
@@ -36,8 +36,6 @@ const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
   axes: ["opsz"],
-  // Only the contact page uses it so far.
-  preload: false,
 });
 
 // Pre-renders one static page per locale at build time instead of rendering on

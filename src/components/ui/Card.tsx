@@ -9,7 +9,7 @@ export function Card({ className, ...props }: CardProps): ReactElement {
   return (
     <div
       className={cn(
-        "rounded-lg border border-border bg-surface-0 p-6",
+        "border border-border bg-surface-0 p-6",
         "transition-colors duration-200",
         className,
       )}
@@ -28,10 +28,7 @@ export function CardTitle({
 }: CardTitleProps): ReactElement {
   return (
     <h3
-      className={cn(
-        "text-lg font-semibold tracking-tight text-ink-1",
-        className,
-      )}
+      className={cn("font-serif text-lg font-semibold text-ink-1", className)}
       {...props}
     />
   );

@@ -51,7 +51,7 @@ export function Heading({
   return (
     <Tag
       className={cn(
-        "max-w-3xl font-semibold tracking-tight text-ink-1",
+        "max-w-3xl font-serif font-semibold text-ink-1",
         headingSizeClasses[size],
         className,
       )}

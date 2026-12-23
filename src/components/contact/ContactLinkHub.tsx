@@ -30,11 +30,7 @@ export function ContactLinkHub(): ReactElement {
         showQrLabel={t("showQr")}
         showPhotoLabel={t("showPhoto")}
       />
-      <Heading
-        as="h1"
-        size="lg"
-        className="mt-4 font-serif tracking-normal text-brand"
-      >
+      <Heading as="h1" size="lg" className="mt-4 text-brand">
         {siteConfig.name}
       </Heading>
       <Text size="sm">{tCommon("role")}</Text>
@@ -46,7 +42,7 @@ export function ContactLinkHub(): ReactElement {
         href="/contact.vcf"
         className={buttonClasses({
           size: "lg",
-          className: "mt-6 w-full gap-2 rounded-none",
+          className: "mt-6 w-full gap-2",
         })}
       >
         <UserPlus aria-hidden="true" className="size-5" />
