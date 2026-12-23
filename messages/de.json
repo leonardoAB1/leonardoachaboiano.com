@@ -838,7 +838,8 @@
       "back": "Alle Projekte",
       "brochure": "Swisscontact über Altbatterien (Spanisch)",
       "company": "Website von cryoWrite",
-      "paper": "Artikel in Nature Communications"
+      "paper": "Artikel in Nature Communications",
+      "dataset": "Datensatz auf Hugging Face"
     },
     "groups": {
       "all": "Alle",
