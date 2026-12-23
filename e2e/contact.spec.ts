@@ -54,6 +54,22 @@ test("every link can be reached on a small phone", async ({ page }) => {
   }
 });
 
+test("the link titles run from longest to shortest", async ({ page }) => {
+  for (const { locale } of languages) {
+    await page.goto(`/${locale}/contact`);
+    const lengths = await page
+      .getByRole("main")
+      .locator("ul")
+      .first()
+      .locator("li span:first-child")
+      .evaluateAll((titles) =>
+        titles.map((title) => title.textContent?.length ?? 0),
+      );
+    expect(lengths).toHaveLength(5);
+    expect(lengths).toEqual(lengths.toSorted((a, b) => b - a));
+  }
+});
+
 test("every visit shows a new mix of photos", async ({ page }) => {
   const mixes = new Set<string>();
   for (let visit = 0; visit < 3; visit++) {
