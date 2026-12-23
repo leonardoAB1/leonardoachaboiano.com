@@ -9,6 +9,7 @@ export function DownloadButton(): ReactElement {
     <Link
       className={buttonClasses({ variant: "primary", size: "md" })}
       href="/cv/pdf"
+      prefetch={false}
       rel="noopener noreferrer"
       target="_blank"
     >
