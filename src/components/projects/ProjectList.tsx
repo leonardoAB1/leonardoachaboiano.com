@@ -56,6 +56,20 @@ export function ProjectList({
                         : "object-cover object-[50%_20%]",
                     )}
                   />
+                  {project.hoverImage ? (
+                    // Hidden without a mouse, so phones never download it.
+                    <Image
+                      src={project.hoverImage}
+                      alt=""
+                      fill
+                      sizes={
+                        isWide
+                          ? "(max-width: 1024px) 100vw, 60rem"
+                          : "(max-width: 640px) 100vw, 30rem"
+                      }
+                      className="hidden object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:block"
+                    />
+                  ) : null}
                 </span>
               ) : null}
               <span className="flex flex-col gap-2">

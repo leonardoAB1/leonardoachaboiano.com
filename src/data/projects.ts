@@ -42,6 +42,8 @@ export interface MainProject extends Project {
   slug: string;
   setting: ProjectSetting;
   cover?: ProjectImage;
+  // Second photo, shown when pointing at the project card.
+  hoverImage?: string;
   // One row of pictures per Projects.<id>.story item; null leaves that step
   // text-only.
   storyImages?: (ProjectImage[] | null)[];
@@ -60,6 +62,7 @@ export const mainProjects: MainProject[] = [
       width: 1079,
       height: 718,
     },
+    hoverImage: "/images/projects/talos/climb-test.webp",
     storyImages: [
       [
         {
@@ -103,6 +106,7 @@ export const mainProjects: MainProject[] = [
       width: 1080,
       height: 1350,
     },
+    hoverImage: "/images/projects/sorting-cell/inspect.webp",
     storyImages: [
       [
         {
@@ -316,6 +320,7 @@ export const mainProjects: MainProject[] = [
       width: 1280,
       height: 960,
     },
+    hoverImage: "/images/projects/battery-trolley/loaded.webp",
     storyImages: [
       null,
       [
@@ -517,6 +522,7 @@ export const mainProjects: MainProject[] = [
       width: 1624,
       height: 975,
     },
+    hoverImage: "/images/projects/cryowriter-one/inside.webp",
     storyImages: [
       [
         {
@@ -576,6 +582,11 @@ export const mainProjects: MainProject[] = [
     links: [],
   },
 ];
+
+export function nextProject(current: MainProject): MainProject {
+  const index = mainProjects.findIndex(({ id }) => id === current.id);
+  return mainProjects[(index + 1) % mainProjects.length];
+}
 
 export const studentProjects: Project[] = [
   {
