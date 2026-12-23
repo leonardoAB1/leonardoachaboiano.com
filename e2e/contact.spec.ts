@@ -8,7 +8,7 @@ const languages = [
   { locale: "fr", save: "Enregistrer le contact" },
 ];
 
-test("contact page lists every link and turns the photo to the qr code", async ({
+test("contact page lists every link and opens the qr code", async ({
   page,
 }, testInfo) => {
   await page.goto("/en/contact");
@@ -26,15 +26,16 @@ test("contact page lists every link and turns the photo to the qr code", async (
   });
 
   await main.getByRole("button", { name: "Show QR code" }).click();
-  await expect(main.getByRole("button", { name: "Show photo" })).toBeVisible();
   await expect(
     main.getByRole("img", { name: "QR code linking to this page" }),
   ).toBeVisible();
-  await page.waitForTimeout(600);
   await page.screenshot({
     path: testInfo.outputPath(`contact-${testInfo.project.name}-qr.png`),
-    fullPage: true,
   });
+  await main.getByRole("button", { name: "Close QR code" }).click();
+  await expect(
+    main.getByRole("img", { name: "QR code linking to this page" }),
+  ).toBeHidden();
 });
 
 test("every link can be reached on a small phone", async ({ page }) => {
@@ -51,6 +52,29 @@ test("every link can be reached on a small phone", async ({ page }) => {
     );
     expect(overflow).toBeLessThanOrEqual(0);
   }
+});
+
+test("every visit shows a new mix of photos", async ({ page }) => {
+  const mixes = new Set<string>();
+  for (let visit = 0; visit < 3; visit++) {
+    await page.goto("/en/contact");
+    const photos = page.locator('img[src*="wall"]');
+    await expect(photos).toHaveCount(54);
+    const sources = await photos.evaluateAll((images) =>
+      images.map((image) => image.getAttribute("src")),
+    );
+    expect(new Set(sources).size).toBe(18);
+    mixes.add(sources.join());
+  }
+  expect(mixes.size).toBe(3);
+});
+
+test("saving the contact needs no scrolling", async ({ page }) => {
+  await page.goto("/en/contact");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("link", { name: "Save contact" })).toBeInViewport(
+    { ratio: 1 },
+  );
 });
 
 test("the contact file has the right type and content", async ({ request }) => {

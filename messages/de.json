@@ -205,46 +205,32 @@
   "Contact": {
     "metaTitle": "Kontakt",
     "metaDescription": "Nimm Kontakt auf! Verfügbar für Projektkooperationen, Embedded-Systems-Arbeit und technische Anfragen.",
-    "eyebrow": "Kontakt aufnehmen",
-    "outlineLine": "hallo!",
-    "heading": "Sprechen wir",
-    "intro": "Ob du ein Projekt im Kopf hast, eine Frage stellen oder einfach Hallo sagen möchtest: Ich freue mich, von dir zu hören.",
+    "intro": "Ich baue Roboter. Ich bin keiner.",
     "saveContact": "Kontakt speichern",
     "links": {
       "linkedin": {
-        "title": "LinkedIn",
-        "description": "Berufliches Profil und Neuigkeiten"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "Quellcode und Open-Source-Projekte"
-      },
-      "email": {
-        "title": "E-Mail",
-        "description": "Direkt Kontakt aufnehmen"
-      },
-      "cv": {
-        "title": "Lebenslauf",
-        "description": "Erfahrung, Kenntnisse und PDF"
+        "title": "LinkedIn"
       },
       "projects": {
         "title": "Projekte",
-        "description": "Roboter, Elektronik und Maschinen, die ich gebaut habe"
+        "description": "was ich gebaut habe"
       },
-      "instagram": {
-        "title": "Instagram",
-        "description": "Technik, Reisen und persönliche Einblicke"
+      "cv": {
+        "title": "Lebenslauf",
+        "description": "auch als PDF"
       },
-      "facebook": {
-        "title": "Facebook",
-        "description": "Persönliches Profil und Neuigkeiten"
+      "github": {
+        "title": "GitHub",
+        "description": "mein Code"
+      },
+      "email": {
+        "title": "E-Mail"
       }
     },
     "qrCaption": "Scannen, um meine Links zu öffnen",
     "qrAlt": "QR-Code, der auf diese Seite verweist",
-    "tapHint": "Für QR-Code tippen",
     "showQr": "QR-Code anzeigen",
-    "showPhoto": "Foto anzeigen"
+    "closeQr": "QR-Code schließen"
   },
   "Projects": {
     "differentialDriveRobot": {
