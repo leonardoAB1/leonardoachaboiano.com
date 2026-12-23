@@ -1,10 +1,10 @@
 import { ArrowLeft } from "lucide-react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { ReactElement } from "react";
 import { MoreProjects } from "@/components/projects/MoreProjects";
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { ProjectStory } from "@/components/projects/ProjectStory";
+import { Photo } from "@/components/ui/Photo";
 import { Eyebrow, Heading, Text } from "@/components/ui/Typography";
 import type { MainProject } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
@@ -43,7 +43,7 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactElement {
             project.isCutout && "bg-surface-tile",
           )}
         >
-          <Image
+          <Photo
             src={project.cover.src}
             alt={t(`${project.id}.coverAlt`)}
             width={project.cover.width}

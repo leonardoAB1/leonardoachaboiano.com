@@ -1,12 +1,12 @@
 "use client";
 
 import { m, useScroll, useTransform } from "framer-motion";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { type ReactElement, useEffect, useRef } from "react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { buttonClasses } from "@/components/ui/Button";
+import { Photo } from "@/components/ui/Photo";
 import { Eyebrow, Heading, Text } from "@/components/ui/Typography";
 import { HERO_NAME_ID } from "@/hooks/useHeroNameVisible";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -102,13 +102,12 @@ export function Hero(): ReactElement {
         aria-hidden="true"
       >
         <m.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0">
-          <Image
+          <Photo
             src="/images/portrait-hero-background.webp"
             alt=""
             fill
             className="object-cover object-top lg:object-right-top"
             priority
-            quality={75}
             sizes="100vw"
           />
         </m.div>
@@ -116,13 +115,12 @@ export function Hero(): ReactElement {
           style={{ y: personY, scale: personScale }}
           className="absolute inset-0"
         >
-          <Image
+          <Photo
             src="/images/portrait-hero-person.webp"
             alt=""
             fill
             className="object-cover object-top lg:object-right-top"
             priority
-            quality={75}
             sizes="100vw"
           />
         </m.div>

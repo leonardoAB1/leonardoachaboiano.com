@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { ReactElement } from "react";
 import { ScrollRow } from "@/components/shared/ScrollRow";
+import { Photo } from "@/components/ui/Photo";
 import { Heading } from "@/components/ui/Typography";
 import { type MainProject, otherProjects } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
@@ -57,7 +57,7 @@ export function MoreProjects({ current }: MoreProjectsProps): ReactElement {
                     project.isCutout ? "bg-surface-tile" : "bg-surface-1",
                   )}
                 >
-                  <Image
+                  <Photo
                     src={project.cover.src}
                     alt=""
                     fill

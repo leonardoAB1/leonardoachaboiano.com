@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { ReactElement } from "react";
 import { PhotoWall } from "@/components/contact/PhotoWall";
+import { Photo } from "@/components/ui/Photo";
 import { Heading } from "@/components/ui/Typography";
 import { siteConfig } from "@/lib/constants";
 
@@ -12,7 +12,7 @@ export function ContactPortrait(): ReactElement {
     <div className="relative isolate h-[62svh] min-h-80 overflow-clip bg-[#01383b] lg:sticky lg:top-0 lg:h-svh">
       <PhotoWall />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_45%,rgb(2_119_124/0.55),rgb(1_56_59/0.86)_75%)]" />
-      <Image
+      <Photo
         src="/images/portrait-hero-person.webp"
         alt=""
         fill

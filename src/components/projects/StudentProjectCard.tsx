@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { ReactElement } from "react";
 import {
@@ -7,6 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/Card";
+import { Photo } from "@/components/ui/Photo";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +29,7 @@ export function StudentProjectCard({
             project.isCutout ? "bg-surface-tile" : "bg-surface-1",
           )}
         >
-          <Image
+          <Photo
             src={project.image}
             alt={title}
             fill

@@ -30,7 +30,30 @@ const nextConfig: NextConfig = {
         source: "/images/wall/:photo*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
       },
+      {
+        // One day, then the browser shows its copy while it checks for a new one.
+        source: "/images/sized/:photo*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=2592000",
+          },
+          { key: "Vary", value: "Accept" },
+        ],
+      },
     ];
+  },
+  // Browsers that read AVIF get the smaller file from the same address.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/images/sized/:photo(.*).webp",
+          has: [{ type: "header", key: "accept", value: ".*image/avif.*" }],
+          destination: "/images/sized/:photo.avif",
+        },
+      ],
+    };
   },
   images: {
     formats: ["image/avif", "image/webp"],
