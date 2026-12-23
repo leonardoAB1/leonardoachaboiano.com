@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { ReactElement } from "react";
+import { Photo } from "@/components/ui/Photo";
 import type { MainProject } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -39,7 +39,7 @@ export function ProjectList({
                     isWide ? "aspect-[3/2]" : "aspect-[4/3]",
                   )}
                 >
-                  <Image
+                  <Photo
                     src={project.cover.src}
                     alt=""
                     fill
@@ -58,7 +58,7 @@ export function ProjectList({
                   />
                   {project.hoverImage ? (
                     // Hidden without a mouse, so phones never download it.
-                    <Image
+                    <Photo
                       src={project.hoverImage}
                       alt=""
                       fill

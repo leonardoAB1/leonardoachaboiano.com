@@ -79,3 +79,6 @@ ref/
 
 # git worktrees (per-branch checkouts live here, never tracked)
 /worktrees/
+
+# photo sizes, made before every build by scripts/generate-photo-sizes.mjs
+/public/images/sized/

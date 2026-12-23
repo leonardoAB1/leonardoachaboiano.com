@@ -7,7 +7,10 @@
     "node": ">=20.9.0"
   },
   "scripts": {
+    "photos": "node scripts/generate-photo-sizes.mjs",
+    "predev": "pnpm photos",
     "dev": "next dev",
+    "prebuild": "pnpm photos",
     "build": "next build",
     "postbuild": "next-sitemap",
     "start": "next start",

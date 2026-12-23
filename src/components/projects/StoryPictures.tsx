@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { ReactElement } from "react";
 import { LinkedText } from "@/components/projects/LinkedText";
+import { Photo } from "@/components/ui/Photo";
 import type { ProjectImage } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +43,7 @@ export function StoryPictures({
               flexGrow: images.length === 1 ? 1 : image.width / image.height,
             }}
           >
-            <Image
+            <Photo
               src={image.src}
               alt={text.alt}
               width={image.width}
