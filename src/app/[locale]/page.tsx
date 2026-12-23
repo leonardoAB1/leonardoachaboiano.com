@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import type { ReactElement } from "react";
+import { ContactCTA } from "@/components/home/ContactCTA";
 import { EngineeringPhilosophy } from "@/components/home/EngineeringPhilosophy";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { Hero } from "@/components/home/Hero";
@@ -23,6 +24,7 @@ export default async function HomePage({
       </ClientMessages>
       <FeaturedProjects />
       <EngineeringPhilosophy />
+      <ContactCTA />
     </div>
   );
 }

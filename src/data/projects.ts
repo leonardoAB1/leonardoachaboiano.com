@@ -41,7 +41,13 @@ export interface ProjectImage {
 export interface MainProject extends Project {
   slug: string;
   setting: ProjectSetting;
+  // One-line caption on small cards. The full context is in messages.
+  place: string;
+  years?: string;
+  isOngoing?: true;
   cover?: ProjectImage;
+  // Second photo, shown when pointing at the project card.
+  hoverImage?: string;
   // One row of pictures per Projects.<id>.story item; null leaves that step
   // text-only.
   storyImages?: (ProjectImage[] | null)[];
@@ -53,6 +59,8 @@ export const mainProjects: MainProject[] = [
     id: "talos",
     slug: "talos",
     setting: "hackathon",
+    place: "ERH Physical AI Hackathon",
+    years: "2026",
     groups: ["robotics", "software", "electronics"],
     tags: ["ROS2", "Python", "Raspberry Pi 5", "Mecanum drive"],
     cover: {
@@ -60,6 +68,7 @@ export const mainProjects: MainProject[] = [
       width: 1079,
       height: 718,
     },
+    hoverImage: "/images/projects/talos/climb-test.webp",
     storyImages: [
       [
         {
@@ -96,6 +105,8 @@ export const mainProjects: MainProject[] = [
     id: "sortingCell",
     slug: "sorting-cell",
     setting: "hackathon",
+    place: "Intel Physical AI Challenge",
+    years: "2026",
     groups: ["robotics", "software"],
     tags: ["Python", "OpenVINO", "Anomalib", "SO-101"],
     cover: {
@@ -103,6 +114,7 @@ export const mainProjects: MainProject[] = [
       width: 1080,
       height: 1350,
     },
+    hoverImage: "/images/projects/sorting-cell/inspect.webp",
     storyImages: [
       [
         {
@@ -146,6 +158,8 @@ export const mainProjects: MainProject[] = [
     id: "crepeFlow",
     slug: "crepeflow",
     setting: "hackathon",
+    place: "BaselHack",
+    years: "2026",
     groups: ["robotics", "software"],
     tags: ["Python", "ONNX", "ROS2", "Raspberry Pi 5"],
     cover: {
@@ -199,6 +213,8 @@ export const mainProjects: MainProject[] = [
     id: "microQuadruped",
     slug: "micro-quadruped",
     setting: "student",
+    place: "Universidad Católica Boliviana",
+    years: "2023-2024",
     groups: ["robotics", "mechanics", "software"],
     tags: ["ESP32", "C", "MATLAB", "SolidWorks", "3D Printing"],
     isCutout: true,
@@ -270,6 +286,8 @@ export const mainProjects: MainProject[] = [
     id: "hotPlate",
     slug: "smd-hot-plate",
     setting: "student",
+    place: "Universidad Católica Boliviana",
+    years: "2022",
     groups: ["electronics"],
     tags: ["Arduino", "MATLAB", "Control"],
     isCutout: true,
@@ -309,6 +327,7 @@ export const mainProjects: MainProject[] = [
     id: "batteryTrolley",
     slug: "battery-trolley",
     setting: "student",
+    place: "Swisscontact, Bolivia",
     groups: ["mechanics"],
     tags: ["SolidWorks", "Stress analysis", "Welding"],
     cover: {
@@ -316,6 +335,7 @@ export const mainProjects: MainProject[] = [
       width: 1280,
       height: 960,
     },
+    hoverImage: "/images/projects/battery-trolley/loaded.webp",
     storyImages: [
       null,
       [
@@ -350,6 +370,8 @@ export const mainProjects: MainProject[] = [
     id: "propellerArm",
     slug: "propeller-arm",
     setting: "student",
+    place: "Universidad Católica Boliviana",
+    years: "2022",
     groups: ["robotics", "mechanics"],
     tags: ["MATLAB", "Arduino", "SolidWorks", "3D Printing"],
     isCutout: true,
@@ -397,6 +419,8 @@ export const mainProjects: MainProject[] = [
     id: "differentialDriveRobot",
     slug: "differential-robot",
     setting: "student",
+    place: "Universidad Católica Boliviana",
+    years: "2023",
     groups: ["robotics", "electronics"],
     tags: ["ESP32", "C", "KiCad", "SolidWorks"],
     isCutout: true,
@@ -450,6 +474,8 @@ export const mainProjects: MainProject[] = [
     id: "smokeDetectorCamera",
     slug: "smoke-detector-camera",
     setting: "student",
+    place: "Universidad Católica Boliviana",
+    years: "2023",
     groups: ["electronics", "software"],
     tags: ["ESP32-CAM", "C", "Django", "OpenCV", "SolidWorks"],
     isCutout: true,
@@ -510,6 +536,9 @@ export const mainProjects: MainProject[] = [
     id: "cryoWriterOne",
     slug: "cryowriter-one",
     setting: "professional",
+    place: "cryoWrite",
+    years: "2025",
+    isOngoing: true,
     groups: ["robotics", "software"],
     tags: ["ROS2", "Python", "PyQt", "PLC", "EtherCAT"],
     cover: {
@@ -517,6 +546,7 @@ export const mainProjects: MainProject[] = [
       width: 1624,
       height: 975,
     },
+    hoverImage: "/images/projects/cryowriter-one/inside.webp",
     storyImages: [
       [
         {
@@ -566,6 +596,8 @@ export const mainProjects: MainProject[] = [
     id: "chipTestBoard",
     slug: "chip-test-board",
     setting: "professional",
+    place: "Lumiphase",
+    years: "2024-2025",
     groups: ["electronics"],
     tags: ["PCB", "ESD", "Photonics"],
     cover: {
@@ -576,6 +608,12 @@ export const mainProjects: MainProject[] = [
     links: [],
   },
 ];
+
+// Every project except the current one, starting with the one after it.
+export function otherProjects(current: MainProject): MainProject[] {
+  const index = mainProjects.findIndex(({ id }) => id === current.id);
+  return [...mainProjects.slice(index + 1), ...mainProjects.slice(0, index)];
+}
 
 export const studentProjects: Project[] = [
   {
