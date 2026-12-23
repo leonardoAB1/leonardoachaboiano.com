@@ -16,6 +16,8 @@ export function PhotoWall(): ReactElement | null {
   return useIsClient() ? <RandomPhotoWall /> : null;
 }
 
+// The files are already gray and at display size. Resizing on request would
+// make the first visitor wait about a second for every photo of a new mix.
 function RandomPhotoWall(): ReactElement {
   const [columns] = useState(() => pickWallColumns());
 
@@ -40,8 +42,8 @@ function RandomPhotoWall(): ReactElement {
                     src={`/images/wall/${photo}.webp`}
                     alt=""
                     fill
-                    sizes="(max-width: 64rem) 33vw, 18vw"
-                    className="object-cover grayscale"
+                    unoptimized
+                    className="object-cover"
                   />
                 </div>
               </div>

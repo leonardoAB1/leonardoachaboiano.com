@@ -23,6 +23,15 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  // Browsers keep the wall photos for 30 days. A changed photo needs a new name.
+  async headers() {
+    return [
+      {
+        source: "/images/wall/:photo*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
+      },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
