@@ -46,8 +46,8 @@ export function ProjectList({
                     priority={hasPriority && isLead}
                     sizes={
                       isWide
-                        ? "(max-width: 1024px) 100vw, 60rem"
-                        : "(max-width: 640px) 100vw, 30rem"
+                        ? "(max-width: 1024px) calc(100vw - 3rem), 60rem"
+                        : "(max-width: 640px) calc(100vw - 3rem), 30rem"
                     }
                     className={cn(
                       "transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none",
@@ -64,8 +64,8 @@ export function ProjectList({
                       fill
                       sizes={
                         isWide
-                          ? "(max-width: 1024px) 100vw, 60rem"
-                          : "(max-width: 640px) 100vw, 30rem"
+                          ? "(max-width: 1024px) calc(100vw - 3rem), 60rem"
+                          : "(max-width: 640px) calc(100vw - 3rem), 30rem"
                       }
                       className="hidden object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:block"
                     />

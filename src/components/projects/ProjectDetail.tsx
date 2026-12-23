@@ -49,7 +49,7 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactElement {
             width={project.cover.width}
             height={project.cover.height}
             priority
-            sizes="(max-width: 1024px) 100vw, 60rem"
+            sizes="(max-width: 1024px) calc(100vw - 3rem), 60rem"
             className={cn(
               "max-h-[36rem] w-full",
               project.isCutout
