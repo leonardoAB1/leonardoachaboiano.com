@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.26.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.25.0...v1.26.0) (2026-12-23)
+
+
+### Features
+
+* order the contact links by title length ([#418](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/418)) ([da635c9](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/da635c990c449aab92456c5d5aed4a9b33741f29))
+
+## [1.25.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.24.0...v1.25.0) (2026-12-23)
+
+
+### Features
+
+* give every page a next step ([#415](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/415)) ([2952096](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/295209626aff7f1711488ab9d5de2a16ea16d75b))
+
 ## [1.24.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.23.0...v1.24.0) (2026-12-23)
 
 
