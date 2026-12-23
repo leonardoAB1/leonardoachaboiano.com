@@ -208,36 +208,31 @@
     "eyebrow": "Get in touch",
     "outlineLine": "hi there!",
     "heading": "Let's talk",
-    "intro": "Whether you have a project in mind, a question, or just want to say hi, I'd love to hear from you.",
+    "intro": "I build robots, from the mechanics and electronics to the software. Based in Basel.",
     "saveContact": "Save contact",
+    "featured": {
+      "talos": {
+        "title": "See the robot that climbs walls",
+        "description": "Winner, ERH Physical AI Hackathon 2026"
+      }
+    },
     "links": {
       "linkedin": {
-        "title": "LinkedIn",
-        "description": "Professional profile and updates"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "Source code and open-source work"
-      },
-      "email": {
-        "title": "Email",
-        "description": "Get in touch directly"
-      },
-      "cv": {
-        "title": "CV",
-        "description": "Experience, skills, and PDF"
+        "title": "Connect on LinkedIn"
       },
       "projects": {
-        "title": "Projects",
-        "description": "Robots, electronics, and machines I built"
+        "title": "See what I have built",
+        "description": "Robots, electronics, and machines"
       },
-      "instagram": {
-        "title": "Instagram",
-        "description": "Engineering, travel and life updates"
+      "cv": {
+        "title": "Read my CV",
+        "description": "Also as a PDF"
       },
-      "facebook": {
-        "title": "Facebook",
-        "description": "Personal profile and updates"
+      "github": {
+        "title": "Browse my code"
+      },
+      "email": {
+        "title": "Write me an email"
       }
     },
     "qrCaption": "Scan to open my links",

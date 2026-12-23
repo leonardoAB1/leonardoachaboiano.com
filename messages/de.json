@@ -208,36 +208,31 @@
     "eyebrow": "Kontakt aufnehmen",
     "outlineLine": "hallo!",
     "heading": "Sprechen wir",
-    "intro": "Ob du ein Projekt im Kopf hast, eine Frage stellen oder einfach Hallo sagen möchtest: Ich freue mich, von dir zu hören.",
+    "intro": "Ich baue Roboter, von der Mechanik und Elektronik bis zur Software. Ich lebe in Basel.",
     "saveContact": "Kontakt speichern",
+    "featured": {
+      "talos": {
+        "title": "Sieh dir den Roboter an, der Wände hochklettert",
+        "description": "Sieger, ERH Physical AI Hackathon 2026"
+      }
+    },
     "links": {
       "linkedin": {
-        "title": "LinkedIn",
-        "description": "Berufliches Profil und Neuigkeiten"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "Quellcode und Open-Source-Projekte"
-      },
-      "email": {
-        "title": "E-Mail",
-        "description": "Direkt Kontakt aufnehmen"
-      },
-      "cv": {
-        "title": "Lebenslauf",
-        "description": "Erfahrung, Kenntnisse und PDF"
+        "title": "Vernetze dich auf LinkedIn"
       },
       "projects": {
-        "title": "Projekte",
-        "description": "Roboter, Elektronik und Maschinen, die ich gebaut habe"
+        "title": "Sieh dir an, was ich gebaut habe",
+        "description": "Roboter, Elektronik und Maschinen"
       },
-      "instagram": {
-        "title": "Instagram",
-        "description": "Technik, Reisen und persönliche Einblicke"
+      "cv": {
+        "title": "Lies meinen Lebenslauf",
+        "description": "Auch als PDF"
       },
-      "facebook": {
-        "title": "Facebook",
-        "description": "Persönliches Profil und Neuigkeiten"
+      "github": {
+        "title": "Stöbere in meinem Code"
+      },
+      "email": {
+        "title": "Schreib mir eine Mail"
       }
     },
     "qrCaption": "Scannen, um meine Links zu öffnen",

@@ -1,12 +1,7 @@
 import { ArrowRight, ArrowUpRight, FileText, Wrench } from "lucide-react";
+import Image from "next/image";
 import type { ComponentType, ReactElement } from "react";
-import {
-  FacebookIcon,
-  GitHubIcon,
-  InstagramIcon,
-  LinkedInIcon,
-  MailIcon,
-} from "@/components/ui/BrandIcons";
+import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/BrandIcons";
 import type { ContactLink, ContactLinkId } from "@/data/contact-links";
 import { Link } from "@/i18n/navigation";
 
@@ -16,8 +11,6 @@ const icons: Record<ContactLinkId, ComponentType<{ size?: number }>> = {
   email: MailIcon,
   cv: FileText,
   projects: Wrench,
-  instagram: InstagramIcon,
-  facebook: FacebookIcon,
 };
 
 const cardClasses =
@@ -26,7 +19,7 @@ const cardClasses =
 interface ContactLinkCardProps {
   link: ContactLink;
   title: string;
-  description: string;
+  description?: string;
 }
 
 export function ContactLinkCard({
@@ -38,17 +31,31 @@ export function ContactLinkCard({
   const Arrow = link.isInternal ? ArrowRight : ArrowUpRight;
   const content = (
     <>
-      <span
-        aria-hidden="true"
-        className="flex size-9 shrink-0 items-center justify-center text-brand"
-      >
-        <Icon size={28} />
-      </span>
+      {link.thumbnail ? (
+        <span className="relative -my-2 -ml-3 min-h-14 w-14 shrink-0 self-stretch">
+          <Image
+            src={link.thumbnail}
+            alt=""
+            fill
+            sizes="3.5rem"
+            className="object-cover"
+          />
+        </span>
+      ) : (
+        <span
+          aria-hidden="true"
+          className="-ml-3 flex w-14 shrink-0 items-center justify-center text-brand"
+        >
+          <Icon size={28} />
+        </span>
+      )}
       <span className="min-w-0 flex-1">
         <span className="block text-base font-medium text-ink-1">{title}</span>
-        <span className="mt-0.5 block text-xs leading-snug text-ink-3">
-          {description}
-        </span>
+        {description ? (
+          <span className="mt-0.5 block text-xs leading-snug text-ink-3">
+            {description}
+          </span>
+        ) : null}
       </span>
       <Arrow
         aria-hidden="true"

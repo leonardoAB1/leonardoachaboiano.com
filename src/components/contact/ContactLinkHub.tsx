@@ -1,7 +1,9 @@
 import { UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactElement } from "react";
+import { ContactFeatured } from "@/components/contact/ContactFeatured";
 import { ContactLinkCard } from "@/components/contact/ContactLinkCard";
+import { ContactSocialRow } from "@/components/contact/ContactSocialRow";
 import { ProfileQrToggle } from "@/components/contact/ProfileQrToggle";
 import { buttonClasses } from "@/components/ui/Button";
 import { Heading, Text } from "@/components/ui/Typography";
@@ -53,7 +55,9 @@ export function ContactLinkHub(): ReactElement {
         {t("saveContact")}
       </a>
 
-      <ul className="mt-3 flex w-full flex-col gap-2 text-left">
+      <ContactFeatured />
+
+      <ul className="mt-2 flex w-full flex-col gap-2 text-left">
         {contactLinks.map((link, index) => (
           <li
             key={link.id}
@@ -63,11 +67,17 @@ export function ContactLinkHub(): ReactElement {
             <ContactLinkCard
               link={link}
               title={t(`links.${link.id}.title`)}
-              description={t(`links.${link.id}.description`)}
+              description={
+                t.has(`links.${link.id}.description`)
+                  ? t(`links.${link.id}.description`)
+                  : undefined
+              }
             />
           </li>
         ))}
       </ul>
+
+      <ContactSocialRow />
     </div>
   );
 }

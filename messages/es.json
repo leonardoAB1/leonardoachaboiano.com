@@ -208,36 +208,31 @@
     "eyebrow": "Ponte en contacto",
     "outlineLine": "¡hola!",
     "heading": "Hablemos",
-    "intro": "Ya sea que tengas un proyecto en mente, una pregunta o solo quieras saludar, me encantaría saber de ti.",
+    "intro": "Construyo robots, desde la mecánica y la electrónica hasta el software. Vivo en Basilea.",
     "saveContact": "Guardar contacto",
+    "featured": {
+      "talos": {
+        "title": "Mira el robot que trepa paredes",
+        "description": "Ganador, ERH Physical AI Hackathon 2026"
+      }
+    },
     "links": {
       "linkedin": {
-        "title": "LinkedIn",
-        "description": "Perfil profesional y novedades"
-      },
-      "github": {
-        "title": "GitHub",
-        "description": "Código fuente y trabajo de código abierto"
-      },
-      "email": {
-        "title": "Correo",
-        "description": "Ponte en contacto directamente"
-      },
-      "cv": {
-        "title": "CV",
-        "description": "Experiencia, habilidades y PDF"
+        "title": "Conecta conmigo en LinkedIn"
       },
       "projects": {
-        "title": "Proyectos",
-        "description": "Robots, electrónica y máquinas que construí"
+        "title": "Mira lo que he construido",
+        "description": "Robots, electrónica y máquinas"
       },
-      "instagram": {
-        "title": "Instagram",
-        "description": "Ingeniería, viajes y vida personal"
+      "cv": {
+        "title": "Lee mi CV",
+        "description": "También en PDF"
       },
-      "facebook": {
-        "title": "Facebook",
-        "description": "Perfil personal y novedades"
+      "github": {
+        "title": "Explora mi código"
+      },
+      "email": {
+        "title": "Escríbeme un correo"
       }
     },
     "qrCaption": "Escanea para abrir mis enlaces",
