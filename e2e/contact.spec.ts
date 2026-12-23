@@ -54,6 +54,21 @@ test("every link can be reached on a small phone", async ({ page }) => {
   }
 });
 
+test("every visit shows a new mix of photos", async ({ page }) => {
+  const mixes = new Set<string>();
+  for (let visit = 0; visit < 3; visit++) {
+    await page.goto("/en/contact");
+    const photos = page.locator('img[src*="wall"]');
+    await expect(photos).toHaveCount(54);
+    const sources = await photos.evaluateAll((images) =>
+      images.map((image) => image.getAttribute("src")),
+    );
+    expect(new Set(sources).size).toBe(18);
+    mixes.add(sources.join());
+  }
+  expect(mixes.size).toBe(3);
+});
+
 test("saving the contact needs no scrolling", async ({ page }) => {
   await page.goto("/en/contact");
   const main = page.getByRole("main");
