@@ -1,19 +1,30 @@
+"use client";
+
 import Image from "next/image";
-import type { ReactElement } from "react";
-import { wallColumns } from "@/data/contact-links";
+import { type ReactElement, useState } from "react";
+import { useIsClient } from "@/hooks/useIsClient";
+import { pickWallColumns } from "@/lib/photo-wall";
 import { cn } from "@/lib/utils";
 
-// Four copies per column: the loop moves by one of them, so the other three
+// Three copies per column: the loop moves by one of them, so the other two
 // always cover the panel, even on tall screens.
-const COPIES = ["a", "b", "c", "d"];
+const COPIES = ["a", "b", "c"];
 
-export function ProjectWall(): ReactElement {
+// The page is prerendered, so the draw waits for the browser. Otherwise every
+// visitor would get the mix from the last build.
+export function PhotoWall(): ReactElement | null {
+  return useIsClient() ? <RandomPhotoWall /> : null;
+}
+
+function RandomPhotoWall(): ReactElement {
+  const [columns] = useState(() => pickWallColumns());
+
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-0 grid grid-cols-3 gap-2 overflow-clip px-2 lg:gap-3 lg:px-3"
+      className="absolute inset-0 grid grid-cols-3 gap-2 overflow-clip px-2 transition-opacity duration-700 starting:opacity-0 lg:gap-3 lg:px-3"
     >
-      {wallColumns.map((photos, column) => (
+      {columns.map((photos, column) => (
         <div
           key={photos[0]}
           className={cn(
@@ -26,7 +37,7 @@ export function ProjectWall(): ReactElement {
               <div key={`${copy}-${photo}`} className="pb-2 lg:pb-3">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
                   <Image
-                    src={`/images/projects/${photo}.webp`}
+                    src={`/images/wall/${photo}.webp`}
                     alt=""
                     fill
                     sizes="(max-width: 64rem) 33vw, 18vw"

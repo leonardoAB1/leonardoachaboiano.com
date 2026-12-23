@@ -9,18 +9,6 @@ export interface ContactLink {
   isInternal?: boolean;
 }
 
-// Photos that drift behind the portrait, one list per column. Files live in
-// public/images/projects.
-export const wallColumns = [
-  ["talos/climbing", "hot-plate/inside", "sorting-cell/cover"],
-  [
-    "crepeflow/cover",
-    "propeller-arm/second-prototype",
-    "battery-trolley/cover",
-  ],
-  ["chip-test-board/cover", "talos/first-night", "differential-robot/built"],
-];
-
 // Shown in this order. Title and optional description live in messages under
 // Contact.links.<id>.
 export const contactLinks: ContactLink[] = [

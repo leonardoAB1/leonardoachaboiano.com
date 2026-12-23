@@ -245,10 +245,10 @@ html {
   }
 }
 
-/* One of the four copies in a photo column, see ProjectWall. */
+/* One of the three copies in a photo column, see PhotoWall. */
 @keyframes wall-drift {
   to {
-    transform: translateY(-25%);
+    transform: translateY(-33.3333%);
   }
 }
 
@@ -264,7 +264,7 @@ html {
 
 @layer utilities {
   .wall-drift {
-    animation: wall-drift 70s linear infinite;
+    animation: wall-drift 138s linear infinite;
   }
   @media (prefers-reduced-motion: reduce) {
     .wall-drift {
