@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.26.3](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.26.2...v1.26.3) (2026-12-23)
+
+
+### Performance Improvements
+
+* compress the battery trolley photos more ([#430](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/430)) ([fe10609](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/fe10609d6cefdaf756278a30babc84a61c3f5d92))
+
 ## [1.26.2](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.26.1...v1.26.2) (2026-12-23)
 
 
