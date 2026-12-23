@@ -838,7 +838,8 @@
       "back": "Tous les projets",
       "brochure": "Swisscontact sur les batteries usagées (en espagnol)",
       "company": "Site web de cryoWrite",
-      "paper": "Article dans Nature Communications"
+      "paper": "Article dans Nature Communications",
+      "dataset": "Jeu de données sur Hugging Face"
     },
     "groups": {
       "all": "Tous",

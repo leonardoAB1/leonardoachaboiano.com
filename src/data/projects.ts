@@ -16,7 +16,7 @@ export const projectSettings = [
 export type ProjectSetting = (typeof projectSettings)[number];
 
 export interface ProjectLink {
-  labelKey: "code" | "post" | "brochure" | "company" | "paper";
+  labelKey: "code" | "post" | "brochure" | "company" | "paper" | "dataset";
   href: string;
 }
 
@@ -135,6 +135,10 @@ export const mainProjects: MainProject[] = [
       {
         labelKey: "code",
         href: "https://github.com/leonardoAB1/erh-hackathon-shalemaro",
+      },
+      {
+        labelKey: "dataset",
+        href: "https://huggingface.co/datasets/shalemaro-erh/shalemaro-data",
       },
     ],
   },
