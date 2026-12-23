@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.22.1](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.22.0...v1.22.1) (2026-12-23)
+
+
+### Performance Improvements
+
+* show text before javascript and cut the first download ([#405](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/405)) ([20908c7](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/20908c7fdfc17bba6875a2c13ca2fe5e43c51648))
+
 ## [1.22.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.21.0...v1.22.0) (2026-12-23)
 
 
