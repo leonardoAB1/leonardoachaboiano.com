@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.26.1](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.26.0...v1.26.1) (2026-12-23)
+
+
+### Performance Improvements
+
+* make photo sizes at build time ([#421](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/421)) ([8b48a70](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/8b48a70bf1c358ed330eb11eb86aad049adbeeb3))
+
 ## [1.26.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.25.0...v1.26.0) (2026-12-23)
 
 
