@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.22.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.21.0...v1.22.0) (2026-12-23)
+
+
+### Features
+
+* link the sorting cell dataset ([#403](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/403)) ([8c9c463](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/8c9c463dee4aceebb51fa3343d806b66223371a1))
+
 ## [1.21.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.20.1...v1.21.0) (2026-12-22)
 
 
