@@ -4,7 +4,7 @@ import { animate, m, type Variants } from "framer-motion";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { type ReactElement, useEffect, useRef, useState } from "react";
+import { type ReactElement, useRef, useState } from "react";
 import { SkillGrid } from "@/components/cv/SkillMarquee";
 import { TimelineEntry } from "@/components/cv/TimelineEntry";
 import { GlobePlaceholder } from "@/components/home/GlobePlaceholder";
@@ -16,6 +16,7 @@ import { languages } from "@/data/languages";
 import { visitedCountries, visitedPlaces } from "@/data/places-visited";
 import { allSkills, translatedSkillKeys } from "@/data/skills";
 import { timelineEntries } from "@/data/timeline";
+import { useAfterLoad } from "@/hooks/useAfterLoad";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import {
   fadeSlideUpCard,
@@ -69,6 +70,7 @@ export function CVContent(): ReactElement {
   // texture preload media query). Gating the React tree, not just the CSS,
   // means mobile never downloads or executes the three.js bundle at all.
   const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const isAfterLoad = useAfterLoad();
 
   const allLabeledSkills = allSkills.map((key) => {
     const labelKey = translatedSkillKeys[key];
@@ -94,16 +96,6 @@ export function CVContent(): ReactElement {
   const placeLabels = visitedPlaces.map(
     (place) => `${place.name}, ${countryName(place.country)}`,
   );
-
-  // Start downloading the globe bundle and its heavy deps as soon as we know
-  // the viewport is desktop, so they are in the browser cache when
-  // GlobeVisualization renders. Mobile skips the download entirely.
-  useEffect(() => {
-    if (!isDesktop) return;
-    void import("@/components/home/GlobeVisualization");
-    void import("three");
-    void import("three-globe");
-  }, [isDesktop]);
 
   const handleSelect = (index: number) => {
     setSelectedIndex(index);
@@ -199,7 +191,7 @@ export function CVContent(): ReactElement {
             viewport={{ once: true, margin: "-80px" }}
             variants={globeSlide}
           >
-            {isDesktop ? (
+            {isDesktop && isAfterLoad ? (
               <GlobeVisualization
                 activeIndex={selectedIndex}
                 careerLabels={careerLabels}
@@ -207,15 +199,15 @@ export function CVContent(): ReactElement {
                 placeLabels={placeLabels}
               />
             ) : (
-              // Cheap stand-in: CSS-hidden on mobile, and on desktop it covers
-              // the single frame before the media query effect flips isDesktop.
+              // Cheap stand-in: CSS-hidden on mobile, and on desktop it holds
+              // the space until the page has loaded.
               <GlobePlaceholder />
             )}
           </m.div>
 
           {/* Languages and Achievements panel - scrollable on desktop */}
           <div className="space-y-8 pt-6 lg:flex-1 lg:overflow-y-auto lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden">
-            <AnimatedSection delay={0.15}>
+            <AnimatedSection>
               <Eyebrow className="mb-6">{t("sections.languages")}</Eyebrow>
               <div className="grid grid-cols-2 gap-x-4 gap-y-5">
                 {languages.map(({ nameKey, levelKey, countries }) => (
@@ -245,7 +237,7 @@ export function CVContent(): ReactElement {
 
             <Separator />
 
-            <AnimatedSection delay={0.15}>
+            <AnimatedSection>
               <Eyebrow className="mb-6" id="cv-places">
                 {t("sections.places")}
               </Eyebrow>
@@ -270,7 +262,7 @@ export function CVContent(): ReactElement {
 
             <Separator />
 
-            <AnimatedSection delay={0.2}>
+            <AnimatedSection>
               <Eyebrow className="mb-6">{t("sections.achievements")}</Eyebrow>
               <m.ul
                 className="space-y-4"
@@ -305,7 +297,7 @@ export function CVContent(): ReactElement {
       </div>
 
       {/* Skills grid - all skills flat, no category labels, hover reveals name */}
-      <AnimatedSection delay={0.05} className="mt-10">
+      <AnimatedSection className="mt-10">
         <Eyebrow className="mb-8 px-6 sm:px-8">{t("sections.skills")}</Eyebrow>
         <SkillGrid skills={allLabeledSkills} />
       </AnimatedSection>

@@ -5,9 +5,25 @@ import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
+import { ClientMessages } from "@/components/shared/ClientMessages";
 import { Eyebrow, Heading, Text } from "@/components/ui/Typography";
+import { mainProjects, studentProjects } from "@/data/projects";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
+
+const listMessages = [
+  "Projects.labels",
+  "Projects.groups",
+  ...mainProjects.flatMap(({ id }) => [
+    `Projects.${id}.context`,
+    `Projects.${id}.title`,
+    `Projects.${id}.description`,
+  ]),
+  ...studentProjects.flatMap(({ id }) => [
+    `Projects.${id}.title`,
+    `Projects.${id}.description`,
+  ]),
+];
 
 export async function generateMetadata({
   params,
@@ -45,7 +61,9 @@ export default async function ProjectsPage({
             </Heading>
             <Text className="max-w-2xl text-fg-muted">{t("description")}</Text>
           </AnimatedSection>
-          <ProjectsGrid />
+          <ClientMessages paths={listMessages}>
+            <ProjectsGrid />
+          </ClientMessages>
         </div>
       </Container>
     </Section>

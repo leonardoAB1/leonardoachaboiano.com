@@ -7,6 +7,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactLinkHub } from "@/components/contact/ContactLinkHub";
 import { ProfileQrToggle } from "@/components/contact/ProfileQrToggle";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
+import { ClientMessages } from "@/components/shared/ClientMessages";
 import {
   FacebookIcon,
   GitHubIcon,
@@ -198,12 +199,7 @@ export default async function ContactPage({
             className="rule-y draw-y absolute inset-y-0 left-1/2 hidden lg:block [animation-delay:250ms]"
           />
           {/* Left: heading + identity + decorative outline lettering */}
-          {/* Content delays sit just after the line draws start, so the grid
-              sketches first without making navigation feel slow. */}
-          <AnimatedSection
-            delay={0.2}
-            className="sweep-rule relative flex min-h-0 flex-col gap-8 p-8 lg:p-10"
-          >
+          <AnimatedSection className="sweep-rule relative flex min-h-0 flex-col gap-8 p-8 lg:p-10">
             <div className="flex flex-col gap-3">
               <Eyebrow>{t("eyebrow")}</Eyebrow>
               {/* Display lettering at reference scale: the site's biggest
@@ -284,16 +280,15 @@ export default async function ContactPage({
                 teal top rule (a drawable line, lg hides it since the grid
                 divider takes over); the column scrolls internally if the
                 viewport is unusually short. */}
-          <AnimatedSection
-            delay={0.3}
-            className="sweep-rule relative min-h-0 p-8 lg:overflow-y-auto lg:p-10"
-          >
+          <AnimatedSection className="sweep-rule relative min-h-0 p-8 lg:overflow-y-auto lg:p-10">
             <span
               aria-hidden="true"
               className="rule-x draw-x absolute inset-x-0 top-0 lg:hidden [animation-delay:250ms]"
             />
             {canDeliver ? (
-              <ContactForm />
+              <ClientMessages paths={["Contact.Form"]}>
+                <ContactForm />
+              </ClientMessages>
             ) : (
               <ContactEmailLink
                 title={t("links.emailTitle")}

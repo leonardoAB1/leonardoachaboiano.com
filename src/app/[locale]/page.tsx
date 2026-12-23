@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { EngineeringPhilosophy } from "@/components/home/EngineeringPhilosophy";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { Hero } from "@/components/home/Hero";
+import { ClientMessages } from "@/components/shared/ClientMessages";
 import type { Locale } from "@/i18n/routing";
 
 export default async function HomePage({
@@ -16,8 +17,10 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   return (
-    <div className="-mt-14 relative overflow-hidden">
-      <Hero />
+    <div className="-mt-14 relative overflow-clip">
+      <ClientMessages paths={["Common", "Home.Hero"]}>
+        <Hero />
+      </ClientMessages>
       <FeaturedProjects />
       <EngineeringPhilosophy />
     </div>

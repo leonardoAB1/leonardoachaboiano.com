@@ -66,7 +66,11 @@ export function ProjectsGrid(): ReactElement {
               {t(`labels.${setting}`)}
             </Heading>
             {main.length > 0 ? (
-              <ProjectList projects={main} hasLead={setting === "hackathon"} />
+              <ProjectList
+                projects={main}
+                hasLead={setting === "hackathon"}
+                hasPriority
+              />
             ) : null}
             {cards.length > 0 ? (
               <m.ul

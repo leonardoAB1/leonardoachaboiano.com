@@ -31,7 +31,7 @@ export function EngineeringPhilosophy(): ReactElement {
             </Text>
           </AnimatedSection>
           {/* Right column: supporting paragraph + closing quote */}
-          <AnimatedSection delay={0.1} className="flex flex-col gap-6 sm:pt-1">
+          <AnimatedSection className="flex flex-col gap-6 sm:pt-1">
             <Text className="text-ink-2" size="md">
               {t.rich("p2", { em: emphasis })}
             </Text>
