@@ -209,31 +209,35 @@
     "outlineLine": "hi there!",
     "heading": "Let's talk",
     "intro": "Whether you have a project in mind, a question, or just want to say hi, I'd love to hear from you.",
+    "saveContact": "Save contact",
     "links": {
-      "emailLabel": "Email",
-      "intro": "Find my social profiles and contact details below.",
-      "githubDescription": "Source code and open-source work",
-      "linkedinDescription": "Professional profile and updates",
-      "instagramDescription": "Engineering, travel and life updates",
-      "facebookDescription": "Personal profile and updates",
-      "emailTitle": "Send me an email",
-      "emailDescription": "Get in touch directly"
-    },
-    "Form": {
-      "email": "Email",
-      "emailPlaceholder": "your@email.com",
-      "subject": "Subject",
-      "subjectPlaceholder": "What's this about?",
-      "message": "Message",
-      "messagePlaceholder": "Your message...",
-      "send": "Send message",
-      "sending": "Sending...",
-      "success": "Message sent - I'll get back to you soon.",
-      "error": "Something went wrong. Please try again or email me directly.",
-      "validation": {
-        "emailInvalid": "Please enter a valid email address",
-        "subjectMin": "Subject must be at least 5 characters",
-        "messageMin": "Message must be at least 20 characters"
+      "linkedin": {
+        "title": "LinkedIn",
+        "description": "Professional profile and updates"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Source code and open-source work"
+      },
+      "email": {
+        "title": "Email",
+        "description": "Get in touch directly"
+      },
+      "cv": {
+        "title": "CV",
+        "description": "Experience, skills, and PDF"
+      },
+      "projects": {
+        "title": "Projects",
+        "description": "Robots, electronics, and machines I built"
+      },
+      "instagram": {
+        "title": "Instagram",
+        "description": "Engineering, travel and life updates"
+      },
+      "facebook": {
+        "title": "Facebook",
+        "description": "Personal profile and updates"
       }
     },
     "qrCaption": "Scan to open my links",

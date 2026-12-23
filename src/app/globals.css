@@ -261,6 +261,12 @@ html {
   }
 }
 
+@keyframes outline-draw {
+  from {
+    stroke-dashoffset: 600;
+  }
+}
+
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);
@@ -397,6 +403,28 @@ html {
   }
   .dark .text-outline {
     -webkit-text-stroke: 1.5px rgb(2 119 124 / 0.55);
+  }
+
+  /* The same lettering as SVG text, whose outline draws itself as it scrolls
+     into view. The offset is animated on the svg and inherited by the text,
+     because svg children cannot be the subject of a view timeline. */
+  .outline-draw text {
+    fill: none;
+    stroke: rgb(2 119 124 / 0.4);
+    stroke-width: 1.5px;
+    stroke-dasharray: 600;
+  }
+  .dark .outline-draw text {
+    stroke: rgb(2 119 124 / 0.55);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .outline-draw {
+        animation: outline-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
   }
 
   .section-blend {

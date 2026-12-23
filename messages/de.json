@@ -209,31 +209,35 @@
     "outlineLine": "hallo!",
     "heading": "Sprechen wir",
     "intro": "Ob du ein Projekt im Kopf hast, eine Frage stellen oder einfach Hallo sagen möchtest: Ich freue mich, von dir zu hören.",
+    "saveContact": "Kontakt speichern",
     "links": {
-      "emailLabel": "E-Mail",
-      "intro": "Hier findest du meine sozialen Profile und Kontaktdaten.",
-      "githubDescription": "Quellcode und Open-Source-Projekte",
-      "linkedinDescription": "Berufliches Profil und Neuigkeiten",
-      "instagramDescription": "Technik, Reisen und persönliche Einblicke",
-      "facebookDescription": "Persönliches Profil und Neuigkeiten",
-      "emailTitle": "E-Mail senden",
-      "emailDescription": "Direkt Kontakt aufnehmen"
-    },
-    "Form": {
-      "email": "E-Mail",
-      "emailPlaceholder": "deine@email.com",
-      "subject": "Betreff",
-      "subjectPlaceholder": "Worum geht es?",
-      "message": "Nachricht",
-      "messagePlaceholder": "Deine Nachricht...",
-      "send": "Nachricht senden",
-      "sending": "Senden...",
-      "success": "Nachricht gesendet - ich melde mich bald.",
-      "error": "Etwas ist schiefgelaufen. Bitte versuche es erneut oder schreibe mir direkt.",
-      "validation": {
-        "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein",
-        "subjectMin": "Der Betreff muss mindestens 5 Zeichen lang sein",
-        "messageMin": "Die Nachricht muss mindestens 20 Zeichen lang sein"
+      "linkedin": {
+        "title": "LinkedIn",
+        "description": "Berufliches Profil und Neuigkeiten"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Quellcode und Open-Source-Projekte"
+      },
+      "email": {
+        "title": "E-Mail",
+        "description": "Direkt Kontakt aufnehmen"
+      },
+      "cv": {
+        "title": "Lebenslauf",
+        "description": "Erfahrung, Kenntnisse und PDF"
+      },
+      "projects": {
+        "title": "Projekte",
+        "description": "Roboter, Elektronik und Maschinen, die ich gebaut habe"
+      },
+      "instagram": {
+        "title": "Instagram",
+        "description": "Technik, Reisen und persönliche Einblicke"
+      },
+      "facebook": {
+        "title": "Facebook",
+        "description": "Persönliches Profil und Neuigkeiten"
       }
     },
     "qrCaption": "Scannen, um meine Links zu öffnen",

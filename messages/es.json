@@ -209,31 +209,35 @@
     "outlineLine": "¡hola!",
     "heading": "Hablemos",
     "intro": "Ya sea que tengas un proyecto en mente, una pregunta o solo quieras saludar, me encantaría saber de ti.",
+    "saveContact": "Guardar contacto",
     "links": {
-      "emailLabel": "Correo",
-      "intro": "Encuentra mis perfiles sociales y datos de contacto.",
-      "githubDescription": "Código fuente y trabajo de código abierto",
-      "linkedinDescription": "Perfil profesional y novedades",
-      "instagramDescription": "Ingeniería, viajes y vida personal",
-      "facebookDescription": "Perfil personal y novedades",
-      "emailTitle": "Enviarme un correo",
-      "emailDescription": "Ponte en contacto directamente"
-    },
-    "Form": {
-      "email": "Correo",
-      "emailPlaceholder": "tu@correo.com",
-      "subject": "Asunto",
-      "subjectPlaceholder": "¿De qué se trata?",
-      "message": "Mensaje",
-      "messagePlaceholder": "Tu mensaje...",
-      "send": "Enviar mensaje",
-      "sending": "Enviando...",
-      "success": "Mensaje enviado - te responderé pronto.",
-      "error": "Algo salió mal. Inténtalo de nuevo o escríbeme directamente.",
-      "validation": {
-        "emailInvalid": "Introduce una dirección de correo válida",
-        "subjectMin": "El asunto debe tener al menos 5 caracteres",
-        "messageMin": "El mensaje debe tener al menos 20 caracteres"
+      "linkedin": {
+        "title": "LinkedIn",
+        "description": "Perfil profesional y novedades"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Código fuente y trabajo de código abierto"
+      },
+      "email": {
+        "title": "Correo",
+        "description": "Ponte en contacto directamente"
+      },
+      "cv": {
+        "title": "CV",
+        "description": "Experiencia, habilidades y PDF"
+      },
+      "projects": {
+        "title": "Proyectos",
+        "description": "Robots, electrónica y máquinas que construí"
+      },
+      "instagram": {
+        "title": "Instagram",
+        "description": "Ingeniería, viajes y vida personal"
+      },
+      "facebook": {
+        "title": "Facebook",
+        "description": "Perfil personal y novedades"
       }
     },
     "qrCaption": "Escanea para abrir mis enlaces",

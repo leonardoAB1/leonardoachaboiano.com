@@ -209,31 +209,35 @@
     "outlineLine": "salut !",
     "heading": "Discutons",
     "intro": "Que vous ayez un projet en tête, une question ou simplement envie de dire bonjour, je serais ravi d'avoir de vos nouvelles.",
+    "saveContact": "Enregistrer le contact",
     "links": {
-      "emailLabel": "E-mail",
-      "intro": "Retrouvez mes profils sociaux et mes coordonnées.",
-      "githubDescription": "Code source et projets open source",
-      "linkedinDescription": "Profil professionnel et actualités",
-      "instagramDescription": "Ingénierie, voyages et vie quotidienne",
-      "facebookDescription": "Profil personnel et actualités",
-      "emailTitle": "M'envoyer un e-mail",
-      "emailDescription": "Me contacter directement"
-    },
-    "Form": {
-      "email": "E-mail",
-      "emailPlaceholder": "votre@email.com",
-      "subject": "Objet",
-      "subjectPlaceholder": "De quoi s'agit-il ?",
-      "message": "Message",
-      "messagePlaceholder": "Votre message...",
-      "send": "Envoyer le message",
-      "sending": "Envoi en cours...",
-      "success": "Message envoyé - je vous répondrai bientôt.",
-      "error": "Une erreur s'est produite. Veuillez réessayer ou m'envoyer un e-mail directement.",
-      "validation": {
-        "emailInvalid": "Veuillez saisir une adresse e-mail valide",
-        "subjectMin": "L'objet doit comporter au moins 5 caractères",
-        "messageMin": "Le message doit comporter au moins 20 caractères"
+      "linkedin": {
+        "title": "LinkedIn",
+        "description": "Profil professionnel et actualités"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Code source et projets open source"
+      },
+      "email": {
+        "title": "E-mail",
+        "description": "Me contacter directement"
+      },
+      "cv": {
+        "title": "CV",
+        "description": "Expérience, compétences et PDF"
+      },
+      "projects": {
+        "title": "Projets",
+        "description": "Robots, électronique et machines que j'ai construits"
+      },
+      "instagram": {
+        "title": "Instagram",
+        "description": "Ingénierie, voyages et vie quotidienne"
+      },
+      "facebook": {
+        "title": "Facebook",
+        "description": "Profil personnel et actualités"
       }
     },
     "qrCaption": "Scannez pour ouvrir mes liens",

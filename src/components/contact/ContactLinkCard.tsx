@@ -1,55 +1,76 @@
-import { ArrowUpRight } from "lucide-react";
-import type { ReactElement, ReactNode } from "react";
+import { ArrowRight, ArrowUpRight, FileText, Wrench } from "lucide-react";
+import type { ComponentType, ReactElement } from "react";
+import {
+  FacebookIcon,
+  GitHubIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  MailIcon,
+} from "@/components/ui/BrandIcons";
+import type { ContactLink, ContactLinkId } from "@/data/contact-links";
+import { Link } from "@/i18n/navigation";
 
-export interface ContactLink {
-  id: string;
-  href: string;
-  title: string;
-  description: string;
-  icon: ReactNode;
-}
+const icons: Record<ContactLinkId, ComponentType<{ size?: number }>> = {
+  linkedin: LinkedInIcon,
+  github: GitHubIcon,
+  email: MailIcon,
+  cv: FileText,
+  projects: Wrench,
+  instagram: InstagramIcon,
+  facebook: FacebookIcon,
+};
+
+const cardClasses =
+  "sweep-rule group relative flex min-h-14 items-center gap-3 border border-brand/45 px-3 py-2 outline-offset-2 transition-colors hover:border-brand hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-brand active:bg-brand/10";
 
 interface ContactLinkCardProps {
   link: ContactLink;
+  title: string;
+  description: string;
 }
 
-export function ContactLinkCard({ link }: ContactLinkCardProps): ReactElement {
+export function ContactLinkCard({
+  link,
+  title,
+  description,
+}: ContactLinkCardProps): ReactElement {
+  const Icon = icons[link.id];
+  const Arrow = link.isInternal ? ArrowRight : ArrowUpRight;
   const content = (
     <>
-      <span className="flex size-9 shrink-0 items-center justify-center text-brand">
-        {link.icon}
+      <span
+        aria-hidden="true"
+        className="flex size-9 shrink-0 items-center justify-center text-brand"
+      >
+        <Icon size={28} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-base font-medium text-ink-1">
-          {link.title}
-        </span>
+        <span className="block text-base font-medium text-ink-1">{title}</span>
         <span className="mt-0.5 block text-xs leading-snug text-ink-3">
-          {link.description}
+          {description}
         </span>
       </span>
-      <ArrowUpRight
+      <Arrow
         aria-hidden="true"
-        className="size-5 shrink-0 text-brand transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        className="size-5 shrink-0 text-brand transition-transform duration-200 group-hover:translate-x-0.5"
       />
     </>
   );
-  const className =
-    "group flex min-h-14 items-center gap-3 border border-brand/45 px-3 py-2 outline-offset-2 transition-colors hover:border-brand hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-brand";
 
-  if (link.id === "email") {
+  if (link.isInternal) {
     return (
-      <a href={link.href} className={className}>
+      <Link href={link.href} className={cardClasses}>
         {content}
-      </a>
+      </Link>
     );
   }
-
+  const isMail = link.href.startsWith("mailto:");
   return (
     <a
       href={link.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
+      target={isMail ? undefined : "_blank"}
+      rel={isMail ? undefined : "noopener noreferrer"}
+      className={cardClasses}
     >
       {content}
     </a>
