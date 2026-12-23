@@ -583,9 +583,10 @@ export const mainProjects: MainProject[] = [
   },
 ];
 
-export function nextProject(current: MainProject): MainProject {
+// Every project except the current one, starting with the one after it.
+export function otherProjects(current: MainProject): MainProject[] {
   const index = mainProjects.findIndex(({ id }) => id === current.id);
-  return mainProjects[(index + 1) % mainProjects.length];
+  return [...mainProjects.slice(index + 1), ...mainProjects.slice(0, index)];
 }
 
 export const studentProjects: Project[] = [

@@ -2,7 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { ReactElement } from "react";
-import { NextProject } from "@/components/projects/NextProject";
+import { MoreProjects } from "@/components/projects/MoreProjects";
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { ProjectStory } from "@/components/projects/ProjectStory";
 import { Eyebrow, Heading, Text } from "@/components/ui/Typography";
@@ -62,7 +62,7 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactElement {
 
       <ProjectFacts project={project} className="grid gap-x-8 sm:grid-cols-3" />
       <ProjectStory project={project} />
-      <NextProject current={project} />
+      <MoreProjects current={project} />
     </article>
   );
 }
