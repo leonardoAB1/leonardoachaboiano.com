@@ -39,6 +39,22 @@ test("the buttons and arrow keys move the row and stop at the end", async ({
   await expect(row.getByRole("link").last()).toBeInViewport({ ratio: 0.9 });
 });
 
+test("every caption in the row fits on one line", async ({ page }) => {
+  for (const locale of ["en", "es", "de", "it", "fr"]) {
+    await page.goto(`/${locale}/projects/chip-test-board`);
+    const captions = page.locator(
+      "section[aria-labelledby=more-projects] li .truncate",
+    );
+    await expect(captions).toHaveCount(10);
+    const cut = await captions.evaluateAll((all) =>
+      all
+        .filter((e) => e.scrollWidth > e.clientWidth)
+        .map((e) => e.textContent),
+    );
+    expect(cut).toEqual([]);
+  }
+});
+
 test("the row stays inside a narrow page", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/de/projects/talos");
