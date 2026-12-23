@@ -29,3 +29,17 @@ test("browsers without avif still get a photo", async ({ request }) => {
   );
   expect(response.headers()["content-type"]).toBe("image/webp");
 });
+
+test("project photos are not larger than the page needs", async ({ page }) => {
+  await page.goto("/en/projects/battery-trolley");
+  const cover = page.locator("article img").first();
+  await expect(cover).toHaveJSProperty("complete", true);
+  const { needed, loaded } = await cover.evaluate(
+    (image: HTMLImageElement) => ({
+      needed: image.clientWidth * window.devicePixelRatio,
+      loaded: Number(image.currentSrc.match(/-(\d+)\.webp$/)?.[1]),
+    }),
+  );
+  expect(loaded).toBeGreaterThanOrEqual(needed);
+  expect(loaded).toBeLessThan(needed * 1.5);
+});
