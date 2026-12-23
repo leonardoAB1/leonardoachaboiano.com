@@ -17,7 +17,7 @@ test("contact page lists every link and turns the photo to the qr code", async (
   await expect(main.getByRole("heading", { level: 1 })).toHaveText(
     "Leonardo Acha Boiano",
   );
-  await expect(main.getByRole("link")).toHaveCount(8);
+  await expect(main.getByRole("link")).toHaveCount(9);
   await expect(main.getByRole("textbox")).toHaveCount(0);
   await page.waitForTimeout(3000);
   await page.screenshot({
@@ -51,6 +51,18 @@ test("every link can be reached on a small phone", async ({ page }) => {
     );
     expect(overflow).toBeLessThanOrEqual(0);
   }
+});
+
+test("saving the contact needs no scrolling and the featured card opens the project", async ({
+  page,
+}) => {
+  await page.goto("/en/contact");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("link", { name: "Save contact" })).toBeInViewport(
+    { ratio: 1 },
+  );
+  await main.getByRole("link", { name: /robot that climbs walls/ }).click();
+  await expect(page).toHaveURL(/\/en\/projects\/talos$/);
 });
 
 test("the contact file has the right type and content", async ({ request }) => {
