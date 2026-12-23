@@ -5,6 +5,7 @@ const _title = "Mechatronics Engineer";
 
 export const siteConfig = {
   name: _name,
+  nameParts: { givenName: "Leonardo", familyName: "Acha Boiano" },
   title: _title,
   siteTitle: `${_name} - ${_title}`,
   description:
