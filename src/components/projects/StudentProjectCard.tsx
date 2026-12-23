@@ -38,7 +38,7 @@ export function StudentProjectCard({
                 ? "object-contain mix-blend-multiply"
                 : "object-cover"
             }
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            sizes="(max-width: 640px) calc(100vw - 3rem), (max-width: 1024px) 50vw, 20rem"
           />
         </div>
       ) : null}
