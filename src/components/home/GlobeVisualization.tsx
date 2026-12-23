@@ -6,7 +6,6 @@ import type {
   CanvasTexture,
   Material,
   Mesh,
-  MeshPhongMaterial,
   Object3D,
   PerspectiveCamera,
   Quaternion,
@@ -21,7 +20,11 @@ import { airports, flightRoutes } from "@/data/flight-routes";
 import { visitedPlaces } from "@/data/places-visited";
 import { timelineEntries } from "@/data/timeline";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { GLOBE_TEXTURES } from "@/lib/globe-textures";
+import {
+  loadGlobeBitmaps,
+  makeGlobeTextures,
+  nextFrame,
+} from "@/lib/globe-loading";
 import { cn } from "@/lib/utils";
 
 type ThreeNamespace = typeof import("three");
@@ -47,7 +50,6 @@ interface GlobeInstance extends Object3D {
   htmlElement: (fn: (d: GlobeLabelDatum) => HTMLElement) => GlobeInstance;
   htmlAltitude: (alt: number) => GlobeInstance;
   globeMaterial: () => Material;
-  onGlobeReady: (cb: () => void) => void;
 }
 
 interface MarkerSprite extends Sprite {
@@ -242,12 +244,6 @@ function makeGlowTexture(
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
   return new THREE.CanvasTexture(canvas);
-}
-
-function loadTexture(THREE: ThreeNamespace, url: string): Promise<Texture> {
-  return new Promise((resolve, reject) => {
-    new THREE.TextureLoader().load(url, resolve, undefined, reject);
-  });
 }
 
 const GLOBE_FADE_EASE = [0.22, 1, 0.36, 1] as const;
@@ -514,6 +510,11 @@ export function GlobeVisualization({
     // Blog recommendation: use a cleanupFns array to prevent GPU memory leaks.
     const cleanupFns: Array<() => void> = [];
 
+    // Fetched alongside the 3D code instead of after it.
+    const bitmaps = loadGlobeBitmaps();
+    // Handled below, where the placeholder simply stays.
+    bitmaps.catch(() => {});
+
     (async () => {
       // Dynamic imports prevent SSR errors (three-globe uses `window` at module level).
       const [ThreeGlobeModule, THREE, { CSS2DRenderer }] = await Promise.all([
@@ -593,13 +594,9 @@ export function GlobeVisualization({
       const entry = timelineEntries[initialActiveIndex];
 
       const globe = new ThreeGlobe({
-        waitForGlobeReady: true,
+        waitForGlobeReady: false,
         animateIn: false,
       })
-        // NASA Blue Marble: daytime composite, natural land colours
-        .globeImageUrl(GLOBE_TEXTURES.blueMarble)
-        // Subtle bump map adds surface topology relief
-        .bumpImageUrl(GLOBE_TEXTURES.topology)
         .showAtmosphere(true)
         .atmosphereColor("#02e0e8") // bright cyan glow, matches mockup ring
         .atmosphereAltitude(0.28)
@@ -680,79 +677,71 @@ export function GlobeVisualization({
       // Using a typed alias avoids non-null assertions throughout the closures below.
       const tq = targetQuatRef as { current: Quaternion };
 
-      // Boost the night texture's apparent brightness by adding self-illumination.
-      // MeshPhongMaterial.emissive adds a constant colour independent of lighting,
-      // making city lights visible even on the globe's "unlit" dark side.
       // Cloud mesh — declared here so the animate() closure can read it.
       let cloudMesh: Mesh | null = null;
 
-      globe.onGlobeReady(() => {
-        void (async () => {
+      const prepareGlobe = async (): Promise<void> => {
+        const textures = makeGlobeTextures(THREE, await bitmaps);
+        // One upload per frame, so no single frame takes long.
+        for (const texture of Object.values(textures)) {
           if (cancelled) return;
+          renderer.initTexture(texture);
+          await nextFrame();
+        }
+        if (cancelled) return;
 
-          const mat = globe.globeMaterial() as MeshPhongMaterial;
-          mat.specular = new THREE.Color(0x000000);
-          mat.shininess = 0;
-          mat.needsUpdate = true;
+        // NASA Blue Marble with subtle relief; the night lights glow on
+        // their own, so they show on the unlit side too.
+        globe.globeMaterial(
+          new THREE.MeshPhongMaterial({
+            map: textures.blueMarble,
+            bumpMap: textures.topology,
+            emissiveMap: textures.night,
+            emissive: 0xffffff,
+            emissiveIntensity: 0.8,
+            specular: 0x000000,
+            shininess: 0,
+          }),
+        );
+        cloudMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(102, 64, 64),
+          new THREE.MeshPhongMaterial({
+            map: textures.clouds,
+            alphaMap: textures.clouds,
+            transparent: true,
+            opacity: 0.9,
+            depthWrite: false,
+          }),
+        );
+        globe.add(cloudMesh);
 
-          try {
-            const [nightTex, cloudTex] = await Promise.all([
-              loadTexture(THREE, GLOBE_TEXTURES.night),
-              loadTexture(THREE, GLOBE_TEXTURES.clouds),
-            ]);
-            if (cancelled) return;
+        // Build shared glow textures once - reused on every activeIndex change.
+        activeMarkerTexRef.current = makeGlowTexture(THREE, "#02fffe", 1.0);
+        inactiveMarkerTexRef.current = makeGlowTexture(THREE, "#02fffe", 0.55);
+        spritesRef.current = buildSprites(
+          initialActiveIndex,
+          zoomScaleRef.current,
+          THREE,
+          globe,
+          activeMarkerTexRef.current,
+          inactiveMarkerTexRef.current,
+        );
 
-            nightTex.colorSpace = THREE.SRGBColorSpace;
-            mat.emissiveMap = nightTex;
-            mat.emissive = new THREE.Color(1, 1, 1);
-            mat.emissiveIntensity = 0.8;
-            mat.needsUpdate = true;
+        // Place markers: the inactive career glow in yellow, one shared
+        // texture, built once here since places never change.
+        placeMarkerTexRef.current = makeGlowTexture(THREE, PLACE_GLOW, 0.55);
+        placeSpritesRef.current = buildPlaceSprites(
+          zoomScaleRef.current,
+          THREE,
+          globe,
+          placeMarkerTexRef.current,
+        );
 
-            const geo = new THREE.SphereGeometry(102, 64, 64);
-            const cloudMat = new THREE.MeshPhongMaterial({
-              map: cloudTex,
-              alphaMap: cloudTex,
-              transparent: true,
-              opacity: 0.9,
-              depthWrite: false,
-            });
-            cloudMesh = new THREE.Mesh(geo, cloudMat);
-            globe.add(cloudMesh);
-          } catch {
-            if (cancelled) return;
-          }
-
-          // Build shared glow textures once - reused on every activeIndex change.
-          activeMarkerTexRef.current = makeGlowTexture(THREE, "#02fffe", 1.0);
-          inactiveMarkerTexRef.current = makeGlowTexture(
-            THREE,
-            "#02fffe",
-            0.55,
-          );
-          spritesRef.current = buildSprites(
-            initialActiveIndex,
-            zoomScaleRef.current,
-            THREE,
-            globe,
-            activeMarkerTexRef.current,
-            inactiveMarkerTexRef.current,
-          );
-
-          // Place markers: the inactive career glow in yellow, one shared
-          // texture, built once here since places never change.
-          placeMarkerTexRef.current = makeGlowTexture(THREE, PLACE_GLOW, 0.55);
-          placeSpritesRef.current = buildPlaceSprites(
-            zoomScaleRef.current,
-            THREE,
-            globe,
-            placeMarkerTexRef.current,
-          );
-
-          if (!cancelled) {
-            revealGlobe();
-          }
-        })();
-      });
+        // The graphics card prepares its programs in the background; drawing
+        // earlier would make the page wait for them.
+        await renderer.compileAsync(scene, camera);
+        revealGlobe();
+      };
 
       globe.visible = false;
       scene.add(globe);
@@ -1157,6 +1146,7 @@ export function GlobeVisualization({
       }
 
       animate();
+      prepareGlobe().catch(() => {});
 
       // ── Resize handler ────────────────────────────────────────────────────
       const ro = new ResizeObserver(() => {

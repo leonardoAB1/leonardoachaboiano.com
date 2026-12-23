@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: __dirname,
   turbopack: {
     root: __dirname,
+    resolveAlias: {
+      "three/webgpu": "./src/lib/globe-unused-modules.ts",
+      "three/tsl": "./src/lib/globe-unused-modules.ts",
+      "h3-js": "./src/lib/globe-unused-modules.ts",
+    },
   },
   // Browsers keep the wall photos for 30 days. A changed photo needs a new name.
   async headers() {
