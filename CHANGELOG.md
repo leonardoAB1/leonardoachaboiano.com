@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.24.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.23.0...v1.24.0) (2026-12-23)
+
+
+### Features
+
+* rebuild the contact page around the portrait ([#414](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/414)) ([3993b8a](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/3993b8a39bef9f528f9065273636c6fe22026988))
+
 ## [1.23.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.22.1...v1.23.0) (2026-12-23)
 
 
