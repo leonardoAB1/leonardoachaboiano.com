@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -25,18 +25,6 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-  preload: false,
-});
-
-// Serif display face for editorial accents (contact page lettering). Fraunces
-// is the closest open font to the reference serif (Quincy CF): the opsz axis
-// gives warm, soft display letterforms at heading sizes. WONK is intentionally
-// not loaded so the quirky alternate glyphs stay off.
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["opsz"],
-  // Only the contact page uses it so far.
   preload: false,
 });
 
@@ -116,7 +104,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
       {/* Background (paper texture + fallback color) is owned by the body
           rule in globals.css, so no bg-* utility here. */}
