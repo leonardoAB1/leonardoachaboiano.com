@@ -34,7 +34,7 @@ export function Eyebrow({
   return (
     <Tag
       className={cn(
-        "text-xs font-semibold uppercase tracking-[0.24em] text-brand",
+        "text-xs font-semibold uppercase tracking-[0.24em] text-accent",
         className,
       )}
       {...props}

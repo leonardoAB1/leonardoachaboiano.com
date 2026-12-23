@@ -21,7 +21,7 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactElement {
       <header className="flex flex-col gap-4">
         <Link
           href="/projects"
-          className="flex w-fit items-center gap-2 text-sm text-ink-3 transition-colors hover:text-brand"
+          className="flex w-fit items-center gap-2 text-sm text-ink-3 transition-colors hover:text-accent"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
           {t("labels.back")}

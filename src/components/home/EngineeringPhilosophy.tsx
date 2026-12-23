@@ -11,7 +11,7 @@ export function EngineeringPhilosophy(): ReactElement {
   // span. Keeping the emphasis inside the translated string (rich text) lets
   // translators place it on the right word per language.
   const emphasis = (chunks: ReactNode): ReactElement => (
-    <span className="font-medium text-brand">{chunks}</span>
+    <span className="font-medium text-accent">{chunks}</span>
   );
 
   // Transparent section on purpose: the body's paper texture runs through,

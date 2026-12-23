@@ -64,7 +64,7 @@ export function ProjectList({
                 </span>
                 <h3
                   className={cn(
-                    "font-serif font-semibold text-ink-1 transition-colors group-hover:text-brand",
+                    "font-serif font-semibold text-ink-1 transition-colors group-hover:text-accent",
                     isWide ? "text-2xl sm:text-3xl" : "text-xl",
                   )}
                 >

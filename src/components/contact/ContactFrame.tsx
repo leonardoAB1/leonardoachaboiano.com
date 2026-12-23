@@ -78,17 +78,17 @@ export function ContactFrame({
         <span className="rule-x draw-x absolute inset-x-0 top-0 [animation-delay:150ms]" />
         <div className="min-w-0 flex-1 overflow-hidden">
           <div className="marquee-track h-full items-center">
-            <span className="whitespace-nowrap pr-6 text-xs font-semibold uppercase tracking-[0.24em] text-brand/60">
+            <span className="whitespace-nowrap pr-6 text-xs font-semibold uppercase tracking-[0.24em] text-accent/60">
               {marqueeLine}
             </span>
-            <span className="whitespace-nowrap pr-6 text-xs font-semibold uppercase tracking-[0.24em] text-brand/60">
+            <span className="whitespace-nowrap pr-6 text-xs font-semibold uppercase tracking-[0.24em] text-accent/60">
               {marqueeLine}
             </span>
           </div>
         </div>
         <div className="relative flex size-10 shrink-0 items-center justify-center">
           <span className="rule-y draw-y absolute inset-y-0 left-0 [animation-delay:200ms]" />
-          <ArrowDownRight size={16} className="text-brand" />
+          <ArrowDownRight size={16} className="text-accent" />
         </div>
       </div>
     </div>

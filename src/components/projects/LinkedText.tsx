@@ -17,7 +17,7 @@ export function LinkedText({ text }: LinkedTextProps): ReactElement {
             href={textLinks[part]}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-brand underline-offset-4 hover:underline"
+            className="text-accent underline-offset-4 hover:underline"
           >
             {part}
           </a>

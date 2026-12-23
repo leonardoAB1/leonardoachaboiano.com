@@ -60,7 +60,7 @@ export default async function CVPage({
                     |
                   </span>
                   <a
-                    className="transition-colors hover:text-brand"
+                    className="transition-colors hover:text-accent"
                     href={`mailto:${siteConfig.email}`}
                   >
                     {siteConfig.email}

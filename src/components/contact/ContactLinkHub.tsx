@@ -30,7 +30,7 @@ export function ContactLinkHub(): ReactElement {
         showQrLabel={t("showQr")}
         showPhotoLabel={t("showPhoto")}
       />
-      <Heading as="h1" size="lg" className="mt-4 text-brand">
+      <Heading as="h1" size="lg" className="mt-4 text-accent">
         {siteConfig.name}
       </Heading>
       <Text size="sm">{tCommon("role")}</Text>

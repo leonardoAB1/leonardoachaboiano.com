@@ -28,6 +28,9 @@
   /* Border — warm neutrals; cool grays read dirty on cream. */
   --border: #d9d1c0;
   --border-subtle: #e4ddcd;
+
+  /* Teal for text: brand teal itself falls short of 4.5:1 on both sheets. */
+  --accent: #026b70;
 }
 
 .dark {
@@ -46,6 +49,8 @@
 
   --border: #23393c;
   --border-subtle: #16292c;
+
+  --accent: #4fb3b7;
 }
 
 /*
@@ -60,6 +65,7 @@
   /* Brand */
   --color-brand: #02777c;
   --color-brand-dim: #015a5f;
+  --color-accent: var(--accent);
 
   /* Ink */
   --color-ink-1: var(--ink-1);

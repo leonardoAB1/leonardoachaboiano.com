@@ -40,7 +40,7 @@ export function ContactLinkCard({
     <>
       <span
         aria-hidden="true"
-        className="flex size-9 shrink-0 items-center justify-center text-brand"
+        className="flex size-9 shrink-0 items-center justify-center text-accent"
       >
         <Icon size={28} />
       </span>
@@ -52,7 +52,7 @@ export function ContactLinkCard({
       </span>
       <Arrow
         aria-hidden="true"
-        className="size-5 shrink-0 text-brand transition-transform duration-200 group-hover:translate-x-0.5"
+        className="size-5 shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-0.5"
       />
     </>
   );

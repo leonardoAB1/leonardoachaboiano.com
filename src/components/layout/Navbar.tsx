@@ -44,7 +44,7 @@ export function Navbar(): ReactElement {
             heroNameVisible && "invisible opacity-0",
             overHero
               ? "text-white hover:text-white/80"
-              : "text-ink-1 hover:text-brand",
+              : "text-ink-1 hover:text-accent",
           )}
         >
           {siteConfig.name}

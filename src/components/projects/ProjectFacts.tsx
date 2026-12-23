@@ -44,7 +44,7 @@ export function ProjectFacts({
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-fit items-center gap-1 text-brand underline-offset-4 hover:underline"
+              className="flex w-fit items-center gap-1 text-accent underline-offset-4 hover:underline"
             >
               {t(`labels.${link.labelKey}`)}
               <ArrowUpRight aria-hidden="true" className="size-4" />

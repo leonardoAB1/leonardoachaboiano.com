@@ -107,7 +107,7 @@ export function RecentWriting(): ReactElement {
                     </div>
                     <Link
                       href={post.href}
-                      className="text-sm font-medium text-brand hover:text-brand-dim transition-colors duration-200"
+                      className="text-sm font-medium text-accent hover:text-ink-1 transition-colors duration-200"
                     >
                       {t("readPost")} &rarr;
                     </Link>

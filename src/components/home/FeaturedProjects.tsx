@@ -23,7 +23,7 @@ export function FeaturedProjects(): ReactElement {
             </Heading>
             <Link
               href="/projects"
-              className="text-sm font-medium text-brand underline-offset-4 hover:underline"
+              className="text-sm font-medium text-accent underline-offset-4 hover:underline"
             >
               {t("viewAll")}
             </Link>

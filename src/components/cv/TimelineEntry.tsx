@@ -20,7 +20,7 @@ function renderNoteText(text: string): (string | ReactElement)[] {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-brand hover:underline not-italic"
+        className="text-accent hover:underline not-italic"
       >
         {raw}
       </a>,
@@ -107,12 +107,12 @@ export function TimelineEntry({
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="mt-0.5 block text-sm font-medium text-brand hover:underline"
+            className="mt-0.5 block text-sm font-medium text-accent hover:underline"
           >
             {org}
           </a>
         ) : (
-          <p className="mt-0.5 text-sm font-medium text-brand">{org}</p>
+          <p className="mt-0.5 text-sm font-medium text-accent">{org}</p>
         )}
         {orgSubtitle &&
           (orgSubtitleWebsite ? (
