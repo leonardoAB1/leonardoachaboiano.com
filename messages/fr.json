@@ -205,41 +205,32 @@
   "Contact": {
     "metaTitle": "Contact",
     "metaDescription": "Prenez contact ! Disponible pour des collaborations de projet, du travail en systèmes embarqués et des consultations en ingénierie.",
-    "eyebrow": "Prendre contact",
-    "outlineLine": "salut !",
-    "heading": "Discutons",
     "intro": "Je construis des robots, de la mécanique et l'électronique jusqu'au logiciel. Je vis à Bâle.",
     "saveContact": "Enregistrer le contact",
-    "featured": {
-      "talos": {
-        "title": "Découvrez le robot qui grimpe aux murs",
-        "description": "Vainqueur, ERH Physical AI Hackathon 2026"
-      }
-    },
     "links": {
       "linkedin": {
-        "title": "Me retrouver sur LinkedIn"
+        "title": "LinkedIn"
       },
       "projects": {
-        "title": "Voir ce que j'ai construit",
-        "description": "Robots, électronique et machines"
+        "title": "Projets",
+        "description": "ce que j'ai construit"
       },
       "cv": {
-        "title": "Lire mon CV",
-        "description": "Aussi en PDF"
+        "title": "CV",
+        "description": "aussi en PDF"
       },
       "github": {
-        "title": "Parcourir mon code"
+        "title": "GitHub",
+        "description": "mon code"
       },
       "email": {
-        "title": "M'écrire un e-mail"
+        "title": "E-mail"
       }
     },
     "qrCaption": "Scannez pour ouvrir mes liens",
     "qrAlt": "Code QR menant à cette page",
-    "tapHint": "Touchez pour le code QR",
     "showQr": "Afficher le code QR",
-    "showPhoto": "Afficher la photo"
+    "closeQr": "Fermer le code QR"
   },
   "Projects": {
     "differentialDriveRobot": {

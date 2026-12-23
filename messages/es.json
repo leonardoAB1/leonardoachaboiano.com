@@ -205,41 +205,32 @@
   "Contact": {
     "metaTitle": "Contacto",
     "metaDescription": "¡Ponte en contacto! Disponible para colaboraciones en proyectos, trabajo en sistemas embebidos y consultas de ingeniería.",
-    "eyebrow": "Ponte en contacto",
-    "outlineLine": "¡hola!",
-    "heading": "Hablemos",
     "intro": "Construyo robots, desde la mecánica y la electrónica hasta el software. Vivo en Basilea.",
     "saveContact": "Guardar contacto",
-    "featured": {
-      "talos": {
-        "title": "Mira el robot que trepa paredes",
-        "description": "Ganador, ERH Physical AI Hackathon 2026"
-      }
-    },
     "links": {
       "linkedin": {
-        "title": "Conecta conmigo en LinkedIn"
+        "title": "LinkedIn"
       },
       "projects": {
-        "title": "Mira lo que he construido",
-        "description": "Robots, electrónica y máquinas"
+        "title": "Proyectos",
+        "description": "lo que he construido"
       },
       "cv": {
-        "title": "Lee mi CV",
-        "description": "También en PDF"
+        "title": "CV",
+        "description": "también en PDF"
       },
       "github": {
-        "title": "Explora mi código"
+        "title": "GitHub",
+        "description": "mi código"
       },
       "email": {
-        "title": "Escríbeme un correo"
+        "title": "Correo"
       }
     },
     "qrCaption": "Escanea para abrir mis enlaces",
     "qrAlt": "Código QR que enlaza a esta página",
-    "tapHint": "Toca para ver el QR",
     "showQr": "Mostrar código QR",
-    "showPhoto": "Mostrar foto"
+    "closeQr": "Cerrar código QR"
   },
   "Projects": {
     "differentialDriveRobot": {

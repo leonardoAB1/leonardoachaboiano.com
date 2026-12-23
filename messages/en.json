@@ -205,41 +205,32 @@
   "Contact": {
     "metaTitle": "Contact",
     "metaDescription": "Get in touch! Available for project collaborations, embedded systems work, and engineering inquiries.",
-    "eyebrow": "Get in touch",
-    "outlineLine": "hi there!",
-    "heading": "Let's talk",
     "intro": "I build robots, from the mechanics and electronics to the software. Based in Basel.",
     "saveContact": "Save contact",
-    "featured": {
-      "talos": {
-        "title": "See the robot that climbs walls",
-        "description": "Winner, ERH Physical AI Hackathon 2026"
-      }
-    },
     "links": {
       "linkedin": {
-        "title": "Connect on LinkedIn"
+        "title": "LinkedIn"
       },
       "projects": {
-        "title": "See what I have built",
-        "description": "Robots, electronics, and machines"
+        "title": "Projects",
+        "description": "what I have built"
       },
       "cv": {
-        "title": "Read my CV",
-        "description": "Also as a PDF"
+        "title": "CV",
+        "description": "also as a PDF"
       },
       "github": {
-        "title": "Browse my code"
+        "title": "GitHub",
+        "description": "my code"
       },
       "email": {
-        "title": "Write me an email"
+        "title": "Email"
       }
     },
     "qrCaption": "Scan to open my links",
     "qrAlt": "QR code linking to this page",
-    "tapHint": "Tap for QR code",
     "showQr": "Show QR code",
-    "showPhoto": "Show photo"
+    "closeQr": "Close QR code"
   },
   "Projects": {
     "differentialDriveRobot": {

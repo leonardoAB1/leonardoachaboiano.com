@@ -7,13 +7,19 @@ export interface ContactLink {
   href: string;
   // Page of this site: gets the language prefix and opens in the same tab.
   isInternal?: boolean;
-  // Replaces the icon at the start of the row.
-  thumbnail?: string;
 }
 
-// Shown large above the rows. Its texts live in messages under
-// Contact.featured.<id>.
-export const featuredProjectId = "talos";
+// Photos that drift behind the portrait, one list per column. Files live in
+// public/images/projects.
+export const wallColumns = [
+  ["talos/climbing", "hot-plate/inside", "sorting-cell/cover"],
+  [
+    "crepeflow/cover",
+    "propeller-arm/second-prototype",
+    "battery-trolley/cover",
+  ],
+  ["chip-test-board/cover", "talos/first-night", "differential-robot/built"],
+];
 
 // Shown in this order. Title and optional description live in messages under
 // Contact.links.<id>.
@@ -23,13 +29,11 @@ export const contactLinks: ContactLink[] = [
     id: "projects",
     href: "/projects",
     isInternal: true,
-    thumbnail: "/images/projects/sorting-cell/cover.webp",
   },
   {
     id: "cv",
     href: "/cv",
     isInternal: true,
-    thumbnail: "/images/projects/chip-test-board/cover.webp",
   },
   { id: "github", href: socialLinks.github },
   { id: "email", href: socialLinks.email },
