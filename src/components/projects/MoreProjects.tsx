@@ -13,6 +13,11 @@ interface MoreProjectsProps {
 
 export function MoreProjects({ current }: MoreProjectsProps): ReactElement {
   const t = useTranslations("Projects");
+  const caption = ({ place, years, isOngoing }: MainProject): string => {
+    const when =
+      years && isOngoing ? t("labels.since", { year: years }) : years;
+    return [place, when].filter(Boolean).join(", ");
+  };
 
   return (
     <section
@@ -39,7 +44,7 @@ export function MoreProjects({ current }: MoreProjectsProps): ReactElement {
         {otherProjects(current).map((project) => (
           <li
             key={project.id}
-            className="w-[78%] shrink-0 snap-start sm:w-72 lg:w-80"
+            className="w-[85%] shrink-0 snap-start sm:w-72 lg:w-80"
           >
             <Link
               href={`/projects/${project.slug}`}
@@ -56,7 +61,7 @@ export function MoreProjects({ current }: MoreProjectsProps): ReactElement {
                     src={project.cover.src}
                     alt=""
                     fill
-                    sizes="(max-width: 640px) 78vw, 20rem"
+                    sizes="(max-width: 640px) 85vw, 20rem"
                     className={cn(
                       "transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none",
                       project.isCutout
@@ -67,8 +72,8 @@ export function MoreProjects({ current }: MoreProjectsProps): ReactElement {
                 </span>
               ) : null}
               <span className="flex flex-col gap-1">
-                <span className="text-sm text-ink-3">
-                  {t(`${project.id}.context`)}
+                <span className="truncate text-sm text-ink-3">
+                  {caption(project)}
                 </span>
                 <span className="text-lg font-semibold leading-snug tracking-tight text-ink-1 transition-colors group-hover:text-brand">
                   {t(`${project.id}.title`)}
