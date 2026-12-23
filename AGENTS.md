@@ -104,7 +104,8 @@ here, not with a clone of any one reference.
 5. **Blog/Notes** - MDX-based, clean typography, code snippets, diagrams, equations,
    tags/categories, SEO
 6. **Media/YouTube** - Future-proof: embedded videos, playlists, thumbnails, technical talks
-7. **Contact** - Minimal form + LinkedIn + GitHub + email
+7. **Contact** - Link hub: save-contact file, LinkedIn, GitHub, email, CV, projects, social profiles.
+   `/card` leads here and is printed on NFC cards, so that address must keep working
 
 ## Architecture
 
