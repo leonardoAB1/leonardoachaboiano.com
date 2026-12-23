@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.26.2](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.26.1...v1.26.2) (2026-12-23)
+
+
+### Performance Improvements
+
+* load project photos at the width they are shown ([#425](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/425)) ([f52b4ec](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/f52b4ecdf53820ae236b59a1b4a10f74c614e0ad))
+* load the cv globe without blocking the page ([#427](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/427)) ([25e322d](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/25e322d8b8eb503cdcd0f0a6e8e583bdc2d06074))
+
 ## [1.26.1](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.26.0...v1.26.1) (2026-12-23)
 
 
