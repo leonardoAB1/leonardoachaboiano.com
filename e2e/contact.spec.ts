@@ -1,60 +1,80 @@
 import { expect, test } from "@playwright/test";
 
-// Smoke check + visual capture of the contact card across viewports. The card
-// (squircle photo that flips to a QR + name + socials) shows everywhere; the
-// contact form is desktop-only. Screenshots land in the per-test output dir
-// (test-results/, gitignored) so both states/layouts can be eyeballed.
-test("contact card renders, toggles, and is captured", async ({
+const languages = [
+  { locale: "en", save: "Save contact" },
+  { locale: "es", save: "Guardar contacto" },
+  { locale: "de", save: "Kontakt speichern" },
+  { locale: "it", save: "Salva contatto" },
+  { locale: "fr", save: "Enregistrer le contact" },
+];
+
+test("contact page lists every link and turns the photo to the qr code", async ({
   page,
 }, testInfo) => {
-  await page.goto("/contact");
-
-  // Scope to <main> so footer links (which repeat the socials) don't clash.
+  await page.goto("/en/contact");
   const main = page.getByRole("main");
-  const isDesktop = testInfo.project.name === "desktop";
 
-  // h1 is the name (card header).
-  await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
-
-  // Squircle photo uses the name as its accessible label.
-  await expect(
-    main.getByRole("img", { name: "Leonardo Acha Boiano" }),
-  ).toBeVisible();
-
-  // Social icons expose accessible names on the icon-only links.
-  await expect(main.getByRole("link", { name: "GitHub" })).toBeVisible();
-
-  // The form stays hidden until it can deliver messages; desktop shows a
-  // written-out email link in its place.
-  await expect(page.getByRole("button", { name: "Send message" })).toHaveCount(
-    0,
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText(
+    "Leonardo Acha Boiano",
   );
-  const emailLink = main.getByRole("link", {
-    name: "leonardoacha@hotmail.com",
-  });
-  if (isDesktop) {
-    await expect(emailLink).toBeVisible();
-  } else {
-    await expect(emailLink).toBeHidden();
-  }
-
-  // Default capture (photo).
+  await expect(main.getByRole("link")).toHaveCount(8);
+  await expect(main.getByRole("textbox")).toHaveCount(0);
+  await page.waitForTimeout(3000);
   await page.screenshot({
     path: testInfo.outputPath(`contact-${testInfo.project.name}.png`),
     fullPage: true,
   });
 
-  // Tapping the avatar reveals the QR (button label flips).
-  const toggle = main.getByRole("button", { name: "Show QR code" });
-  await toggle.click();
+  await main.getByRole("button", { name: "Show QR code" }).click();
   await expect(main.getByRole("button", { name: "Show photo" })).toBeVisible();
-
-  // Let the cross-fade settle so the capture isn't mid-transition.
-  await page.waitForTimeout(400);
-
-  // QR-revealed capture.
+  await expect(
+    main.getByRole("img", { name: "QR code linking to this page" }),
+  ).toBeVisible();
+  await page.waitForTimeout(600);
   await page.screenshot({
     path: testInfo.outputPath(`contact-${testInfo.project.name}-qr.png`),
     fullPage: true,
   });
+});
+
+test("every link can be reached on a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const { locale, save } of languages) {
+    await page.goto(`/${locale}/contact`);
+    const main = page.getByRole("main");
+    await expect(main.getByRole("link", { name: save })).toBeVisible();
+    const last = main.getByRole("link", { name: /Facebook/ });
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toBeInViewport({ ratio: 1 });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  }
+});
+
+test("the contact file has the right type and content", async ({ request }) => {
+  const response = await request.get("/contact.vcf");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toContain("text/vcard");
+  const card = await response.text();
+  expect(card).toContain("FN:Leonardo Acha Boiano\r\n");
+  expect(card).toMatch(/TEL;TYPE=CELL:\+\d{11}\r\n/);
+  expect(card).toContain("EMAIL;TYPE=INTERNET:");
+  expect(card).toContain("linkedin.com/in/");
+});
+
+test("the card address opens contact in the visitor's language with one redirect", async ({
+  request,
+}) => {
+  for (const { locale } of languages) {
+    const response = await request.get("/card", {
+      headers: { "Accept-Language": locale },
+      maxRedirects: 0,
+    });
+    expect(response.status()).toBe(307);
+    expect(response.headers().location).toMatch(
+      new RegExp(`/${locale}/contact$`),
+    );
+  }
 });
