@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 import { LinkedText } from "@/components/projects/LinkedText";
 import { Photo } from "@/components/ui/Photo";
 import type { ProjectImage } from "@/data/projects";
+import { storyPhotoSizes } from "@/lib/photo-sizes";
 import { cn } from "@/lib/utils";
 
 export interface PictureText {
@@ -48,7 +49,7 @@ export function StoryPictures({
               alt={text.alt}
               width={image.width}
               height={image.height}
-              sizes="(max-width: 1024px) 100vw, 60rem"
+              sizes={storyPhotoSizes(images, index)}
               className={cn(
                 "w-full rounded-lg",
                 images.length === 1 &&
