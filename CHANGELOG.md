@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.27.0](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.26.3...v1.27.0) (2026-12-28)
+
+
+### Features
+
+* show industry projects first ([#434](https://github.com/leonardoAB1/leonardoachaboiano.com/issues/434)) ([2e75c42](https://github.com/leonardoAB1/leonardoachaboiano.com/commit/2e75c42ce7abba0a4b0c53c8f27a92303c89288e))
+
 ## [1.26.3](https://github.com/leonardoAB1/leonardoachaboiano.com/compare/v1.26.2...v1.26.3) (2026-12-23)
 
 
