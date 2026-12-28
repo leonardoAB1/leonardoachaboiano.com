@@ -68,7 +68,7 @@ export function ProjectsGrid(): ReactElement {
             {main.length > 0 ? (
               <ProjectList
                 projects={main}
-                hasLead={setting !== "student"}
+                hasLead={setting === "hackathon"}
                 hasPriority={setting === "professional"}
               />
             ) : null}

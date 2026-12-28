@@ -43,7 +43,7 @@ export function ProjectList({
                     src={project.cover.src}
                     alt=""
                     fill
-                    priority={hasPriority && isLead}
+                    priority={hasPriority && index === 0}
                     sizes={
                       isWide
                         ? "(max-width: 1024px) calc(100vw - 3rem), 60rem"
