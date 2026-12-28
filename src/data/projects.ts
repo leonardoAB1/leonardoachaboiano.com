@@ -8,8 +8,8 @@ export const projectGroups = [
 export type ProjectGroup = (typeof projectGroups)[number];
 
 export const projectSettings = [
-  "hackathon",
   "professional",
+  "hackathon",
   "student",
 ] as const;
 
@@ -55,6 +55,81 @@ export interface MainProject extends Project {
 }
 
 export const mainProjects: MainProject[] = [
+  {
+    id: "cryoWriterOne",
+    slug: "cryowriter-one",
+    setting: "professional",
+    place: "cryoWrite",
+    years: "2025",
+    isOngoing: true,
+    groups: ["robotics", "software"],
+    tags: ["ROS2", "Python", "PyQt", "PLC", "EtherCAT"],
+    cover: {
+      src: "/images/projects/cryowriter-one/cover.webp",
+      width: 1624,
+      height: 975,
+    },
+    hoverImage: "/images/projects/cryowriter-one/inside.webp",
+    storyImages: [
+      [
+        {
+          src: "/images/projects/cryowriter-one/capillary.webp",
+          width: 1600,
+          height: 1280,
+        },
+        {
+          src: "/images/projects/cryowriter-one/grid.webp",
+          width: 422,
+          height: 462,
+        },
+      ],
+      [
+        {
+          src: "/images/projects/cryowriter-one/operator.webp",
+          width: 1920,
+          height: 1080,
+          isWhole: true,
+        },
+      ],
+      null,
+      [
+        {
+          src: "/images/projects/cryowriter-one/inside.webp",
+          width: 1920,
+          height: 1280,
+        },
+      ],
+      [
+        {
+          src: "/images/projects/cryowriter-one/lab.webp",
+          width: 1920,
+          height: 1280,
+        },
+      ],
+    ],
+    links: [
+      { labelKey: "company", href: "https://www.cryowrite.ch" },
+      {
+        labelKey: "paper",
+        href: "https://www.nature.com/articles/s41467-026-73752-3",
+      },
+    ],
+  },
+  {
+    id: "chipTestBoard",
+    slug: "chip-test-board",
+    setting: "professional",
+    place: "Lumiphase",
+    years: "2024-2025",
+    groups: ["electronics"],
+    tags: ["PCB", "ESD", "Photonics"],
+    cover: {
+      src: "/images/projects/chip-test-board/cover.webp",
+      width: 1418,
+      height: 944,
+    },
+    links: [],
+  },
   {
     id: "talos",
     slug: "talos",
@@ -531,81 +606,6 @@ export const mainProjects: MainProject[] = [
         href: "https://github.com/leonardoAB1/smoke_detector_camera",
       },
     ],
-  },
-  {
-    id: "cryoWriterOne",
-    slug: "cryowriter-one",
-    setting: "professional",
-    place: "cryoWrite",
-    years: "2025",
-    isOngoing: true,
-    groups: ["robotics", "software"],
-    tags: ["ROS2", "Python", "PyQt", "PLC", "EtherCAT"],
-    cover: {
-      src: "/images/projects/cryowriter-one/cover.webp",
-      width: 1624,
-      height: 975,
-    },
-    hoverImage: "/images/projects/cryowriter-one/inside.webp",
-    storyImages: [
-      [
-        {
-          src: "/images/projects/cryowriter-one/capillary.webp",
-          width: 1600,
-          height: 1280,
-        },
-        {
-          src: "/images/projects/cryowriter-one/grid.webp",
-          width: 422,
-          height: 462,
-        },
-      ],
-      [
-        {
-          src: "/images/projects/cryowriter-one/operator.webp",
-          width: 1920,
-          height: 1080,
-          isWhole: true,
-        },
-      ],
-      null,
-      [
-        {
-          src: "/images/projects/cryowriter-one/inside.webp",
-          width: 1920,
-          height: 1280,
-        },
-      ],
-      [
-        {
-          src: "/images/projects/cryowriter-one/lab.webp",
-          width: 1920,
-          height: 1280,
-        },
-      ],
-    ],
-    links: [
-      { labelKey: "company", href: "https://www.cryowrite.ch" },
-      {
-        labelKey: "paper",
-        href: "https://www.nature.com/articles/s41467-026-73752-3",
-      },
-    ],
-  },
-  {
-    id: "chipTestBoard",
-    slug: "chip-test-board",
-    setting: "professional",
-    place: "Lumiphase",
-    years: "2024-2025",
-    groups: ["electronics"],
-    tags: ["PCB", "ESD", "Photonics"],
-    cover: {
-      src: "/images/projects/chip-test-board/cover.webp",
-      width: 1418,
-      height: 944,
-    },
-    links: [],
   },
 ];
 
