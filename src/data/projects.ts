@@ -69,7 +69,6 @@ export const mainProjects: MainProject[] = [
       width: 1624,
       height: 975,
     },
-    hoverImage: "/images/projects/cryowriter-one/inside.webp",
     storyImages: [
       [
         {
