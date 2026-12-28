@@ -69,7 +69,7 @@ export function ProjectsGrid(): ReactElement {
               <ProjectList
                 projects={main}
                 hasLead={setting === "hackathon"}
-                hasPriority
+                hasPriority={setting === "professional"}
               />
             ) : null}
             {cards.length > 0 ? (
